@@ -18,6 +18,11 @@ const assets = [
   'images/introduction/qni_screenshot_grover.png',
 ]
 
+const imageAssets = assets.filter((file) => file.startsWith('images/'))
+const introduction = `<h1>new introduction</h1>${imageAssets
+  .map((file, i) => `<img src="${['/qni/', './', ''][i % 3]}${file}?v=2#diagram">`)
+  .join('')}<img src="images/missing.png">`
+
 async function fixture(t) {
   const root = await mkdtemp(join(tmpdir(), 'qni-compose-test-'))
   t.after(() => rm(root, { recursive: true, force: true }))
@@ -25,7 +30,7 @@ async function fixture(t) {
     'old/index.html': 'old introduction',
     'old/qpu.html': 'real legacy page',
     'old/images/introduction/qni_screenshot_grover.png': 'legacy screenshot',
-    'new/index.html': '<h1>new introduction</h1>',
+    'new/index.html': introduction,
     'new/qpu/index.html': 'must not publish',
     'new/app/index.html': 'diagnostic must not publish',
     'new/images/unused.png': 'unused',
@@ -58,13 +63,13 @@ function compose(root) {
   })
 }
 
-test('command replaces only the introduction and Grover screenshot and adds selected runtime assets', async (t) => {
+test('command extracts referenced images and preserves all unselected pages and images', async (t) => {
   const root = await fixture(t)
   const before = await snapshot(join(root, 'old'))
   const result = compose(root)
   assert.equal(result.status, 0, result.stderr)
   const after = await snapshot(join(root, 'old'))
-  assert.equal(await readFile(join(root, 'old/index.html'), 'utf8'), '<h1>new introduction</h1>')
+  assert.equal(await readFile(join(root, 'old/index.html'), 'utf8'), introduction)
   for (const [file, bytes] of Object.entries(before))
     if (!['index.html', 'images/introduction/qni_screenshot_grover.png'].includes(file))
       assert.equal(after[file], bytes)
@@ -75,7 +80,7 @@ test('command replaces only the introduction and Grover screenshot and adds sele
   assert.deepEqual(Object.keys(after).sort(), ['index.html', 'qpu.html', ...assets].sort())
 })
 
-for (const asset of assets.filter((file) => file !== 'images/introduction/qni_screenshot_grover.png')) {
+for (const asset of assets.filter((file) => !file.startsWith('images/'))) {
   test(`different ${asset} refuses the whole overlay before modifying old output`, async (t) => {
     const root = await fixture(t)
     await mkdir(join(root, 'old', asset, '..'), { recursive: true })
@@ -158,3 +163,51 @@ for (const kind of ['symlink', 'directory']) {
     assert.equal(await readFile(join(root, 'outside.png'), 'utf8'), 'outside image')
   })
 }
+
+for (const image of imageAssets) {
+  test(`referenced ${image} may overwrite differing legacy bytes`, async (t) => {
+    const root = await fixture(t)
+    await mkdir(join(root, 'old', image, '..'), { recursive: true })
+    await writeFile(join(root, 'old', image), 'previous image')
+    assert.equal(compose(root).status, 0)
+    assert.equal(await readFile(join(root, 'old', image), 'utf8'), image)
+    assert.equal(await readFile(join(root, 'old/qpu.html'), 'utf8'), 'real legacy page')
+  })
+}
+
+for (const asset of ['index.html', '_astro/index.js', 'images/search_linear.svg', 'images']) {
+  test(`migration symlink ${asset} is refused before writes`, async (t) => {
+    const root = await fixture(t)
+    await rm(join(root, 'new', asset), { recursive: true, force: true })
+    await symlink(join(root, 'old'), join(root, 'new', asset))
+    const before = await snapshot(join(root, 'old'))
+    assert.notEqual(compose(root).status, 0)
+    assert.deepEqual(await snapshot(join(root, 'old')), before)
+  })
+}
+
+test('images mentioned only by unsynced pages are not copied; unreferenced old images remain', async (t) => {
+  const root = await fixture(t)
+  await writeFile(join(root, 'new/qpu/index.html'), '<img src="images/unused.png">')
+  await writeFile(join(root, 'old/images/unused.png'), 'keep legacy image')
+  assert.equal(compose(root).status, 0)
+  assert.equal(await readFile(join(root, 'old/images/unused.png'), 'utf8'), 'keep legacy image')
+})
+
+test('image traversal is refused before writes', async (t) => {
+  const root = await fixture(t)
+  await writeFile(join(root, 'new/index.html'), '<img src="images/../qpu.html">')
+  const before = await snapshot(join(root, 'old'))
+  assert.notEqual(compose(root).status, 0)
+  assert.deepEqual(await snapshot(join(root, 'old')), before)
+})
+
+test('a newly named image is discovered from HTML without an asset allowlist change', async (t) => {
+  const root = await fixture(t)
+  const image = 'images/new-diagram.svg'
+  await writeFile(join(root, 'new', image), 'new diagram')
+  await writeFile(join(root, 'old', image), 'old diagram')
+  await writeFile(join(root, 'new/index.html'), `${introduction}<img src="./${image}#figure">`)
+  assert.equal(compose(root).status, 0)
+  assert.equal(await readFile(join(root, 'old', image), 'utf8'), 'new diagram')
+})

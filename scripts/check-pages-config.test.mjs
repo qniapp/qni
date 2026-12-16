@@ -59,18 +59,18 @@ for (const [name, binding] of [
 }
 
 for (const ref of [
-  'main',
+  'develop',
   'a7d6963218cd389b564018335e613008a147eba5',
   '6e0a7afde78d20d3fc3fc66cfbf37f2a3af63f0b',
 ]) {
-  test(`Pages config rejects unapproved introduction ref ${ref}`, async (t) => {
+  test(`Pages config rejects non-main introduction ref ${ref}`, async (t) => {
     const result = check(
       await fixture(t, (workflow) =>
-        workflow.replace('ref: afe6789dd49626a540b4bce6c3f4ba2a98d636c2', `ref: ${ref}`)
+        workflow.replace('ref: main', `ref: ${ref}`)
       )
     )
     assert.notEqual(result.status, 0)
-    assert.match(result.stderr, /explicitly reviewed introduction commit/)
+    assert.match(result.stderr, /introduction from latest main/)
   })
 }
 
@@ -83,3 +83,15 @@ test('Pages config rejects an engine checkout that does not use the provenance r
   assert.notEqual(result.status, 0)
   assert.match(result.stderr, /WebGPU source provenance/)
 })
+
+for (const dispatch of ['', '  repository_dispatch:\n    types: [other-event]\n']) {
+  test(`Pages config rejects missing or wrong sync dispatch: ${dispatch}`, async (t) => {
+    const result = check(
+      await fixture(t, (workflow) =>
+        workflow.replace('  repository_dispatch:\n    types: [sync-tutorial]\n', dispatch)
+      )
+    )
+    assert.notEqual(result.status, 0)
+    assert.match(result.stderr, /repository_dispatch with type sync-tutorial/)
+  })
+}
