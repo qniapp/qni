@@ -5,6 +5,8 @@ on:
     branches:
       - main
   workflow_dispatch:
+  repository_dispatch:
+    types: [sync-tutorial]
 
 permissions:
   contents: read
@@ -55,14 +57,12 @@ jobs:
       - name: Build tutorial Pages site
         run: pnpm --dir apps/tutorial build:site
 
-      # Publication dependency: this exact reviewed commit must be available on
-      # qniapp/qni-tutorial-webgpu BEFORE an approved push of this repository.
-      # Checkout must fail rather than silently substitute remote main.
-      - name: Checkout pinned introduction tutorial
+      # Sync only selected pages from the latest tutorial main.
+      - name: Checkout introduction tutorial
         uses: actions/checkout@v5
         with:
           repository: qniapp/qni-tutorial-webgpu
-          ref: afe6789dd49626a540b4bce6c3f4ba2a98d636c2
+          ref: main
           path: .introduction-tutorial
 
       - name: Read pinned WebGPU source

@@ -44,12 +44,17 @@ for (const snippet of [
   assert(workflow.includes(snippet), `Expected ${workflowPath} to include: ${snippet}`)
 }
 
+assert(
+  /^  repository_dispatch:\n    types: \[sync-tutorial\]$/m.test(workflow),
+  'Pages must accept repository_dispatch with type sync-tutorial'
+)
+
 const introductionStep = workflow.match(
-  /      - name: Checkout pinned introduction tutorial\n([\s\S]*?)(?=\n      - name:)/
+  /      - name: Checkout introduction tutorial\n([\s\S]*?)(?=\n      - name:)/
 )?.[1]
 assert(
-  introductionStep?.match(/^ {10}ref: (.+)$/m)?.[1] === 'afe6789dd49626a540b4bce6c3f4ba2a98d636c2',
-  'Pages must use the explicitly reviewed introduction commit, never a moving branch'
+  introductionStep?.match(/^ {10}ref: (.+)$/m)?.[1] === 'main',
+  'Pages must sync the introduction from latest main'
 )
 assert(
   workflow.includes('mv .introduction-tutorial "$directory/tutorial"'),

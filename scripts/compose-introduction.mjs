@@ -1,21 +1,9 @@
 import { lstat, readdir, readFile, mkdir, copyFile } from 'node:fs/promises'
 import { resolve, join, dirname, relative, sep } from 'node:path'
 
-// Deliberately select one page, not the tutorial's other routes or diagnostic app.
-const selected = [
-  'index.html',
-  '_astro',
-  'qni-webgpu',
-  'qni-favicon.ico',
-  'images/search_linear.svg',
-  'images/search_quantum.svg',
-  'images/public_key_crypto.svg',
-  'images/factoring_time.svg',
-  'images/introduction/qni_screenshot_grover.png',
-]
-
-// Only these reviewed legacy files may be replaced with different content.
-const replaceable = new Set(['index.html', 'images/introduction/qni_screenshot_grover.png'])
+// Add future tutorial pages here; other legacy routes are never selected.
+const syncedPages = ['index.html']
+const sharedAssets = ['_astro', 'qni-webgpu', 'qni-favicon.ico']
 
 async function compose() {
   if (process.argv.length !== 4)
@@ -33,6 +21,35 @@ async function compose() {
   }
   if (!(await lstat(join(site, 'index.html'))).isFile())
     throw new Error('Old site index.html is required')
+  const images = new Set()
+  for (const page of syncedPages) {
+    const source = join(migration, page)
+    if (!(await lstat(source)).isFile())
+      throw new Error(`Only regular files are allowed: ${source}`)
+    const html = await readFile(source, 'utf8')
+    for (const match of html.matchAll(/(?:\/qni\/|\.\/)?(images\/[^"'?#\s>]+)/g)) {
+      const image = match[1]
+      // Do not let HTML paths escape the image tree or traverse symlink parents.
+      const parts = image.split('/')
+      if (parts.some((part) => part === '..' || part === '.' || part.includes('\\')))
+        throw new Error(`Invalid image path: ${image}`)
+      let exists = true
+      for (let i = 1; i <= parts.length; i++) {
+        const path = join(migration, ...parts.slice(0, i))
+        const stat = await lstat(path).catch((error) => {
+          if (error.code !== 'ENOENT') throw error
+        })
+        if (!stat) {
+          exists = false
+          break
+        }
+        if (i < parts.length ? !stat.isDirectory() : !stat.isFile())
+          throw new Error(`Only regular files/directories are allowed: ${path}`)
+      }
+      if (exists) images.add(image)
+    }
+  }
+  const replaceable = new Set([...syncedPages, ...images])
   const files = []
   async function collect(file) {
     const source = join(migration, file)
@@ -44,7 +61,7 @@ async function compose() {
     } else if (stat.isFile()) files.push(file)
     else throw new Error(`Only regular files/directories are allowed: ${source}`)
   }
-  for (const file of selected) await collect(file)
+  for (const file of [...syncedPages, ...sharedAssets, ...images]) await collect(file)
   // Preflight every collision before changing even the introduction.
   const additions = []
   for (const file of files) {
@@ -78,7 +95,7 @@ async function compose() {
     await copyFile(join(migration, file), join(site, file))
   }
   console.log(
-    `Composed introduction into ${site}; added ${additions.length} files; replaced introduction and Grover screenshot; other legacy files unchanged`
+    `Composed introduction into ${site}; added ${additions.length} files; synced ${syncedPages.join(', ')} and ${images.size} referenced images; other legacy files unchanged`
   )
 }
 
