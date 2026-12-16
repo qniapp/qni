@@ -11,9 +11,10 @@ const assets = [
   'qni-webgpu/qni-web_bg.wasm',
   'qni-webgpu/qni-embed-error.mjs',
   'qni-favicon.ico',
-  'images/bit_capacitor_vs_quantum.svg',
-  'images/quantum_search_vs_linear.svg',
-  'images/quantum_factoring.svg',
+  'images/search_linear.svg',
+  'images/search_quantum.svg',
+  'images/public_key_crypto.svg',
+  'images/factoring_time.svg',
   'images/introduction/qni_screenshot_grover.png',
 ]
 
@@ -23,6 +24,7 @@ async function fixture(t) {
   for (const [file, content] of Object.entries({
     'old/index.html': 'old introduction',
     'old/qpu.html': 'real legacy page',
+    'old/images/introduction/qni_screenshot_grover.png': 'legacy screenshot',
     'new/index.html': '<h1>new introduction</h1>',
     'new/qpu/index.html': 'must not publish',
     'new/app/index.html': 'diagnostic must not publish',
@@ -56,7 +58,7 @@ function compose(root) {
   })
 }
 
-test('command replaces only the old introduction and adds selected runtime assets', async (t) => {
+test('command replaces only the introduction and Grover screenshot and adds selected runtime assets', async (t) => {
   const root = await fixture(t)
   const before = await snapshot(join(root, 'old'))
   const result = compose(root)
@@ -64,22 +66,35 @@ test('command replaces only the old introduction and adds selected runtime asset
   const after = await snapshot(join(root, 'old'))
   assert.equal(await readFile(join(root, 'old/index.html'), 'utf8'), '<h1>new introduction</h1>')
   for (const [file, bytes] of Object.entries(before))
-    if (file !== 'index.html') assert.equal(after[file], bytes)
+    if (!['index.html', 'images/introduction/qni_screenshot_grover.png'].includes(file))
+      assert.equal(after[file], bytes)
+  assert.equal(
+    await readFile(join(root, 'old/images/introduction/qni_screenshot_grover.png'), 'utf8'),
+    'images/introduction/qni_screenshot_grover.png'
+  )
   assert.deepEqual(Object.keys(after).sort(), ['index.html', 'qpu.html', ...assets].sort())
 })
 
-test('different asset collision refuses the whole overlay before modifying old output', async (t) => {
+for (const asset of assets.filter((file) => file !== 'images/introduction/qni_screenshot_grover.png')) {
+  test(`different ${asset} refuses the whole overlay before modifying old output`, async (t) => {
+    const root = await fixture(t)
+    await mkdir(join(root, 'old', asset, '..'), { recursive: true })
+    await writeFile(join(root, 'old', asset), 'legacy asset')
+    const before = await snapshot(join(root, 'old'))
+    const result = compose(root)
+    assert.notEqual(result.status, 0)
+    assert.ok(result.stderr.includes(`Asset collision: ${asset} differs`), result.stderr)
+    assert.deepEqual(await snapshot(join(root, 'old')), before)
+  })
+}
+
+test('Grover screenshot is added when absent from the legacy site', async (t) => {
   const root = await fixture(t)
-  await mkdir(join(root, 'old/images/introduction'), { recursive: true })
-  await writeFile(join(root, 'old/images/introduction/qni_screenshot_grover.png'), 'legacy image')
-  const before = await snapshot(join(root, 'old'))
+  const screenshot = join(root, 'old/images/introduction/qni_screenshot_grover.png')
+  await rm(screenshot)
   const result = compose(root)
-  assert.notEqual(result.status, 0)
-  assert.match(
-    result.stderr,
-    /Asset collision: images\/introduction\/qni_screenshot_grover.png differs/
-  )
-  assert.deepEqual(await snapshot(join(root, 'old')), before)
+  assert.equal(result.status, 0, result.stderr)
+  assert.equal(await readFile(screenshot, 'utf8'), 'images/introduction/qni_screenshot_grover.png')
 })
 
 test('nested migration output is refused even when its directory name starts with dots', async (t) => {
@@ -117,9 +132,29 @@ test('a legacy asset directory symlink cannot redirect writes outside the old si
 test('equal assets are reused and composing twice is safe', async (t) => {
   const root = await fixture(t)
   await mkdir(join(root, 'old/images'), { recursive: true })
-  await writeFile(join(root, 'old/images/quantum_factoring.svg'), 'images/quantum_factoring.svg')
+  await writeFile(join(root, 'old/images/factoring_time.svg'), 'images/factoring_time.svg')
   assert.equal(compose(root).status, 0)
   const first = await snapshot(join(root, 'old'))
   assert.equal(compose(root).status, 0)
   assert.deepEqual(await snapshot(join(root, 'old')), first)
 })
+
+for (const kind of ['symlink', 'directory']) {
+  test(`screenshot overwrite refuses a destination ${kind} before modifying output`, async (t) => {
+    const root = await fixture(t)
+    const screenshot = join(root, 'old/images/introduction/qni_screenshot_grover.png')
+    await rm(screenshot)
+    await writeFile(join(root, 'outside.png'), 'outside image')
+    if (kind === 'symlink') await symlink(join(root, 'outside.png'), screenshot)
+    else await mkdir(screenshot)
+    const before = await snapshot(join(root, 'old'))
+    const result = compose(root)
+    assert.notEqual(result.status, 0)
+    assert.match(
+      result.stderr,
+      /Asset collision: images\/introduction\/qni_screenshot_grover.png is not a regular file/
+    )
+    assert.deepEqual(await snapshot(join(root, 'old')), before)
+    assert.equal(await readFile(join(root, 'outside.png'), 'utf8'), 'outside image')
+  })
+}
