@@ -58,11 +58,15 @@ for (const [name, binding] of [
   })
 }
 
-for (const ref of ['main', '6e0a7afde78d20d3fc3fc66cfbf37f2a3af63f0b']) {
+for (const ref of [
+  'main',
+  'a7d6963218cd389b564018335e613008a147eba5',
+  '6e0a7afde78d20d3fc3fc66cfbf37f2a3af63f0b',
+]) {
   test(`Pages config rejects unapproved introduction ref ${ref}`, async (t) => {
     const result = check(
       await fixture(t, (workflow) =>
-        workflow.replace('ref: a7d6963218cd389b564018335e613008a147eba5', `ref: ${ref}`)
+        workflow.replace('ref: afe6789dd49626a540b4bce6c3f4ba2a98d636c2', `ref: ${ref}`)
       )
     )
     assert.notEqual(result.status, 0)

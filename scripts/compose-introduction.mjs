@@ -7,11 +7,15 @@ const selected = [
   '_astro',
   'qni-webgpu',
   'qni-favicon.ico',
-  'images/bit_capacitor_vs_quantum.svg',
-  'images/quantum_search_vs_linear.svg',
-  'images/quantum_factoring.svg',
+  'images/search_linear.svg',
+  'images/search_quantum.svg',
+  'images/public_key_crypto.svg',
+  'images/factoring_time.svg',
   'images/introduction/qni_screenshot_grover.png',
 ]
+
+// Only these reviewed legacy files may be replaced with different content.
+const replaceable = new Set(['index.html', 'images/introduction/qni_screenshot_grover.png'])
 
 async function compose() {
   if (process.argv.length !== 4)
@@ -60,7 +64,7 @@ async function compose() {
     if (stat) {
       if (!stat.isFile()) throw new Error(`Asset collision: ${file} is not a regular file`)
       if (
-        file !== 'index.html' &&
+        !replaceable.has(file) &&
         !(await readFile(destination)).equals(await readFile(join(migration, file)))
       ) {
         throw new Error(
@@ -69,12 +73,12 @@ async function compose() {
       }
     } else additions.push(file)
   }
-  for (const file of [...additions, 'index.html']) {
+  for (const file of new Set([...additions, ...replaceable])) {
     await mkdir(dirname(join(site, file)), { recursive: true })
     await copyFile(join(migration, file), join(site, file))
   }
   console.log(
-    `Composed introduction into ${site}; added ${additions.length} files; other legacy files unchanged`
+    `Composed introduction into ${site}; added ${additions.length} files; replaced introduction and Grover screenshot; other legacy files unchanged`
   )
 }
 

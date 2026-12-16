@@ -62,7 +62,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           repository: qniapp/qni-tutorial-webgpu
-          ref: a7d6963218cd389b564018335e613008a147eba5
+          ref: afe6789dd49626a540b4bce6c3f4ba2a98d636c2
           path: .introduction-tutorial
 
       - name: Read pinned WebGPU source
