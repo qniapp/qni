@@ -6,32 +6,41 @@ import { join, resolve } from 'node:path'
 import { test } from 'node:test'
 
 const command = resolve('scripts/compose-introduction.mjs')
-const assets = [
-  '_astro/index.js',
-  'qni-webgpu/qni-web_bg.wasm',
-  'qni-webgpu/qni-embed-error.mjs',
-  'qni-favicon.ico',
+const introImages = [
   'images/search_linear.svg',
   'images/search_quantum.svg',
   'images/public_key_crypto.svg',
   'images/factoring_time.svg',
   'images/introduction/qni_screenshot_grover.png',
 ]
+const qpuImages = ['images/qpu_cpu_roles.svg', 'images/qpu_gpu_vs_qpu.svg']
+const sharedAssets = [
+  '_astro/index.js',
+  'qni-webgpu/qni-web_bg.wasm',
+  'qni-webgpu/qni-embed-error.mjs',
+  'qni-favicon.ico',
+]
+const imageAssets = [...introImages, ...qpuImages]
+const assets = [...sharedAssets, ...imageAssets]
 
-const imageAssets = assets.filter((file) => file.startsWith('images/'))
-const introduction = `<h1>new introduction</h1>${imageAssets
+const introduction = `<h1>new introduction</h1>${introImages
   .map((file, i) => `<img src="${['/qni/', './', ''][i % 3]}${file}?v=2#diagram">`)
   .join('')}<img src="images/missing.png">`
+const qpuPage = `<h1>QPU とは</h1>${qpuImages
+  .map((file) => `<img src="/qni/${file}">`)
+  .join('')}`
 
 async function fixture(t) {
   const root = await mkdtemp(join(tmpdir(), 'qni-compose-test-'))
   t.after(() => rm(root, { recursive: true, force: true }))
   for (const [file, content] of Object.entries({
     'old/index.html': 'old introduction',
-    'old/qpu.html': 'real legacy page',
+    'old/qpu.html': 'old qpu page',
+    'old/what_qpu_do_faster.html': 'real legacy page',
     'old/images/introduction/qni_screenshot_grover.png': 'legacy screenshot',
     'new/index.html': introduction,
-    'new/qpu/index.html': 'must not publish',
+    'new/qpu/index.html': qpuPage,
+    'new/what_qpu_do_faster/index.html': 'must not publish',
     'new/app/index.html': 'diagnostic must not publish',
     'new/images/unused.png': 'unused',
     'new/favicon.svg': 'experimental icon must not publish',
@@ -63,24 +72,36 @@ function compose(root) {
   })
 }
 
-test('command extracts referenced images and preserves all unselected pages and images', async (t) => {
+test('command syncs selected pages and referenced images while preserving unselected pages', async (t) => {
   const root = await fixture(t)
   const before = await snapshot(join(root, 'old'))
   const result = compose(root)
   assert.equal(result.status, 0, result.stderr)
   const after = await snapshot(join(root, 'old'))
   assert.equal(await readFile(join(root, 'old/index.html'), 'utf8'), introduction)
+  assert.equal(await readFile(join(root, 'old/qpu.html'), 'utf8'), qpuPage)
   for (const [file, bytes] of Object.entries(before))
-    if (!['index.html', 'images/introduction/qni_screenshot_grover.png'].includes(file))
+    if (!['index.html', 'qpu.html', 'images/introduction/qni_screenshot_grover.png'].includes(file))
       assert.equal(after[file], bytes)
   assert.equal(
     await readFile(join(root, 'old/images/introduction/qni_screenshot_grover.png'), 'utf8'),
     'images/introduction/qni_screenshot_grover.png'
   )
-  assert.deepEqual(Object.keys(after).sort(), ['index.html', 'qpu.html', ...assets].sort())
+  assert.equal(
+    await readFile(join(root, 'old/images/qpu_cpu_roles.svg'), 'utf8'),
+    'images/qpu_cpu_roles.svg'
+  )
+  assert.equal(
+    await readFile(join(root, 'old/images/qpu_gpu_vs_qpu.svg'), 'utf8'),
+    'images/qpu_gpu_vs_qpu.svg'
+  )
+  assert.deepEqual(
+    Object.keys(after).sort(),
+    ['index.html', 'qpu.html', 'what_qpu_do_faster.html', ...assets].sort()
+  )
 })
 
-for (const asset of assets.filter((file) => !file.startsWith('images/'))) {
+for (const asset of sharedAssets) {
   test(`different ${asset} refuses the whole overlay before modifying old output`, async (t) => {
     const root = await fixture(t)
     await mkdir(join(root, 'old', asset, '..'), { recursive: true })
@@ -171,11 +192,18 @@ for (const image of imageAssets) {
     await writeFile(join(root, 'old', image), 'previous image')
     assert.equal(compose(root).status, 0)
     assert.equal(await readFile(join(root, 'old', image), 'utf8'), image)
-    assert.equal(await readFile(join(root, 'old/qpu.html'), 'utf8'), 'real legacy page')
+    assert.equal(await readFile(join(root, 'old/what_qpu_do_faster.html'), 'utf8'), 'real legacy page')
   })
 }
 
-for (const asset of ['index.html', '_astro/index.js', 'images/search_linear.svg', 'images']) {
+for (const asset of [
+  'index.html',
+  'qpu',
+  'qpu/index.html',
+  '_astro/index.js',
+  'images/search_linear.svg',
+  'images',
+]) {
   test(`migration symlink ${asset} is refused before writes`, async (t) => {
     const root = await fixture(t)
     await rm(join(root, 'new', asset), { recursive: true, force: true })
@@ -188,7 +216,7 @@ for (const asset of ['index.html', '_astro/index.js', 'images/search_linear.svg'
 
 test('images mentioned only by unsynced pages are not copied; unreferenced old images remain', async (t) => {
   const root = await fixture(t)
-  await writeFile(join(root, 'new/qpu/index.html'), '<img src="images/unused.png">')
+  await writeFile(join(root, 'new/what_qpu_do_faster/index.html'), '<img src="images/unused.png">')
   await writeFile(join(root, 'old/images/unused.png'), 'keep legacy image')
   assert.equal(compose(root).status, 0)
   assert.equal(await readFile(join(root, 'old/images/unused.png'), 'utf8'), 'keep legacy image')
