@@ -1,9 +1,25 @@
 import { lstat, readdir, readFile, mkdir, copyFile } from 'node:fs/promises'
 import { resolve, join, dirname, relative, sep } from 'node:path'
 
-// Add future tutorial pages here; other legacy routes are never selected.
-const syncedPages = ['index.html']
+// Map each synced page from its Astro migration output path to its legacy site path.
+// Other legacy routes are never selected.
+const syncedPages = [
+  { source: 'index.html', destination: 'index.html' },
+  { source: 'qpu/index.html', destination: 'qpu.html' },
+]
 const sharedAssets = ['_astro', 'qni-webgpu', 'qni-favicon.ico']
+
+async function assertRegularPath(root, relPath) {
+  const parts = relPath.split('/')
+  if (parts.some((part) => part === '' || part === '..' || part === '.' || part.includes('\\')))
+    throw new Error(`Invalid path: ${relPath}`)
+  for (let i = 1; i <= parts.length; i++) {
+    const current = join(root, ...parts.slice(0, i))
+    const stat = await lstat(current)
+    if (i < parts.length ? !stat.isDirectory() : !stat.isFile())
+      throw new Error(`Only regular files/directories are allowed: ${current}`)
+  }
+}
 
 async function compose() {
   if (process.argv.length !== 4)
@@ -22,11 +38,9 @@ async function compose() {
   if (!(await lstat(join(site, 'index.html'))).isFile())
     throw new Error('Old site index.html is required')
   const images = new Set()
-  for (const page of syncedPages) {
-    const source = join(migration, page)
-    if (!(await lstat(source)).isFile())
-      throw new Error(`Only regular files are allowed: ${source}`)
-    const html = await readFile(source, 'utf8')
+  for (const { source: page } of syncedPages) {
+    await assertRegularPath(migration, page)
+    const html = await readFile(join(migration, page), 'utf8')
     for (const match of html.matchAll(/(?:\/qni\/|\.\/)?(images\/[^"'?#\s>]+)/g)) {
       const image = match[1]
       // Do not let HTML paths escape the image tree or traverse symlink parents.
@@ -49,23 +63,30 @@ async function compose() {
       if (exists) images.add(image)
     }
   }
-  const replaceable = new Set([...syncedPages, ...images])
-  const files = []
-  async function collect(file) {
+  const entries = [
+    ...syncedPages.map(({ source, destination }) => ({ source, destination, replaceable: true })),
+    ...[...images].map((image) => ({ source: image, destination: image, replaceable: true })),
+  ]
+  async function collectShared(file) {
     const source = join(migration, file)
     const stat = await lstat(source)
     if (stat.isDirectory()) {
       const children = await readdir(source)
       if (!children.length) throw new Error(`Empty required asset directory: ${file}`)
-      for (const child of children) await collect(join(file, child))
-    } else if (stat.isFile()) files.push(file)
-    else throw new Error(`Only regular files/directories are allowed: ${source}`)
+      for (const child of children) await collectShared(join(file, child))
+    } else if (stat.isFile()) {
+      entries.push({ source: file, destination: file, replaceable: false })
+    } else {
+      throw new Error(`Only regular files/directories are allowed: ${source}`)
+    }
   }
-  for (const file of [...syncedPages, ...sharedAssets, ...images]) await collect(file)
-  // Preflight every collision before changing even the introduction.
-  const additions = []
-  for (const file of files) {
-    const parts = file.split('/')
+  for (const file of sharedAssets) await collectShared(file)
+
+  // Preflight every collision before changing any destination file.
+  const toWrite = []
+  let addedCount = 0
+  for (const entry of entries) {
+    const parts = entry.destination.split('/')
     for (let i = 1; i < parts.length; i++) {
       const parent = join(site, ...parts.slice(0, i))
       const stat = await lstat(parent).catch((error) => {
@@ -74,28 +95,35 @@ async function compose() {
       if (stat && !stat.isDirectory())
         throw new Error(`Asset collision: ${parent} is not a directory`)
     }
-    const destination = join(site, file)
+    const destination = join(site, entry.destination)
     const stat = await lstat(destination).catch((error) => {
       if (error.code !== 'ENOENT') throw error
     })
     if (stat) {
-      if (!stat.isFile()) throw new Error(`Asset collision: ${file} is not a regular file`)
+      if (!stat.isFile())
+        throw new Error(`Asset collision: ${entry.destination} is not a regular file`)
       if (
-        !replaceable.has(file) &&
-        !(await readFile(destination)).equals(await readFile(join(migration, file)))
+        !entry.replaceable &&
+        !(await readFile(destination)).equals(await readFile(join(migration, entry.source)))
       ) {
         throw new Error(
-          `Asset collision: ${file} differs from the legacy output; refusing to overwrite`
+          `Asset collision: ${entry.destination} differs from the legacy output; refusing to overwrite`
         )
       }
-    } else additions.push(file)
+      if (entry.replaceable) toWrite.push(entry)
+    } else {
+      addedCount += 1
+      toWrite.push(entry)
+    }
   }
-  for (const file of new Set([...additions, ...replaceable])) {
-    await mkdir(dirname(join(site, file)), { recursive: true })
-    await copyFile(join(migration, file), join(site, file))
+  for (const entry of toWrite) {
+    await mkdir(dirname(join(site, entry.destination)), { recursive: true })
+    await copyFile(join(migration, entry.source), join(site, entry.destination))
   }
   console.log(
-    `Composed introduction into ${site}; added ${additions.length} files; synced ${syncedPages.join(', ')} and ${images.size} referenced images; other legacy files unchanged`
+    `Composed tutorial pages into ${site}; added ${addedCount} files; synced ${syncedPages
+      .map((p) => `${p.source} -> ${p.destination}`)
+      .join(', ')} and ${images.size} referenced images; other legacy files unchanged`
   )
 }
 
