@@ -7,6 +7,7 @@ const syncedPages = [
   { source: 'index.html', destination: 'index.html' },
   { source: 'qpu/index.html', destination: 'qpu.html' },
   { source: 'what_qpu_do_faster/index.html', destination: 'what_qpu_do_faster.html' },
+  { source: 'quantum_circuit/index.html', destination: 'quantum_circuit.html' },
 ]
 const sharedAssets = ['_astro', 'qni-webgpu', 'qni-favicon.ico', 'mathjax']
 
