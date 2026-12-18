@@ -6,8 +6,9 @@ import { resolve, join, dirname, relative, sep } from 'node:path'
 const syncedPages = [
   { source: 'index.html', destination: 'index.html' },
   { source: 'qpu/index.html', destination: 'qpu.html' },
+  { source: 'what_qpu_do_faster/index.html', destination: 'what_qpu_do_faster.html' },
 ]
-const sharedAssets = ['_astro', 'qni-webgpu', 'qni-favicon.ico']
+const sharedAssets = ['_astro', 'qni-webgpu', 'qni-favicon.ico', 'mathjax']
 
 async function assertRegularPath(root, relPath) {
   const parts = relPath.split('/')

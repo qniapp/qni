@@ -14,19 +14,27 @@ const introImages = [
   'images/introduction/qni_screenshot_grover.png',
 ]
 const qpuImages = ['images/qpu_cpu_roles.svg', 'images/qpu_gpu_vs_qpu.svg']
+const fasterImages = [
+  'images/what_qpu_do_faster/qpu_matrix_and_state.svg',
+  'images/what_qpu_do_faster/qpu_measurement_prob.svg',
+]
 const sharedAssets = [
   '_astro/index.js',
   'qni-webgpu/qni-web_bg.wasm',
   'qni-webgpu/qni-embed-error.mjs',
   'qni-favicon.ico',
+  'mathjax/tex-chtml.js',
 ]
-const imageAssets = [...introImages, ...qpuImages]
+const imageAssets = [...introImages, ...qpuImages, ...fasterImages]
 const assets = [...sharedAssets, ...imageAssets]
 
 const introduction = `<h1>new introduction</h1>${introImages
   .map((file, i) => `<img src="${['/qni/', './', ''][i % 3]}${file}?v=2#diagram">`)
   .join('')}<img src="images/missing.png">`
 const qpuPage = `<h1>QPU とは</h1>${qpuImages
+  .map((file) => `<img src="/qni/${file}">`)
+  .join('')}`
+const fasterPage = `<h1>QPU は何が得意?</h1>${fasterImages
   .map((file) => `<img src="/qni/${file}">`)
   .join('')}`
 
@@ -36,11 +44,13 @@ async function fixture(t) {
   for (const [file, content] of Object.entries({
     'old/index.html': 'old introduction',
     'old/qpu.html': 'old qpu page',
-    'old/what_qpu_do_faster.html': 'real legacy page',
+    'old/what_qpu_do_faster.html': 'old what_qpu_do_faster page',
+    'old/quantum_circuit.html': 'real legacy page',
     'old/images/introduction/qni_screenshot_grover.png': 'legacy screenshot',
     'new/index.html': introduction,
     'new/qpu/index.html': qpuPage,
-    'new/what_qpu_do_faster/index.html': 'must not publish',
+    'new/what_qpu_do_faster/index.html': fasterPage,
+    'new/quantum_circuit/index.html': 'must not publish',
     'new/app/index.html': 'diagnostic must not publish',
     'new/images/unused.png': 'unused',
     'new/favicon.svg': 'experimental icon must not publish',
@@ -80,8 +90,16 @@ test('command syncs selected pages and referenced images while preserving unsele
   const after = await snapshot(join(root, 'old'))
   assert.equal(await readFile(join(root, 'old/index.html'), 'utf8'), introduction)
   assert.equal(await readFile(join(root, 'old/qpu.html'), 'utf8'), qpuPage)
+  assert.equal(await readFile(join(root, 'old/what_qpu_do_faster.html'), 'utf8'), fasterPage)
   for (const [file, bytes] of Object.entries(before))
-    if (!['index.html', 'qpu.html', 'images/introduction/qni_screenshot_grover.png'].includes(file))
+    if (
+      ![
+        'index.html',
+        'qpu.html',
+        'what_qpu_do_faster.html',
+        'images/introduction/qni_screenshot_grover.png',
+      ].includes(file)
+    )
       assert.equal(after[file], bytes)
   assert.equal(
     await readFile(join(root, 'old/images/introduction/qni_screenshot_grover.png'), 'utf8'),
@@ -95,9 +113,11 @@ test('command syncs selected pages and referenced images while preserving unsele
     await readFile(join(root, 'old/images/qpu_gpu_vs_qpu.svg'), 'utf8'),
     'images/qpu_gpu_vs_qpu.svg'
   )
+  for (const image of fasterImages)
+    assert.equal(await readFile(join(root, 'old', image), 'utf8'), image)
   assert.deepEqual(
     Object.keys(after).sort(),
-    ['index.html', 'qpu.html', 'what_qpu_do_faster.html', ...assets].sort()
+    ['index.html', 'qpu.html', 'what_qpu_do_faster.html', 'quantum_circuit.html', ...assets].sort()
   )
 })
 
@@ -192,7 +212,7 @@ for (const image of imageAssets) {
     await writeFile(join(root, 'old', image), 'previous image')
     assert.equal(compose(root).status, 0)
     assert.equal(await readFile(join(root, 'old', image), 'utf8'), image)
-    assert.equal(await readFile(join(root, 'old/what_qpu_do_faster.html'), 'utf8'), 'real legacy page')
+    assert.equal(await readFile(join(root, 'old/quantum_circuit.html'), 'utf8'), 'real legacy page')
   })
 }
 
@@ -200,6 +220,8 @@ for (const asset of [
   'index.html',
   'qpu',
   'qpu/index.html',
+  'what_qpu_do_faster',
+  'what_qpu_do_faster/index.html',
   '_astro/index.js',
   'images/search_linear.svg',
   'images',
@@ -216,7 +238,7 @@ for (const asset of [
 
 test('images mentioned only by unsynced pages are not copied; unreferenced old images remain', async (t) => {
   const root = await fixture(t)
-  await writeFile(join(root, 'new/what_qpu_do_faster/index.html'), '<img src="images/unused.png">')
+  await writeFile(join(root, 'new/quantum_circuit/index.html'), '<img src="images/unused.png">')
   await writeFile(join(root, 'old/images/unused.png'), 'keep legacy image')
   assert.equal(compose(root).status, 0)
   assert.equal(await readFile(join(root, 'old/images/unused.png'), 'utf8'), 'keep legacy image')
