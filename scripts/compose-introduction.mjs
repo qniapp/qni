@@ -9,6 +9,16 @@ const syncedPages = [
   { source: 'what_qpu_do_faster/index.html', destination: 'what_qpu_do_faster.html' },
   { source: 'quantum_circuit/index.html', destination: 'quantum_circuit.html' },
   { source: 'qni_intro/index.html', destination: 'qni_intro.html' },
+  { source: 'en/index.html', destination: 'en/index.html' },
+  { source: 'en/qpu/index.html', destination: 'en/qpu.html' },
+  { source: 'en/what_qpu_do_faster/index.html', destination: 'en/what_qpu_do_faster.html' },
+  { source: 'en/quantum_circuit/index.html', destination: 'en/quantum_circuit.html' },
+  { source: 'en/qni_intro/index.html', destination: 'en/qni_intro.html' },
+  { source: 'zh-cn/index.html', destination: 'zh-cn/index.html' },
+  { source: 'zh-cn/qpu/index.html', destination: 'zh-cn/qpu.html' },
+  { source: 'zh-cn/what_qpu_do_faster/index.html', destination: 'zh-cn/what_qpu_do_faster.html' },
+  { source: 'zh-cn/quantum_circuit/index.html', destination: 'zh-cn/quantum_circuit.html' },
+  { source: 'zh-cn/qni_intro/index.html', destination: 'zh-cn/qni_intro.html' },
 ]
 const sharedAssets = ['_astro', 'qni-webgpu', 'qni-favicon.ico', 'mathjax']
 
