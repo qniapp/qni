@@ -27,6 +27,18 @@ const qniIntroImages = [
   'images/qni-intro/qni_live_programming.gif',
   'images/qni-intro/qni_step_execution.gif',
 ]
+const enImages = [
+  'images/en/search_linear.svg',
+  'images/en/qpu_cpu_roles.svg',
+  'images/en/what_qpu_do_faster/qpu_matrix_and_state.svg',
+  'images/en/quantum-circuit/circuit_matrix_bridge.svg',
+]
+const zhImages = [
+  'images/zh-cn/search_linear.svg',
+  'images/zh-cn/qpu_cpu_roles.svg',
+  'images/zh-cn/what_qpu_do_faster/qpu_matrix_and_state.svg',
+  'images/zh-cn/quantum-circuit/circuit_matrix_bridge.svg',
+]
 const sharedAssets = [
   '_astro/index.js',
   'qni-webgpu/qni-web_bg.wasm',
@@ -40,6 +52,8 @@ const imageAssets = [
   ...fasterImages,
   ...circuitImages,
   ...qniIntroImages,
+  ...enImages,
+  ...zhImages,
 ]
 const assets = [...sharedAssets, ...imageAssets]
 
@@ -56,6 +70,20 @@ const circuitPage = `<h1>量子回路</h1>${circuitImages
 const qniIntroPage = `<h1>Qni 入門</h1>${qniIntroImages
   .map((file) => `<img src="/qni/${file}">`)
   .join('')}`
+const enPages = {
+  'en/index.html': `<h1>Getting Started</h1><img src="/qni/${enImages[0]}">`,
+  'en/qpu/index.html': `<h1>What is a QPU?</h1><img src="/qni/${enImages[1]}">`,
+  'en/what_qpu_do_faster/index.html': `<h1>What Are QPUs Good At?</h1><img src="/qni/${enImages[2]}">`,
+  'en/quantum_circuit/index.html': `<h1>Quantum Circuits</h1><img src="/qni/${enImages[3]}">`,
+  'en/qni_intro/index.html': `<h1>Getting Started with Qni</h1><img src="/qni/${qniIntroImages[0]}">`,
+}
+const zhPages = {
+  'zh-cn/index.html': `<h1>前言</h1><img src="/qni/${zhImages[0]}">`,
+  'zh-cn/qpu/index.html': `<h1>什么是 QPU？</h1><img src="/qni/${zhImages[1]}">`,
+  'zh-cn/what_qpu_do_faster/index.html': `<h1>QPU 擅长什么？</h1><img src="/qni/${zhImages[2]}">`,
+  'zh-cn/quantum_circuit/index.html': `<h1>量子电路</h1><img src="/qni/${zhImages[3]}">`,
+  'zh-cn/qni_intro/index.html': `<h1>Qni 入门</h1><img src="/qni/${qniIntroImages[0]}">`,
+}
 
 async function fixture(t) {
   const root = await mkdtemp(join(tmpdir(), 'qni-compose-test-'))
@@ -73,6 +101,8 @@ async function fixture(t) {
     'new/what_qpu_do_faster/index.html': fasterPage,
     'new/quantum_circuit/index.html': circuitPage,
     'new/qni_intro/index.html': qniIntroPage,
+    ...Object.fromEntries(Object.entries(enPages).map(([k, v]) => [`new/${k}`, v])),
+    ...Object.fromEntries(Object.entries(zhPages).map(([k, v]) => [`new/${k}`, v])),
     'new/qubit/index.html': 'must not publish',
     'new/app/index.html': 'diagnostic must not publish',
     'new/images/unused.png': 'unused',
@@ -116,6 +146,16 @@ test('command syncs selected pages and referenced images while preserving unsele
   assert.equal(await readFile(join(root, 'old/what_qpu_do_faster.html'), 'utf8'), fasterPage)
   assert.equal(await readFile(join(root, 'old/quantum_circuit.html'), 'utf8'), circuitPage)
   assert.equal(await readFile(join(root, 'old/qni_intro.html'), 'utf8'), qniIntroPage)
+  assert.equal(await readFile(join(root, 'old/en/index.html'), 'utf8'), enPages['en/index.html'])
+  assert.equal(await readFile(join(root, 'old/en/qpu.html'), 'utf8'), enPages['en/qpu/index.html'])
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/index.html'), 'utf8'),
+    zhPages['zh-cn/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/qni_intro.html'), 'utf8'),
+    zhPages['zh-cn/qni_intro/index.html']
+  )
   for (const [file, bytes] of Object.entries(before))
     if (
       ![
@@ -150,6 +190,16 @@ test('command syncs selected pages and referenced images while preserving unsele
       'what_qpu_do_faster.html',
       'quantum_circuit.html',
       'qni_intro.html',
+      'en/index.html',
+      'en/qpu.html',
+      'en/what_qpu_do_faster.html',
+      'en/quantum_circuit.html',
+      'en/qni_intro.html',
+      'zh-cn/index.html',
+      'zh-cn/qpu.html',
+      'zh-cn/what_qpu_do_faster.html',
+      'zh-cn/quantum_circuit.html',
+      'zh-cn/qni_intro.html',
       'qubit.html',
       ...assets,
     ].sort()
