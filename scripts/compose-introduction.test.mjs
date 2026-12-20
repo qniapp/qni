@@ -88,6 +88,7 @@ const phaseGatePage = '<h1>PHASE ゲート</h1>'
 const writeOpPage = '<h1>WRITE 命令</h1>'
 const measurementOpPage = '<h1>MEASUREMENT 命令</h1>'
 const noCloningPage = '<h1>量子複製不可能定理</h1>'
+const gateCombinationPage = '<h1>組み合わせゲート</h1>'
 const enPages = {
   'en/index.html': `<h1>Getting Started</h1><img src="/qni/${enImages[0]}">`,
   'en/qpu/index.html': `<h1>What is a QPU?</h1><img src="/qni/${enImages[1]}">`,
@@ -99,6 +100,14 @@ const enPages = {
   'en/qubit/index.html': '<h1>Qubits</h1>',
   'en/phase/index.html': '<h1>Phase</h1>',
   'en/circle_notation/index.html': '<h1>State Vector Notation</h1>',
+  'en/cpu_vs_qpu_operations/index.html': '<h1>CPU vs. QPU Operations</h1>',
+  'en/x_gate/index.html': '<h1>X Gate (Quantum NOT)</h1>',
+  'en/h_gate/index.html': '<h1>H Gate</h1>',
+  'en/phase_gate/index.html': '<h1>PHASE Gate</h1>',
+  'en/write_operation/index.html': '<h1>WRITE Operation</h1>',
+  'en/measurement_operation/index.html': '<h1>MEASUREMENT Operation</h1>',
+  'en/no_cloning_theorem/index.html': '<h1>CLONE Operation!?</h1>',
+  'en/gate_combination/index.html': '<h1>Combining Gates</h1>',
 }
 const zhPages = {
   'zh-cn/index.html': `<h1>前言</h1><img src="/qni/${zhImages[0]}">`,
@@ -111,6 +120,14 @@ const zhPages = {
   'zh-cn/qubit/index.html': '<h1>量子比特</h1>',
   'zh-cn/phase/index.html': '<h1>相位</h1>',
   'zh-cn/circle_notation/index.html': '<h1>状态向量表示</h1>',
+  'zh-cn/cpu_vs_qpu_operations/index.html': '<h1>与 CPU 指令的区别</h1>',
+  'zh-cn/x_gate/index.html': '<h1>X 门（量子 NOT）</h1>',
+  'zh-cn/h_gate/index.html': '<h1>H 门</h1>',
+  'zh-cn/phase_gate/index.html': '<h1>PHASE 门</h1>',
+  'zh-cn/write_operation/index.html': '<h1>WRITE 指令</h1>',
+  'zh-cn/measurement_operation/index.html': '<h1>MEASUREMENT 指令</h1>',
+  'zh-cn/no_cloning_theorem/index.html': '<h1>CLONE 指令！？</h1>',
+  'zh-cn/gate_combination/index.html': '<h1>组合门</h1>',
 }
 
 async function fixture(t) {
@@ -134,6 +151,7 @@ async function fixture(t) {
     'old/write_operation.html': 'old write_operation page',
     'old/measurement_operation.html': 'old measurement_operation page',
     'old/no_cloning_theorem.html': 'old no_cloning_theorem page',
+    'old/gate_combination.html': 'old gate_combination page',
     'old/amplitude_probability.html': 'real legacy page',
     'old/images/introduction/qni_screenshot_grover.png': 'legacy screenshot',
     'new/index.html': introduction,
@@ -153,6 +171,7 @@ async function fixture(t) {
     'new/write_operation/index.html': writeOpPage,
     'new/measurement_operation/index.html': measurementOpPage,
     'new/no_cloning_theorem/index.html': noCloningPage,
+    'new/gate_combination/index.html': gateCombinationPage,
     ...Object.fromEntries(Object.entries(enPages).map(([k, v]) => [`new/${k}`, v])),
     ...Object.fromEntries(Object.entries(zhPages).map(([k, v]) => [`new/${k}`, v])),
     'new/amplitude_probability/index.html': 'must not publish',
@@ -213,6 +232,7 @@ test('command syncs selected pages and referenced images while preserving unsele
     measurementOpPage
   )
   assert.equal(await readFile(join(root, 'old/no_cloning_theorem.html'), 'utf8'), noCloningPage)
+  assert.equal(await readFile(join(root, 'old/gate_combination.html'), 'utf8'), gateCombinationPage)
   assert.equal(await readFile(join(root, 'old/en/index.html'), 'utf8'), enPages['en/index.html'])
   assert.equal(await readFile(join(root, 'old/en/qpu.html'), 'utf8'), enPages['en/qpu/index.html'])
   assert.equal(
@@ -222,6 +242,10 @@ test('command syncs selected pages and referenced images while preserving unsele
   assert.equal(
     await readFile(join(root, 'old/en/circle_notation.html'), 'utf8'),
     enPages['en/circle_notation/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/gate_combination.html'), 'utf8'),
+    enPages['en/gate_combination/index.html']
   )
   assert.equal(
     await readFile(join(root, 'old/zh-cn/index.html'), 'utf8'),
@@ -238,6 +262,10 @@ test('command syncs selected pages and referenced images while preserving unsele
   assert.equal(
     await readFile(join(root, 'old/zh-cn/circle_notation.html'), 'utf8'),
     zhPages['zh-cn/circle_notation/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/gate_combination.html'), 'utf8'),
+    zhPages['zh-cn/gate_combination/index.html']
   )
   for (const [file, bytes] of Object.entries(before))
     if (
@@ -259,6 +287,7 @@ test('command syncs selected pages and referenced images while preserving unsele
         'write_operation.html',
         'measurement_operation.html',
         'no_cloning_theorem.html',
+        'gate_combination.html',
         'images/introduction/qni_screenshot_grover.png',
       ].includes(file)
     )
@@ -297,6 +326,7 @@ test('command syncs selected pages and referenced images while preserving unsele
       'write_operation.html',
       'measurement_operation.html',
       'no_cloning_theorem.html',
+      'gate_combination.html',
       'en/index.html',
       'en/qpu.html',
       'en/what_qpu_do_faster.html',
@@ -307,6 +337,14 @@ test('command syncs selected pages and referenced images while preserving unsele
       'en/qubit.html',
       'en/phase.html',
       'en/circle_notation.html',
+      'en/cpu_vs_qpu_operations.html',
+      'en/x_gate.html',
+      'en/h_gate.html',
+      'en/phase_gate.html',
+      'en/write_operation.html',
+      'en/measurement_operation.html',
+      'en/no_cloning_theorem.html',
+      'en/gate_combination.html',
       'zh-cn/index.html',
       'zh-cn/qpu.html',
       'zh-cn/what_qpu_do_faster.html',
@@ -317,6 +355,14 @@ test('command syncs selected pages and referenced images while preserving unsele
       'zh-cn/qubit.html',
       'zh-cn/phase.html',
       'zh-cn/circle_notation.html',
+      'zh-cn/cpu_vs_qpu_operations.html',
+      'zh-cn/x_gate.html',
+      'zh-cn/h_gate.html',
+      'zh-cn/phase_gate.html',
+      'zh-cn/write_operation.html',
+      'zh-cn/measurement_operation.html',
+      'zh-cn/no_cloning_theorem.html',
+      'zh-cn/gate_combination.html',
       'amplitude_probability.html',
       ...assets,
     ].sort()
@@ -455,6 +501,8 @@ for (const asset of [
   'measurement_operation/index.html',
   'no_cloning_theorem',
   'no_cloning_theorem/index.html',
+  'gate_combination',
+  'gate_combination/index.html',
   'en/p_bit/index.html',
   'zh-cn/p_bit/index.html',
   '_astro/index.js',
