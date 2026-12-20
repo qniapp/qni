@@ -33,12 +33,14 @@ const enImages = [
   'images/en/qpu_cpu_roles.svg',
   'images/en/what_qpu_do_faster/qpu_matrix_and_state.svg',
   'images/en/quantum-circuit/circuit_matrix_bridge.svg',
+  'images/en/p-bit/probability_data_encoding.svg',
 ]
 const zhImages = [
   'images/zh-cn/search_linear.svg',
   'images/zh-cn/qpu_cpu_roles.svg',
   'images/zh-cn/what_qpu_do_faster/qpu_matrix_and_state.svg',
   'images/zh-cn/quantum-circuit/circuit_matrix_bridge.svg',
+  'images/zh-cn/p-bit/probability_data_encoding.svg',
 ]
 const sharedAssets = [
   '_astro/index.js',
@@ -79,12 +81,18 @@ const superpositionPage = '<h1>重ね合わせ状態</h1>'
 const qubitPage = '<h1>量子ビット</h1>'
 const phasePage = '<h1>位相</h1>'
 const circleNotationPage = '<h1>状態ベクトル表示</h1>'
+const cpuVsQpuPage = '<h1>CPU 命令との違い</h1>'
 const enPages = {
   'en/index.html': `<h1>Getting Started</h1><img src="/qni/${enImages[0]}">`,
   'en/qpu/index.html': `<h1>What is a QPU?</h1><img src="/qni/${enImages[1]}">`,
   'en/what_qpu_do_faster/index.html': `<h1>What Are QPUs Good At?</h1><img src="/qni/${enImages[2]}">`,
   'en/quantum_circuit/index.html': `<h1>Quantum Circuits</h1><img src="/qni/${enImages[3]}">`,
   'en/qni_intro/index.html': `<h1>Getting Started with Qni</h1><img src="/qni/${qniIntroImages[0]}">`,
+  'en/p_bit/index.html': `<h1>Probabilistic Bits</h1><img src="/qni/${enImages[4]}">`,
+  'en/superposition/index.html': '<h1>Superposition</h1>',
+  'en/qubit/index.html': '<h1>Qubits</h1>',
+  'en/phase/index.html': '<h1>Phase</h1>',
+  'en/circle_notation/index.html': '<h1>State Vector Notation</h1>',
 }
 const zhPages = {
   'zh-cn/index.html': `<h1>前言</h1><img src="/qni/${zhImages[0]}">`,
@@ -92,6 +100,11 @@ const zhPages = {
   'zh-cn/what_qpu_do_faster/index.html': `<h1>QPU 擅长什么？</h1><img src="/qni/${zhImages[2]}">`,
   'zh-cn/quantum_circuit/index.html': `<h1>量子电路</h1><img src="/qni/${zhImages[3]}">`,
   'zh-cn/qni_intro/index.html': `<h1>Qni 入门</h1><img src="/qni/${qniIntroImages[0]}">`,
+  'zh-cn/p_bit/index.html': `<h1>概率比特</h1><img src="/qni/${zhImages[4]}">`,
+  'zh-cn/superposition/index.html': '<h1>叠加态</h1>',
+  'zh-cn/qubit/index.html': '<h1>量子比特</h1>',
+  'zh-cn/phase/index.html': '<h1>相位</h1>',
+  'zh-cn/circle_notation/index.html': '<h1>状态向量表示</h1>',
 }
 
 async function fixture(t) {
@@ -108,6 +121,7 @@ async function fixture(t) {
     'old/qubit.html': 'old qubit page',
     'old/phase.html': 'old phase page',
     'old/circle_notation.html': 'old circle_notation page',
+    'old/cpu_vs_qpu_operations.html': 'old cpu_vs_qpu_operations page',
     'old/amplitude_probability.html': 'real legacy page',
     'old/images/introduction/qni_screenshot_grover.png': 'legacy screenshot',
     'new/index.html': introduction,
@@ -120,6 +134,7 @@ async function fixture(t) {
     'new/qubit/index.html': qubitPage,
     'new/phase/index.html': phasePage,
     'new/circle_notation/index.html': circleNotationPage,
+    'new/cpu_vs_qpu_operations/index.html': cpuVsQpuPage,
     ...Object.fromEntries(Object.entries(enPages).map(([k, v]) => [`new/${k}`, v])),
     ...Object.fromEntries(Object.entries(zhPages).map(([k, v]) => [`new/${k}`, v])),
     'new/amplitude_probability/index.html': 'must not publish',
@@ -170,8 +185,17 @@ test('command syncs selected pages and referenced images while preserving unsele
   assert.equal(await readFile(join(root, 'old/qubit.html'), 'utf8'), qubitPage)
   assert.equal(await readFile(join(root, 'old/phase.html'), 'utf8'), phasePage)
   assert.equal(await readFile(join(root, 'old/circle_notation.html'), 'utf8'), circleNotationPage)
+  assert.equal(await readFile(join(root, 'old/cpu_vs_qpu_operations.html'), 'utf8'), cpuVsQpuPage)
   assert.equal(await readFile(join(root, 'old/en/index.html'), 'utf8'), enPages['en/index.html'])
   assert.equal(await readFile(join(root, 'old/en/qpu.html'), 'utf8'), enPages['en/qpu/index.html'])
+  assert.equal(
+    await readFile(join(root, 'old/en/p_bit.html'), 'utf8'),
+    enPages['en/p_bit/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/circle_notation.html'), 'utf8'),
+    enPages['en/circle_notation/index.html']
+  )
   assert.equal(
     await readFile(join(root, 'old/zh-cn/index.html'), 'utf8'),
     zhPages['zh-cn/index.html']
@@ -179,6 +203,14 @@ test('command syncs selected pages and referenced images while preserving unsele
   assert.equal(
     await readFile(join(root, 'old/zh-cn/qni_intro.html'), 'utf8'),
     zhPages['zh-cn/qni_intro/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/p_bit.html'), 'utf8'),
+    zhPages['zh-cn/p_bit/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/circle_notation.html'), 'utf8'),
+    zhPages['zh-cn/circle_notation/index.html']
   )
   for (const [file, bytes] of Object.entries(before))
     if (
@@ -193,6 +225,7 @@ test('command syncs selected pages and referenced images while preserving unsele
         'qubit.html',
         'phase.html',
         'circle_notation.html',
+        'cpu_vs_qpu_operations.html',
         'images/introduction/qni_screenshot_grover.png',
       ].includes(file)
     )
@@ -224,16 +257,27 @@ test('command syncs selected pages and referenced images while preserving unsele
       'qubit.html',
       'phase.html',
       'circle_notation.html',
+      'cpu_vs_qpu_operations.html',
       'en/index.html',
       'en/qpu.html',
       'en/what_qpu_do_faster.html',
       'en/quantum_circuit.html',
       'en/qni_intro.html',
+      'en/p_bit.html',
+      'en/superposition.html',
+      'en/qubit.html',
+      'en/phase.html',
+      'en/circle_notation.html',
       'zh-cn/index.html',
       'zh-cn/qpu.html',
       'zh-cn/what_qpu_do_faster.html',
       'zh-cn/quantum_circuit.html',
       'zh-cn/qni_intro.html',
+      'zh-cn/p_bit.html',
+      'zh-cn/superposition.html',
+      'zh-cn/qubit.html',
+      'zh-cn/phase.html',
+      'zh-cn/circle_notation.html',
       'amplitude_probability.html',
       ...assets,
     ].sort()
@@ -358,6 +402,10 @@ for (const asset of [
   'phase/index.html',
   'circle_notation',
   'circle_notation/index.html',
+  'cpu_vs_qpu_operations',
+  'cpu_vs_qpu_operations/index.html',
+  'en/p_bit/index.html',
+  'zh-cn/p_bit/index.html',
   '_astro/index.js',
   'images/search_linear.svg',
   'images',
