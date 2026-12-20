@@ -12,6 +12,7 @@ const syncedPages = [
   { source: 'p_bit/index.html', destination: 'p_bit.html' },
   { source: 'superposition/index.html', destination: 'superposition.html' },
   { source: 'qubit/index.html', destination: 'qubit.html' },
+  { source: 'phase/index.html', destination: 'phase.html' },
   { source: 'en/index.html', destination: 'en/index.html' },
   { source: 'en/qpu/index.html', destination: 'en/qpu.html' },
   { source: 'en/what_qpu_do_faster/index.html', destination: 'en/what_qpu_do_faster.html' },
