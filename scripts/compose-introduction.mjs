@@ -9,6 +9,8 @@ const syncedPages = [
   { source: 'what_qpu_do_faster/index.html', destination: 'what_qpu_do_faster.html' },
   { source: 'quantum_circuit/index.html', destination: 'quantum_circuit.html' },
   { source: 'qni_intro/index.html', destination: 'qni_intro.html' },
+  { source: 'p_bit/index.html', destination: 'p_bit.html' },
+  { source: 'superposition/index.html', destination: 'superposition.html' },
   { source: 'en/index.html', destination: 'en/index.html' },
   { source: 'en/qpu/index.html', destination: 'en/qpu.html' },
   { source: 'en/what_qpu_do_faster/index.html', destination: 'en/what_qpu_do_faster.html' },

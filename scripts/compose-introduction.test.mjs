@@ -27,6 +27,7 @@ const qniIntroImages = [
   'images/qni-intro/qni_live_programming.gif',
   'images/qni-intro/qni_step_execution.gif',
 ]
+const pBitImages = ['images/p-bit/probability_data_encoding.svg']
 const enImages = [
   'images/en/search_linear.svg',
   'images/en/qpu_cpu_roles.svg',
@@ -52,6 +53,7 @@ const imageAssets = [
   ...fasterImages,
   ...circuitImages,
   ...qniIntroImages,
+  ...pBitImages,
   ...enImages,
   ...zhImages,
 ]
@@ -70,6 +72,10 @@ const circuitPage = `<h1>量子回路</h1>${circuitImages
 const qniIntroPage = `<h1>Qni 入門</h1>${qniIntroImages
   .map((file) => `<img src="/qni/${file}">`)
   .join('')}`
+const pBitPage = `<h1>確率的ビット</h1>${pBitImages
+  .map((file) => `<img src="/qni/${file}">`)
+  .join('')}`
+const superpositionPage = '<h1>重ね合わせ状態</h1>'
 const enPages = {
   'en/index.html': `<h1>Getting Started</h1><img src="/qni/${enImages[0]}">`,
   'en/qpu/index.html': `<h1>What is a QPU?</h1><img src="/qni/${enImages[1]}">`,
@@ -94,6 +100,8 @@ async function fixture(t) {
     'old/what_qpu_do_faster.html': 'old what_qpu_do_faster page',
     'old/quantum_circuit.html': 'old quantum_circuit page',
     'old/qni_intro.html': 'old qni_intro page',
+    'old/p_bit.html': 'old p_bit page',
+    'old/superposition.html': 'old superposition page',
     'old/qubit.html': 'real legacy page',
     'old/images/introduction/qni_screenshot_grover.png': 'legacy screenshot',
     'new/index.html': introduction,
@@ -101,6 +109,8 @@ async function fixture(t) {
     'new/what_qpu_do_faster/index.html': fasterPage,
     'new/quantum_circuit/index.html': circuitPage,
     'new/qni_intro/index.html': qniIntroPage,
+    'new/p_bit/index.html': pBitPage,
+    'new/superposition/index.html': superpositionPage,
     ...Object.fromEntries(Object.entries(enPages).map(([k, v]) => [`new/${k}`, v])),
     ...Object.fromEntries(Object.entries(zhPages).map(([k, v]) => [`new/${k}`, v])),
     'new/qubit/index.html': 'must not publish',
@@ -146,6 +156,8 @@ test('command syncs selected pages and referenced images while preserving unsele
   assert.equal(await readFile(join(root, 'old/what_qpu_do_faster.html'), 'utf8'), fasterPage)
   assert.equal(await readFile(join(root, 'old/quantum_circuit.html'), 'utf8'), circuitPage)
   assert.equal(await readFile(join(root, 'old/qni_intro.html'), 'utf8'), qniIntroPage)
+  assert.equal(await readFile(join(root, 'old/p_bit.html'), 'utf8'), pBitPage)
+  assert.equal(await readFile(join(root, 'old/superposition.html'), 'utf8'), superpositionPage)
   assert.equal(await readFile(join(root, 'old/en/index.html'), 'utf8'), enPages['en/index.html'])
   assert.equal(await readFile(join(root, 'old/en/qpu.html'), 'utf8'), enPages['en/qpu/index.html'])
   assert.equal(
@@ -164,6 +176,8 @@ test('command syncs selected pages and referenced images while preserving unsele
         'what_qpu_do_faster.html',
         'quantum_circuit.html',
         'qni_intro.html',
+        'p_bit.html',
+        'superposition.html',
         'images/introduction/qni_screenshot_grover.png',
       ].includes(file)
     )
@@ -180,7 +194,7 @@ test('command syncs selected pages and referenced images while preserving unsele
     await readFile(join(root, 'old/images/qpu_gpu_vs_qpu.svg'), 'utf8'),
     'images/qpu_gpu_vs_qpu.svg'
   )
-  for (const image of [...fasterImages, ...circuitImages, ...qniIntroImages])
+  for (const image of [...fasterImages, ...circuitImages, ...qniIntroImages, ...pBitImages])
     assert.equal(await readFile(join(root, 'old', image), 'utf8'), image)
   assert.deepEqual(
     Object.keys(after).sort(),
@@ -190,6 +204,8 @@ test('command syncs selected pages and referenced images while preserving unsele
       'what_qpu_do_faster.html',
       'quantum_circuit.html',
       'qni_intro.html',
+      'p_bit.html',
+      'superposition.html',
       'en/index.html',
       'en/qpu.html',
       'en/what_qpu_do_faster.html',
@@ -311,6 +327,10 @@ for (const asset of [
   'quantum_circuit/index.html',
   'qni_intro',
   'qni_intro/index.html',
+  'p_bit',
+  'p_bit/index.html',
+  'superposition',
+  'superposition/index.html',
   '_astro/index.js',
   'images/search_linear.svg',
   'images',
