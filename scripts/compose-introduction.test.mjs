@@ -89,6 +89,11 @@ const writeOpPage = '<h1>WRITE 命令</h1>'
 const measurementOpPage = '<h1>MEASUREMENT 命令</h1>'
 const noCloningPage = '<h1>量子複製不可能定理</h1>'
 const gateCombinationPage = '<h1>組み合わせゲート</h1>'
+const amplitudeProbabilityPage = '<h1>振幅の長さと確率</h1>'
+const globalRelativePhasePage = '<h1>全体位相と相対位相</h1>'
+const basisInnerProductPage = '<h1>基底と内積</h1>'
+const matrixAdjointPage = '<h1>行列と随伴</h1>'
+const unitaryObservablePage = '<h1>ユニタリと観測量</h1>'
 const enPages = {
   'en/index.html': `<h1>Getting Started</h1><img src="/qni/${enImages[0]}">`,
   'en/qpu/index.html': `<h1>What is a QPU?</h1><img src="/qni/${enImages[1]}">`,
@@ -108,6 +113,11 @@ const enPages = {
   'en/measurement_operation/index.html': '<h1>MEASUREMENT Operation</h1>',
   'en/no_cloning_theorem/index.html': '<h1>CLONE Operation!?</h1>',
   'en/gate_combination/index.html': '<h1>Combining Gates</h1>',
+  'en/amplitude_probability/index.html': '<h1>Amplitude Magnitude and Probability</h1>',
+  'en/global_relative_phase/index.html': '<h1>Global and Relative Phase</h1>',
+  'en/basis_inner_product/index.html': '<h1>Bases and Inner Products</h1>',
+  'en/matrix_adjoint/index.html': '<h1>Matrices and Adjoints</h1>',
+  'en/unitary_observable/index.html': '<h1>Unitaries and Observables</h1>',
 }
 const zhPages = {
   'zh-cn/index.html': `<h1>前言</h1><img src="/qni/${zhImages[0]}">`,
@@ -128,6 +138,11 @@ const zhPages = {
   'zh-cn/measurement_operation/index.html': '<h1>MEASUREMENT 指令</h1>',
   'zh-cn/no_cloning_theorem/index.html': '<h1>CLONE 指令！？</h1>',
   'zh-cn/gate_combination/index.html': '<h1>组合门</h1>',
+  'zh-cn/amplitude_probability/index.html': '<h1>振幅长度与概率</h1>',
+  'zh-cn/global_relative_phase/index.html': '<h1>全局相位与相对相位</h1>',
+  'zh-cn/basis_inner_product/index.html': '<h1>基与内积</h1>',
+  'zh-cn/matrix_adjoint/index.html': '<h1>矩阵与伴随</h1>',
+  'zh-cn/unitary_observable/index.html': '<h1>幺正矩阵与观测量</h1>',
 }
 
 async function fixture(t) {
@@ -152,7 +167,12 @@ async function fixture(t) {
     'old/measurement_operation.html': 'old measurement_operation page',
     'old/no_cloning_theorem.html': 'old no_cloning_theorem page',
     'old/gate_combination.html': 'old gate_combination page',
-    'old/amplitude_probability.html': 'real legacy page',
+    'old/amplitude_probability.html': 'old amplitude_probability page',
+    'old/global_relative_phase.html': 'old global_relative_phase page',
+    'old/basis_inner_product.html': 'old basis_inner_product page',
+    'old/matrix_adjoint.html': 'old matrix_adjoint page',
+    'old/unitary_observable.html': 'old unitary_observable page',
+    'old/quantum_key_distribution.html': 'real legacy page',
     'old/images/introduction/qni_screenshot_grover.png': 'legacy screenshot',
     'new/index.html': introduction,
     'new/qpu/index.html': qpuPage,
@@ -172,9 +192,14 @@ async function fixture(t) {
     'new/measurement_operation/index.html': measurementOpPage,
     'new/no_cloning_theorem/index.html': noCloningPage,
     'new/gate_combination/index.html': gateCombinationPage,
+    'new/amplitude_probability/index.html': amplitudeProbabilityPage,
+    'new/global_relative_phase/index.html': globalRelativePhasePage,
+    'new/basis_inner_product/index.html': basisInnerProductPage,
+    'new/matrix_adjoint/index.html': matrixAdjointPage,
+    'new/unitary_observable/index.html': unitaryObservablePage,
     ...Object.fromEntries(Object.entries(enPages).map(([k, v]) => [`new/${k}`, v])),
     ...Object.fromEntries(Object.entries(zhPages).map(([k, v]) => [`new/${k}`, v])),
-    'new/amplitude_probability/index.html': 'must not publish',
+    'new/quantum_key_distribution/index.html': 'must not publish',
     'new/app/index.html': 'diagnostic must not publish',
     'new/images/unused.png': 'unused',
     'new/favicon.svg': 'experimental icon must not publish',
@@ -233,6 +258,23 @@ test('command syncs selected pages and referenced images while preserving unsele
   )
   assert.equal(await readFile(join(root, 'old/no_cloning_theorem.html'), 'utf8'), noCloningPage)
   assert.equal(await readFile(join(root, 'old/gate_combination.html'), 'utf8'), gateCombinationPage)
+  assert.equal(
+    await readFile(join(root, 'old/amplitude_probability.html'), 'utf8'),
+    amplitudeProbabilityPage
+  )
+  assert.equal(
+    await readFile(join(root, 'old/global_relative_phase.html'), 'utf8'),
+    globalRelativePhasePage
+  )
+  assert.equal(
+    await readFile(join(root, 'old/basis_inner_product.html'), 'utf8'),
+    basisInnerProductPage
+  )
+  assert.equal(await readFile(join(root, 'old/matrix_adjoint.html'), 'utf8'), matrixAdjointPage)
+  assert.equal(
+    await readFile(join(root, 'old/unitary_observable.html'), 'utf8'),
+    unitaryObservablePage
+  )
   assert.equal(await readFile(join(root, 'old/en/index.html'), 'utf8'), enPages['en/index.html'])
   assert.equal(await readFile(join(root, 'old/en/qpu.html'), 'utf8'), enPages['en/qpu/index.html'])
   assert.equal(
@@ -246,6 +288,26 @@ test('command syncs selected pages and referenced images while preserving unsele
   assert.equal(
     await readFile(join(root, 'old/en/gate_combination.html'), 'utf8'),
     enPages['en/gate_combination/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/amplitude_probability.html'), 'utf8'),
+    enPages['en/amplitude_probability/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/global_relative_phase.html'), 'utf8'),
+    enPages['en/global_relative_phase/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/basis_inner_product.html'), 'utf8'),
+    enPages['en/basis_inner_product/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/matrix_adjoint.html'), 'utf8'),
+    enPages['en/matrix_adjoint/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/unitary_observable.html'), 'utf8'),
+    enPages['en/unitary_observable/index.html']
   )
   assert.equal(
     await readFile(join(root, 'old/zh-cn/index.html'), 'utf8'),
@@ -266,6 +328,26 @@ test('command syncs selected pages and referenced images while preserving unsele
   assert.equal(
     await readFile(join(root, 'old/zh-cn/gate_combination.html'), 'utf8'),
     zhPages['zh-cn/gate_combination/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/amplitude_probability.html'), 'utf8'),
+    zhPages['zh-cn/amplitude_probability/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/global_relative_phase.html'), 'utf8'),
+    zhPages['zh-cn/global_relative_phase/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/basis_inner_product.html'), 'utf8'),
+    zhPages['zh-cn/basis_inner_product/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/matrix_adjoint.html'), 'utf8'),
+    zhPages['zh-cn/matrix_adjoint/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/unitary_observable.html'), 'utf8'),
+    zhPages['zh-cn/unitary_observable/index.html']
   )
   for (const [file, bytes] of Object.entries(before))
     if (
@@ -288,6 +370,16 @@ test('command syncs selected pages and referenced images while preserving unsele
         'measurement_operation.html',
         'no_cloning_theorem.html',
         'gate_combination.html',
+        'amplitude_probability.html',
+        'global_relative_phase.html',
+        'basis_inner_product.html',
+        'matrix_adjoint.html',
+        'unitary_observable.html',
+        'amplitude_probability.html',
+        'global_relative_phase.html',
+        'basis_inner_product.html',
+        'matrix_adjoint.html',
+        'unitary_observable.html',
         'images/introduction/qni_screenshot_grover.png',
       ].includes(file)
     )
@@ -327,6 +419,11 @@ test('command syncs selected pages and referenced images while preserving unsele
       'measurement_operation.html',
       'no_cloning_theorem.html',
       'gate_combination.html',
+      'amplitude_probability.html',
+      'global_relative_phase.html',
+      'basis_inner_product.html',
+      'matrix_adjoint.html',
+      'unitary_observable.html',
       'en/index.html',
       'en/qpu.html',
       'en/what_qpu_do_faster.html',
@@ -345,6 +442,11 @@ test('command syncs selected pages and referenced images while preserving unsele
       'en/measurement_operation.html',
       'en/no_cloning_theorem.html',
       'en/gate_combination.html',
+      'en/amplitude_probability.html',
+      'en/global_relative_phase.html',
+      'en/basis_inner_product.html',
+      'en/matrix_adjoint.html',
+      'en/unitary_observable.html',
       'zh-cn/index.html',
       'zh-cn/qpu.html',
       'zh-cn/what_qpu_do_faster.html',
@@ -363,7 +465,12 @@ test('command syncs selected pages and referenced images while preserving unsele
       'zh-cn/measurement_operation.html',
       'zh-cn/no_cloning_theorem.html',
       'zh-cn/gate_combination.html',
-      'amplitude_probability.html',
+      'zh-cn/amplitude_probability.html',
+      'zh-cn/global_relative_phase.html',
+      'zh-cn/basis_inner_product.html',
+      'zh-cn/matrix_adjoint.html',
+      'zh-cn/unitary_observable.html',
+      'quantum_key_distribution.html',
       ...assets,
     ].sort()
   )
@@ -461,7 +568,7 @@ for (const image of imageAssets) {
     assert.equal(compose(root).status, 0)
     assert.equal(await readFile(join(root, 'old', image), 'utf8'), image)
     assert.equal(
-      await readFile(join(root, 'old/amplitude_probability.html'), 'utf8'),
+      await readFile(join(root, 'old/quantum_key_distribution.html'), 'utf8'),
       'real legacy page'
     )
   })
@@ -503,6 +610,16 @@ for (const asset of [
   'no_cloning_theorem/index.html',
   'gate_combination',
   'gate_combination/index.html',
+  'amplitude_probability',
+  'amplitude_probability/index.html',
+  'global_relative_phase',
+  'global_relative_phase/index.html',
+  'basis_inner_product',
+  'basis_inner_product/index.html',
+  'matrix_adjoint',
+  'matrix_adjoint/index.html',
+  'unitary_observable',
+  'unitary_observable/index.html',
   'en/p_bit/index.html',
   'zh-cn/p_bit/index.html',
   '_astro/index.js',
@@ -522,7 +639,7 @@ for (const asset of [
 test('images mentioned only by unsynced pages are not copied; unreferenced old images remain', async (t) => {
   const root = await fixture(t)
   await writeFile(
-    join(root, 'new/amplitude_probability/index.html'),
+    join(root, 'new/quantum_key_distribution/index.html'),
     '<img src="images/unused.png">'
   )
   await writeFile(join(root, 'old/images/unused.png'), 'keep legacy image')
