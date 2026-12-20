@@ -78,6 +78,7 @@ const pBitPage = `<h1>確率的ビット</h1>${pBitImages
 const superpositionPage = '<h1>重ね合わせ状態</h1>'
 const qubitPage = '<h1>量子ビット</h1>'
 const phasePage = '<h1>位相</h1>'
+const circleNotationPage = '<h1>状態ベクトル表示</h1>'
 const enPages = {
   'en/index.html': `<h1>Getting Started</h1><img src="/qni/${enImages[0]}">`,
   'en/qpu/index.html': `<h1>What is a QPU?</h1><img src="/qni/${enImages[1]}">`,
@@ -106,7 +107,8 @@ async function fixture(t) {
     'old/superposition.html': 'old superposition page',
     'old/qubit.html': 'old qubit page',
     'old/phase.html': 'old phase page',
-    'old/circle_notation.html': 'real legacy page',
+    'old/circle_notation.html': 'old circle_notation page',
+    'old/amplitude_probability.html': 'real legacy page',
     'old/images/introduction/qni_screenshot_grover.png': 'legacy screenshot',
     'new/index.html': introduction,
     'new/qpu/index.html': qpuPage,
@@ -117,9 +119,10 @@ async function fixture(t) {
     'new/superposition/index.html': superpositionPage,
     'new/qubit/index.html': qubitPage,
     'new/phase/index.html': phasePage,
+    'new/circle_notation/index.html': circleNotationPage,
     ...Object.fromEntries(Object.entries(enPages).map(([k, v]) => [`new/${k}`, v])),
     ...Object.fromEntries(Object.entries(zhPages).map(([k, v]) => [`new/${k}`, v])),
-    'new/circle_notation/index.html': 'must not publish',
+    'new/amplitude_probability/index.html': 'must not publish',
     'new/app/index.html': 'diagnostic must not publish',
     'new/images/unused.png': 'unused',
     'new/favicon.svg': 'experimental icon must not publish',
@@ -166,6 +169,7 @@ test('command syncs selected pages and referenced images while preserving unsele
   assert.equal(await readFile(join(root, 'old/superposition.html'), 'utf8'), superpositionPage)
   assert.equal(await readFile(join(root, 'old/qubit.html'), 'utf8'), qubitPage)
   assert.equal(await readFile(join(root, 'old/phase.html'), 'utf8'), phasePage)
+  assert.equal(await readFile(join(root, 'old/circle_notation.html'), 'utf8'), circleNotationPage)
   assert.equal(await readFile(join(root, 'old/en/index.html'), 'utf8'), enPages['en/index.html'])
   assert.equal(await readFile(join(root, 'old/en/qpu.html'), 'utf8'), enPages['en/qpu/index.html'])
   assert.equal(
@@ -188,6 +192,7 @@ test('command syncs selected pages and referenced images while preserving unsele
         'superposition.html',
         'qubit.html',
         'phase.html',
+        'circle_notation.html',
         'images/introduction/qni_screenshot_grover.png',
       ].includes(file)
     )
@@ -218,6 +223,7 @@ test('command syncs selected pages and referenced images while preserving unsele
       'superposition.html',
       'qubit.html',
       'phase.html',
+      'circle_notation.html',
       'en/index.html',
       'en/qpu.html',
       'en/what_qpu_do_faster.html',
@@ -228,7 +234,7 @@ test('command syncs selected pages and referenced images while preserving unsele
       'zh-cn/what_qpu_do_faster.html',
       'zh-cn/quantum_circuit.html',
       'zh-cn/qni_intro.html',
-      'circle_notation.html',
+      'amplitude_probability.html',
       ...assets,
     ].sort()
   )
@@ -325,7 +331,10 @@ for (const image of imageAssets) {
     await writeFile(join(root, 'old', image), 'previous image')
     assert.equal(compose(root).status, 0)
     assert.equal(await readFile(join(root, 'old', image), 'utf8'), image)
-    assert.equal(await readFile(join(root, 'old/circle_notation.html'), 'utf8'), 'real legacy page')
+    assert.equal(
+      await readFile(join(root, 'old/amplitude_probability.html'), 'utf8'),
+      'real legacy page'
+    )
   })
 }
 
@@ -347,6 +356,8 @@ for (const asset of [
   'qubit/index.html',
   'phase',
   'phase/index.html',
+  'circle_notation',
+  'circle_notation/index.html',
   '_astro/index.js',
   'images/search_linear.svg',
   'images',
@@ -363,7 +374,10 @@ for (const asset of [
 
 test('images mentioned only by unsynced pages are not copied; unreferenced old images remain', async (t) => {
   const root = await fixture(t)
-  await writeFile(join(root, 'new/circle_notation/index.html'), '<img src="images/unused.png">')
+  await writeFile(
+    join(root, 'new/amplitude_probability/index.html'),
+    '<img src="images/unused.png">'
+  )
   await writeFile(join(root, 'old/images/unused.png'), 'keep legacy image')
   assert.equal(compose(root).status, 0)
   assert.equal(await readFile(join(root, 'old/images/unused.png'), 'utf8'), 'keep legacy image')
