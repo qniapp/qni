@@ -21,6 +21,7 @@ const syncedPages = [
   { source: 'write_operation/index.html', destination: 'write_operation.html' },
   { source: 'measurement_operation/index.html', destination: 'measurement_operation.html' },
   { source: 'no_cloning_theorem/index.html', destination: 'no_cloning_theorem.html' },
+  { source: 'gate_combination/index.html', destination: 'gate_combination.html' },
   { source: 'en/index.html', destination: 'en/index.html' },
   { source: 'en/qpu/index.html', destination: 'en/qpu.html' },
   { source: 'en/what_qpu_do_faster/index.html', destination: 'en/what_qpu_do_faster.html' },
@@ -31,6 +32,14 @@ const syncedPages = [
   { source: 'en/qubit/index.html', destination: 'en/qubit.html' },
   { source: 'en/phase/index.html', destination: 'en/phase.html' },
   { source: 'en/circle_notation/index.html', destination: 'en/circle_notation.html' },
+  { source: 'en/cpu_vs_qpu_operations/index.html', destination: 'en/cpu_vs_qpu_operations.html' },
+  { source: 'en/x_gate/index.html', destination: 'en/x_gate.html' },
+  { source: 'en/h_gate/index.html', destination: 'en/h_gate.html' },
+  { source: 'en/phase_gate/index.html', destination: 'en/phase_gate.html' },
+  { source: 'en/write_operation/index.html', destination: 'en/write_operation.html' },
+  { source: 'en/measurement_operation/index.html', destination: 'en/measurement_operation.html' },
+  { source: 'en/no_cloning_theorem/index.html', destination: 'en/no_cloning_theorem.html' },
+  { source: 'en/gate_combination/index.html', destination: 'en/gate_combination.html' },
   { source: 'zh-cn/index.html', destination: 'zh-cn/index.html' },
   { source: 'zh-cn/qpu/index.html', destination: 'zh-cn/qpu.html' },
   { source: 'zh-cn/what_qpu_do_faster/index.html', destination: 'zh-cn/what_qpu_do_faster.html' },
@@ -41,6 +50,20 @@ const syncedPages = [
   { source: 'zh-cn/qubit/index.html', destination: 'zh-cn/qubit.html' },
   { source: 'zh-cn/phase/index.html', destination: 'zh-cn/phase.html' },
   { source: 'zh-cn/circle_notation/index.html', destination: 'zh-cn/circle_notation.html' },
+  {
+    source: 'zh-cn/cpu_vs_qpu_operations/index.html',
+    destination: 'zh-cn/cpu_vs_qpu_operations.html',
+  },
+  { source: 'zh-cn/x_gate/index.html', destination: 'zh-cn/x_gate.html' },
+  { source: 'zh-cn/h_gate/index.html', destination: 'zh-cn/h_gate.html' },
+  { source: 'zh-cn/phase_gate/index.html', destination: 'zh-cn/phase_gate.html' },
+  { source: 'zh-cn/write_operation/index.html', destination: 'zh-cn/write_operation.html' },
+  {
+    source: 'zh-cn/measurement_operation/index.html',
+    destination: 'zh-cn/measurement_operation.html',
+  },
+  { source: 'zh-cn/no_cloning_theorem/index.html', destination: 'zh-cn/no_cloning_theorem.html' },
+  { source: 'zh-cn/gate_combination/index.html', destination: 'zh-cn/gate_combination.html' },
 ]
 const sharedAssets = ['_astro', 'qni-webgpu', 'qni-favicon.ico', 'mathjax']
 
