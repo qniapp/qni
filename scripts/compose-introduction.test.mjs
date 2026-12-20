@@ -85,6 +85,7 @@ const cpuVsQpuPage = '<h1>CPU 命令との違い</h1>'
 const xGatePage = '<h1>X ゲート (量子 NOT)</h1>'
 const hGatePage = '<h1>H ゲート (アダマール)</h1>'
 const phaseGatePage = '<h1>PHASE ゲート</h1>'
+const writeOpPage = '<h1>WRITE 命令</h1>'
 const enPages = {
   'en/index.html': `<h1>Getting Started</h1><img src="/qni/${enImages[0]}">`,
   'en/qpu/index.html': `<h1>What is a QPU?</h1><img src="/qni/${enImages[1]}">`,
@@ -128,6 +129,7 @@ async function fixture(t) {
     'old/x_gate.html': 'old x_gate page',
     'old/h_gate.html': 'old h_gate page',
     'old/phase_gate.html': 'old phase_gate page',
+    'old/write_operation.html': 'old write_operation page',
     'old/amplitude_probability.html': 'real legacy page',
     'old/images/introduction/qni_screenshot_grover.png': 'legacy screenshot',
     'new/index.html': introduction,
@@ -144,6 +146,7 @@ async function fixture(t) {
     'new/x_gate/index.html': xGatePage,
     'new/h_gate/index.html': hGatePage,
     'new/phase_gate/index.html': phaseGatePage,
+    'new/write_operation/index.html': writeOpPage,
     ...Object.fromEntries(Object.entries(enPages).map(([k, v]) => [`new/${k}`, v])),
     ...Object.fromEntries(Object.entries(zhPages).map(([k, v]) => [`new/${k}`, v])),
     'new/amplitude_probability/index.html': 'must not publish',
@@ -198,6 +201,7 @@ test('command syncs selected pages and referenced images while preserving unsele
   assert.equal(await readFile(join(root, 'old/x_gate.html'), 'utf8'), xGatePage)
   assert.equal(await readFile(join(root, 'old/h_gate.html'), 'utf8'), hGatePage)
   assert.equal(await readFile(join(root, 'old/phase_gate.html'), 'utf8'), phaseGatePage)
+  assert.equal(await readFile(join(root, 'old/write_operation.html'), 'utf8'), writeOpPage)
   assert.equal(await readFile(join(root, 'old/en/index.html'), 'utf8'), enPages['en/index.html'])
   assert.equal(await readFile(join(root, 'old/en/qpu.html'), 'utf8'), enPages['en/qpu/index.html'])
   assert.equal(
@@ -241,6 +245,7 @@ test('command syncs selected pages and referenced images while preserving unsele
         'x_gate.html',
         'h_gate.html',
         'phase_gate.html',
+        'write_operation.html',
         'images/introduction/qni_screenshot_grover.png',
       ].includes(file)
     )
@@ -276,6 +281,7 @@ test('command syncs selected pages and referenced images while preserving unsele
       'x_gate.html',
       'h_gate.html',
       'phase_gate.html',
+      'write_operation.html',
       'en/index.html',
       'en/qpu.html',
       'en/what_qpu_do_faster.html',
@@ -428,6 +434,8 @@ for (const asset of [
   'h_gate/index.html',
   'phase_gate',
   'phase_gate/index.html',
+  'write_operation',
+  'write_operation/index.html',
   'en/p_bit/index.html',
   'zh-cn/p_bit/index.html',
   '_astro/index.js',
