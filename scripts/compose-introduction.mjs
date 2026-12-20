@@ -19,6 +19,7 @@ const syncedPages = [
   { source: 'h_gate/index.html', destination: 'h_gate.html' },
   { source: 'phase_gate/index.html', destination: 'phase_gate.html' },
   { source: 'write_operation/index.html', destination: 'write_operation.html' },
+  { source: 'measurement_operation/index.html', destination: 'measurement_operation.html' },
   { source: 'en/index.html', destination: 'en/index.html' },
   { source: 'en/qpu/index.html', destination: 'en/qpu.html' },
   { source: 'en/what_qpu_do_faster/index.html', destination: 'en/what_qpu_do_faster.html' },
