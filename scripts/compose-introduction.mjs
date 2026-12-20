@@ -17,6 +17,7 @@ const syncedPages = [
   { source: 'cpu_vs_qpu_operations/index.html', destination: 'cpu_vs_qpu_operations.html' },
   { source: 'x_gate/index.html', destination: 'x_gate.html' },
   { source: 'h_gate/index.html', destination: 'h_gate.html' },
+  { source: 'phase_gate/index.html', destination: 'phase_gate.html' },
   { source: 'en/index.html', destination: 'en/index.html' },
   { source: 'en/qpu/index.html', destination: 'en/qpu.html' },
   { source: 'en/what_qpu_do_faster/index.html', destination: 'en/what_qpu_do_faster.html' },
