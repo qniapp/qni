@@ -56,6 +56,16 @@ const syncedPages = [
   { source: 'tensor_product_state/index.html', destination: 'tensor_product_state.html' },
   { source: 'tensor_product_gates/index.html', destination: 'tensor_product_gates.html' },
   { source: 'entangled_state/index.html', destination: 'entangled_state.html' },
+  { source: 'disentangle/index.html', destination: 'disentangle.html' },
+  { source: 'entanglement_operation/index.html', destination: 'entanglement_operation.html' },
+  {
+    source: 'discriminating_bell_states/index.html',
+    destination: 'discriminating_bell_states.html',
+  },
+  {
+    source: 'superdense_coding_circuit/index.html',
+    destination: 'superdense_coding_circuit.html',
+  },
   { source: 'en/index.html', destination: 'en/index.html' },
   { source: 'en/qpu/index.html', destination: 'en/qpu.html' },
   { source: 'en/what_qpu_do_faster/index.html', destination: 'en/what_qpu_do_faster.html' },
@@ -108,6 +118,19 @@ const syncedPages = [
   { source: 'en/tensor_product_state/index.html', destination: 'en/tensor_product_state.html' },
   { source: 'en/tensor_product_gates/index.html', destination: 'en/tensor_product_gates.html' },
   { source: 'en/entangled_state/index.html', destination: 'en/entangled_state.html' },
+  { source: 'en/disentangle/index.html', destination: 'en/disentangle.html' },
+  {
+    source: 'en/entanglement_operation/index.html',
+    destination: 'en/entanglement_operation.html',
+  },
+  {
+    source: 'en/discriminating_bell_states/index.html',
+    destination: 'en/discriminating_bell_states.html',
+  },
+  {
+    source: 'en/superdense_coding_circuit/index.html',
+    destination: 'en/superdense_coding_circuit.html',
+  },
   { source: 'zh-cn/index.html', destination: 'zh-cn/index.html' },
   { source: 'zh-cn/qpu/index.html', destination: 'zh-cn/qpu.html' },
   { source: 'zh-cn/what_qpu_do_faster/index.html', destination: 'zh-cn/what_qpu_do_faster.html' },
@@ -199,6 +222,19 @@ const syncedPages = [
     destination: 'zh-cn/tensor_product_gates.html',
   },
   { source: 'zh-cn/entangled_state/index.html', destination: 'zh-cn/entangled_state.html' },
+  { source: 'zh-cn/disentangle/index.html', destination: 'zh-cn/disentangle.html' },
+  {
+    source: 'zh-cn/entanglement_operation/index.html',
+    destination: 'zh-cn/entanglement_operation.html',
+  },
+  {
+    source: 'zh-cn/discriminating_bell_states/index.html',
+    destination: 'zh-cn/discriminating_bell_states.html',
+  },
+  {
+    source: 'zh-cn/superdense_coding_circuit/index.html',
+    destination: 'zh-cn/superdense_coding_circuit.html',
+  },
 ]
 const sharedAssets = ['_astro', 'qni-webgpu', 'qni-favicon.ico', 'mathjax']
 

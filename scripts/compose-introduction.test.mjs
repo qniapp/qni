@@ -114,6 +114,10 @@ const entanglementPage = '<h1>量子もつれ</h1>'
 const tensorProductStatePage = '<h1>積状態の振幅表</h1>'
 const tensorProductGatesPage = '<h1>ゲートのテンソル積</h1>'
 const entangledStatePage = '<h1>積に分けられない状態</h1>'
+const disentanglePage = '<h1>もつれをほどく</h1>'
+const entanglementOperationPage = '<h1>もつれを操作する</h1>'
+const discriminatingBellStatesPage = '<h1>ベル状態の判別</h1>'
+const superdenseCodingCircuitPage = '<h1>超密度符号化回路</h1>'
 const enPages = {
   'en/index.html': `<h1>Getting Started</h1><img src="/qni/${enImages[0]}">`,
   'en/qpu/index.html': `<h1>What is a QPU?</h1><img src="/qni/${enImages[1]}">`,
@@ -158,6 +162,10 @@ const enPages = {
   'en/tensor_product_state/index.html': '<h1>Product-State Amplitude Table</h1>',
   'en/tensor_product_gates/index.html': '<h1>Tensor Product of Gates</h1>',
   'en/entangled_state/index.html': '<h1>Non-Factorable States</h1>',
+  'en/disentangle/index.html': '<h1>Disentangling</h1>',
+  'en/entanglement_operation/index.html': '<h1>Operating on Entanglement</h1>',
+  'en/discriminating_bell_states/index.html': '<h1>Discriminating Bell States</h1>',
+  'en/superdense_coding_circuit/index.html': '<h1>Superdense Coding Circuit</h1>',
 }
 const zhPages = {
   'zh-cn/index.html': `<h1>前言</h1><img src="/qni/${zhImages[0]}">`,
@@ -203,6 +211,10 @@ const zhPages = {
   'zh-cn/tensor_product_state/index.html': '<h1>积态的振幅表</h1>',
   'zh-cn/tensor_product_gates/index.html': '<h1>门的张量积</h1>',
   'zh-cn/entangled_state/index.html': '<h1>不可分解的状态</h1>',
+  'zh-cn/disentangle/index.html': '<h1>解开纠缠</h1>',
+  'zh-cn/entanglement_operation/index.html': '<h1>操作纠缠态</h1>',
+  'zh-cn/discriminating_bell_states/index.html': '<h1>区分贝尔态</h1>',
+  'zh-cn/superdense_coding_circuit/index.html': '<h1>超密集编码电路</h1>',
 }
 
 async function fixture(t) {
@@ -252,7 +264,11 @@ async function fixture(t) {
     'old/tensor_product_state.html': 'old tensor_product_state page',
     'old/tensor_product_gates.html': 'old tensor_product_gates page',
     'old/entangled_state.html': 'old entangled_state page',
-    'old/disentangle.html': 'real legacy page',
+    'old/disentangle.html': 'old disentangle page',
+    'old/entanglement_operation.html': 'old entanglement_operation page',
+    'old/discriminating_bell_states.html': 'old discriminating_bell_states page',
+    'old/superdense_coding_circuit.html': 'old superdense_coding_circuit page',
+    'old/teleportation_circuit.html': 'real legacy page',
     'old/images/introduction/qni_screenshot_grover.png': 'legacy screenshot',
     'new/index.html': introduction,
     'new/qpu/index.html': qpuPage,
@@ -297,9 +313,13 @@ async function fixture(t) {
     'new/tensor_product_state/index.html': tensorProductStatePage,
     'new/tensor_product_gates/index.html': tensorProductGatesPage,
     'new/entangled_state/index.html': entangledStatePage,
+    'new/disentangle/index.html': disentanglePage,
+    'new/entanglement_operation/index.html': entanglementOperationPage,
+    'new/discriminating_bell_states/index.html': discriminatingBellStatesPage,
+    'new/superdense_coding_circuit/index.html': superdenseCodingCircuitPage,
     ...Object.fromEntries(Object.entries(enPages).map(([k, v]) => [`new/${k}`, v])),
     ...Object.fromEntries(Object.entries(zhPages).map(([k, v]) => [`new/${k}`, v])),
-    'new/disentangle/index.html': 'must not publish',
+    'new/teleportation_circuit/index.html': 'must not publish',
     'new/app/index.html': 'diagnostic must not publish',
     'new/images/unused.png': 'unused',
     'new/favicon.svg': 'experimental icon must not publish',
@@ -425,6 +445,19 @@ test('command syncs selected pages and referenced images while preserving unsele
     tensorProductGatesPage
   )
   assert.equal(await readFile(join(root, 'old/entangled_state.html'), 'utf8'), entangledStatePage)
+  assert.equal(await readFile(join(root, 'old/disentangle.html'), 'utf8'), disentanglePage)
+  assert.equal(
+    await readFile(join(root, 'old/entanglement_operation.html'), 'utf8'),
+    entanglementOperationPage
+  )
+  assert.equal(
+    await readFile(join(root, 'old/discriminating_bell_states.html'), 'utf8'),
+    discriminatingBellStatesPage
+  )
+  assert.equal(
+    await readFile(join(root, 'old/superdense_coding_circuit.html'), 'utf8'),
+    superdenseCodingCircuitPage
+  )
   assert.equal(await readFile(join(root, 'old/en/index.html'), 'utf8'), enPages['en/index.html'])
   assert.equal(await readFile(join(root, 'old/en/qpu.html'), 'utf8'), enPages['en/qpu/index.html'])
   assert.equal(
@@ -534,6 +567,22 @@ test('command syncs selected pages and referenced images while preserving unsele
   assert.equal(
     await readFile(join(root, 'old/en/entangled_state.html'), 'utf8'),
     enPages['en/entangled_state/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/disentangle.html'), 'utf8'),
+    enPages['en/disentangle/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/entanglement_operation.html'), 'utf8'),
+    enPages['en/entanglement_operation/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/discriminating_bell_states.html'), 'utf8'),
+    enPages['en/discriminating_bell_states/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/superdense_coding_circuit.html'), 'utf8'),
+    enPages['en/superdense_coding_circuit/index.html']
   )
   assert.equal(
     await readFile(join(root, 'old/zh-cn/index.html'), 'utf8'),
@@ -651,6 +700,22 @@ test('command syncs selected pages and referenced images while preserving unsele
     await readFile(join(root, 'old/zh-cn/entangled_state.html'), 'utf8'),
     zhPages['zh-cn/entangled_state/index.html']
   )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/disentangle.html'), 'utf8'),
+    zhPages['zh-cn/disentangle/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/entanglement_operation.html'), 'utf8'),
+    zhPages['zh-cn/entanglement_operation/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/discriminating_bell_states.html'), 'utf8'),
+    zhPages['zh-cn/discriminating_bell_states/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/superdense_coding_circuit.html'), 'utf8'),
+    zhPages['zh-cn/superdense_coding_circuit/index.html']
+  )
   for (const [file, bytes] of Object.entries(before))
     if (
       ![
@@ -697,6 +762,14 @@ test('command syncs selected pages and referenced images while preserving unsele
         'tensor_product_state.html',
         'tensor_product_gates.html',
         'entangled_state.html',
+        'teleportation_circuit.html',
+        'entanglement_operation.html',
+        'discriminating_bell_states.html',
+        'superdense_coding_circuit.html',
+        'disentangle.html',
+        'entanglement_operation.html',
+        'discriminating_bell_states.html',
+        'superdense_coding_circuit.html',
         'images/introduction/qni_screenshot_grover.png',
       ].includes(file)
     )
@@ -761,6 +834,10 @@ test('command syncs selected pages and referenced images while preserving unsele
       'tensor_product_state.html',
       'tensor_product_gates.html',
       'entangled_state.html',
+      'disentangle.html',
+      'entanglement_operation.html',
+      'discriminating_bell_states.html',
+      'superdense_coding_circuit.html',
       'en/index.html',
       'en/qpu.html',
       'en/what_qpu_do_faster.html',
@@ -804,6 +881,10 @@ test('command syncs selected pages and referenced images while preserving unsele
       'en/tensor_product_state.html',
       'en/tensor_product_gates.html',
       'en/entangled_state.html',
+      'en/disentangle.html',
+      'en/entanglement_operation.html',
+      'en/discriminating_bell_states.html',
+      'en/superdense_coding_circuit.html',
       'zh-cn/index.html',
       'zh-cn/qpu.html',
       'zh-cn/what_qpu_do_faster.html',
@@ -847,7 +928,11 @@ test('command syncs selected pages and referenced images while preserving unsele
       'zh-cn/tensor_product_state.html',
       'zh-cn/tensor_product_gates.html',
       'zh-cn/entangled_state.html',
-      'disentangle.html',
+      'zh-cn/disentangle.html',
+      'zh-cn/entanglement_operation.html',
+      'zh-cn/discriminating_bell_states.html',
+      'zh-cn/superdense_coding_circuit.html',
+      'teleportation_circuit.html',
       ...assets,
     ].sort()
   )
@@ -944,7 +1029,10 @@ for (const image of imageAssets) {
     await writeFile(join(root, 'old', image), 'previous image')
     assert.equal(compose(root).status, 0)
     assert.equal(await readFile(join(root, 'old', image), 'utf8'), image)
-    assert.equal(await readFile(join(root, 'old/disentangle.html'), 'utf8'), 'real legacy page')
+    assert.equal(
+      await readFile(join(root, 'old/teleportation_circuit.html'), 'utf8'),
+      'real legacy page'
+    )
   })
 }
 
@@ -1034,6 +1122,14 @@ for (const asset of [
   'tensor_product_gates/index.html',
   'entangled_state',
   'entangled_state/index.html',
+  'disentangle',
+  'disentangle/index.html',
+  'entanglement_operation',
+  'entanglement_operation/index.html',
+  'discriminating_bell_states',
+  'discriminating_bell_states/index.html',
+  'superdense_coding_circuit',
+  'superdense_coding_circuit/index.html',
   'en/p_bit/index.html',
   'zh-cn/p_bit/index.html',
   '_astro/index.js',
@@ -1052,7 +1148,10 @@ for (const asset of [
 
 test('images mentioned only by unsynced pages are not copied; unreferenced old images remain', async (t) => {
   const root = await fixture(t)
-  await writeFile(join(root, 'new/disentangle/index.html'), '<img src="images/unused.png">')
+  await writeFile(
+    join(root, 'new/teleportation_circuit/index.html'),
+    '<img src="images/unused.png">'
+  )
   await writeFile(join(root, 'old/images/unused.png'), 'keep legacy image')
   assert.equal(compose(root).status, 0)
   assert.equal(await readFile(join(root, 'old/images/unused.png'), 'utf8'), 'keep legacy image')
