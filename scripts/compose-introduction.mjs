@@ -76,6 +76,11 @@ const syncedPages = [
     destination: 'long_distance_entanglement.html',
   },
   { source: 'bell_inequality_e91/index.html', destination: 'bell_inequality_e91.html' },
+  { source: 'increment_circuit/index.html', destination: 'increment_circuit.html' },
+  { source: 'decrement_circuit/index.html', destination: 'decrement_circuit.html' },
+  { source: 'addition_circuit/index.html', destination: 'addition_circuit.html' },
+  { source: 'subtraction_circuit/index.html', destination: 'subtraction_circuit.html' },
+  { source: 'multiplication_circuit/index.html', destination: 'multiplication_circuit.html' },
   { source: 'en/index.html', destination: 'en/index.html' },
   { source: 'en/qpu/index.html', destination: 'en/qpu.html' },
   { source: 'en/what_qpu_do_faster/index.html', destination: 'en/what_qpu_do_faster.html' },
@@ -154,6 +159,14 @@ const syncedPages = [
     destination: 'en/long_distance_entanglement.html',
   },
   { source: 'en/bell_inequality_e91/index.html', destination: 'en/bell_inequality_e91.html' },
+  { source: 'en/increment_circuit/index.html', destination: 'en/increment_circuit.html' },
+  { source: 'en/decrement_circuit/index.html', destination: 'en/decrement_circuit.html' },
+  { source: 'en/addition_circuit/index.html', destination: 'en/addition_circuit.html' },
+  { source: 'en/subtraction_circuit/index.html', destination: 'en/subtraction_circuit.html' },
+  {
+    source: 'en/multiplication_circuit/index.html',
+    destination: 'en/multiplication_circuit.html',
+  },
   { source: 'zh-cn/index.html', destination: 'zh-cn/index.html' },
   { source: 'zh-cn/qpu/index.html', destination: 'zh-cn/qpu.html' },
   { source: 'zh-cn/what_qpu_do_faster/index.html', destination: 'zh-cn/what_qpu_do_faster.html' },
@@ -273,6 +286,17 @@ const syncedPages = [
   {
     source: 'zh-cn/bell_inequality_e91/index.html',
     destination: 'zh-cn/bell_inequality_e91.html',
+  },
+  { source: 'zh-cn/increment_circuit/index.html', destination: 'zh-cn/increment_circuit.html' },
+  { source: 'zh-cn/decrement_circuit/index.html', destination: 'zh-cn/decrement_circuit.html' },
+  { source: 'zh-cn/addition_circuit/index.html', destination: 'zh-cn/addition_circuit.html' },
+  {
+    source: 'zh-cn/subtraction_circuit/index.html',
+    destination: 'zh-cn/subtraction_circuit.html',
+  },
+  {
+    source: 'zh-cn/multiplication_circuit/index.html',
+    destination: 'zh-cn/multiplication_circuit.html',
   },
 ]
 const sharedAssets = ['_astro', 'qni-webgpu', 'qni-favicon.ico', 'mathjax']
