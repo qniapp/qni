@@ -140,6 +140,10 @@ const groverIamPage = '<h1>折り返し変換</h1>'
 const groverIterationPage = '<h1>グローバー反復</h1>'
 const multipleMarkedValuesPage = '<h1>複数の位相反転</h1>'
 const groverIamIndetailPage = '<h1>折り返しの仕組み</h1>'
+const readoutOfPatternsPage = '<h1>パターンの読み出し</h1>'
+const inverseQftPage = '<h1>逆 QFT</h1>'
+const insideTheQftPage = '<h1>QFT の内部</h1>'
+const qftAdderPage = '<h1>QFT 足し算</h1>'
 const enPages = {
   'en/index.html': `<h1>Getting Started</h1><img src="/qni/${enImages[0]}">`,
   'en/qpu/index.html': `<h1>What is a QPU?</h1><img src="/qni/${enImages[1]}">`,
@@ -210,6 +214,10 @@ const enPages = {
   'en/grover_iteration/index.html': '<h1>Grover Iteration</h1>',
   'en/multiple_marked_values/index.html': '<h1>Multiple Marked Values</h1>',
   'en/grover_iam_indetail/index.html': '<h1>How Reflection Works</h1>',
+  'en/readout_of_patterns/index.html': '<h1>Reading Out Patterns</h1>',
+  'en/inverse_qft/index.html': '<h1>Inverse QFT</h1>',
+  'en/inside_the_qft/index.html': '<h1>Inside the QFT</h1>',
+  'en/qft_adder/index.html': '<h1>QFT Adder</h1>',
 }
 const zhPages = {
   'zh-cn/index.html': `<h1>前言</h1><img src="/qni/${zhImages[0]}">`,
@@ -281,6 +289,10 @@ const zhPages = {
   'zh-cn/grover_iteration/index.html': '<h1>格罗弗迭代</h1>',
   'zh-cn/multiple_marked_values/index.html': '<h1>放大多个振幅</h1>',
   'zh-cn/grover_iam_indetail/index.html': '<h1>翻折的原理</h1>',
+  'zh-cn/readout_of_patterns/index.html': '<h1>读取周期模式</h1>',
+  'zh-cn/inverse_qft/index.html': '<h1>逆 QFT</h1>',
+  'zh-cn/inside_the_qft/index.html': '<h1>QFT 的内部</h1>',
+  'zh-cn/qft_adder/index.html': '<h1>QFT 加法</h1>',
 }
 
 async function fixture(t) {
@@ -356,7 +368,11 @@ async function fixture(t) {
     'old/grover_iteration.html': 'old grover_iteration page',
     'old/multiple_marked_values.html': 'old multiple_marked_values page',
     'old/grover_iam_indetail.html': 'old grover_iam_indetail page',
-    'old/readout_of_patterns.html': 'real legacy page',
+    'old/readout_of_patterns.html': 'old readout_of_patterns page',
+    'old/inverse_qft.html': 'old inverse_qft page',
+    'old/inside_the_qft.html': 'old inside_the_qft page',
+    'old/qft_adder.html': 'old qft_adder page',
+    'old/eigenphases.html': 'real legacy page',
     'old/images/introduction/qni_screenshot_grover.png': 'legacy screenshot',
     'new/index.html': introduction,
     'new/qpu/index.html': qpuPage,
@@ -427,9 +443,13 @@ async function fixture(t) {
     'new/grover_iteration/index.html': groverIterationPage,
     'new/multiple_marked_values/index.html': multipleMarkedValuesPage,
     'new/grover_iam_indetail/index.html': groverIamIndetailPage,
+    'new/readout_of_patterns/index.html': readoutOfPatternsPage,
+    'new/inverse_qft/index.html': inverseQftPage,
+    'new/inside_the_qft/index.html': insideTheQftPage,
+    'new/qft_adder/index.html': qftAdderPage,
     ...Object.fromEntries(Object.entries(enPages).map(([k, v]) => [`new/${k}`, v])),
     ...Object.fromEntries(Object.entries(zhPages).map(([k, v]) => [`new/${k}`, v])),
-    'new/readout_of_patterns/index.html': 'must not publish',
+    'new/eigenphases/index.html': 'must not publish',
     'new/app/index.html': 'diagnostic must not publish',
     'new/images/unused.png': 'unused',
     'new/favicon.svg': 'experimental icon must not publish',
@@ -632,6 +652,13 @@ test('command syncs selected pages and referenced images while preserving unsele
     await readFile(join(root, 'old/grover_iam_indetail.html'), 'utf8'),
     groverIamIndetailPage
   )
+  assert.equal(
+    await readFile(join(root, 'old/readout_of_patterns.html'), 'utf8'),
+    readoutOfPatternsPage
+  )
+  assert.equal(await readFile(join(root, 'old/inverse_qft.html'), 'utf8'), inverseQftPage)
+  assert.equal(await readFile(join(root, 'old/inside_the_qft.html'), 'utf8'), insideTheQftPage)
+  assert.equal(await readFile(join(root, 'old/qft_adder.html'), 'utf8'), qftAdderPage)
   assert.equal(await readFile(join(root, 'old/en/index.html'), 'utf8'), enPages['en/index.html'])
   assert.equal(await readFile(join(root, 'old/en/qpu.html'), 'utf8'), enPages['en/qpu/index.html'])
   assert.equal(
@@ -1051,6 +1078,38 @@ test('command syncs selected pages and referenced images while preserving unsele
     await readFile(join(root, 'old/zh-cn/grover_iam_indetail.html'), 'utf8'),
     zhPages['zh-cn/grover_iam_indetail/index.html']
   )
+  assert.equal(
+    await readFile(join(root, 'old/en/readout_of_patterns.html'), 'utf8'),
+    enPages['en/readout_of_patterns/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/inverse_qft.html'), 'utf8'),
+    enPages['en/inverse_qft/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/inside_the_qft.html'), 'utf8'),
+    enPages['en/inside_the_qft/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/qft_adder.html'), 'utf8'),
+    enPages['en/qft_adder/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/readout_of_patterns.html'), 'utf8'),
+    zhPages['zh-cn/readout_of_patterns/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/inverse_qft.html'), 'utf8'),
+    zhPages['zh-cn/inverse_qft/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/inside_the_qft.html'), 'utf8'),
+    zhPages['zh-cn/inside_the_qft/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/qft_adder.html'), 'utf8'),
+    zhPages['zh-cn/qft_adder/index.html']
+  )
   for (const [file, bytes] of Object.entries(before))
     if (
       ![
@@ -1145,6 +1204,10 @@ test('command syncs selected pages and referenced images while preserving unsele
         'grover_iteration.html',
         'multiple_marked_values.html',
         'grover_iam_indetail.html',
+        'readout_of_patterns.html',
+        'inverse_qft.html',
+        'inside_the_qft.html',
+        'qft_adder.html',
         'images/introduction/qni_screenshot_grover.png',
       ].includes(file)
     )
@@ -1235,6 +1298,10 @@ test('command syncs selected pages and referenced images while preserving unsele
       'grover_iteration.html',
       'multiple_marked_values.html',
       'grover_iam_indetail.html',
+      'readout_of_patterns.html',
+      'inverse_qft.html',
+      'inside_the_qft.html',
+      'qft_adder.html',
       'en/index.html',
       'en/qpu.html',
       'en/what_qpu_do_faster.html',
@@ -1304,6 +1371,10 @@ test('command syncs selected pages and referenced images while preserving unsele
       'en/grover_iteration.html',
       'en/multiple_marked_values.html',
       'en/grover_iam_indetail.html',
+      'en/readout_of_patterns.html',
+      'en/inverse_qft.html',
+      'en/inside_the_qft.html',
+      'en/qft_adder.html',
       'zh-cn/index.html',
       'zh-cn/qpu.html',
       'zh-cn/what_qpu_do_faster.html',
@@ -1373,7 +1444,11 @@ test('command syncs selected pages and referenced images while preserving unsele
       'zh-cn/grover_iteration.html',
       'zh-cn/multiple_marked_values.html',
       'zh-cn/grover_iam_indetail.html',
-      'readout_of_patterns.html',
+      'zh-cn/readout_of_patterns.html',
+      'zh-cn/inverse_qft.html',
+      'zh-cn/inside_the_qft.html',
+      'zh-cn/qft_adder.html',
+      'eigenphases.html',
       ...assets,
     ].sort()
   )
@@ -1470,10 +1545,7 @@ for (const image of imageAssets) {
     await writeFile(join(root, 'old', image), 'previous image')
     assert.equal(compose(root).status, 0)
     assert.equal(await readFile(join(root, 'old', image), 'utf8'), image)
-    assert.equal(
-      await readFile(join(root, 'old/readout_of_patterns.html'), 'utf8'),
-      'real legacy page'
-    )
+    assert.equal(await readFile(join(root, 'old/eigenphases.html'), 'utf8'), 'real legacy page')
   })
 }
 
@@ -1615,6 +1687,14 @@ for (const asset of [
   'multiple_marked_values/index.html',
   'grover_iam_indetail',
   'grover_iam_indetail/index.html',
+  'readout_of_patterns',
+  'readout_of_patterns/index.html',
+  'inverse_qft',
+  'inverse_qft/index.html',
+  'inside_the_qft',
+  'inside_the_qft/index.html',
+  'qft_adder',
+  'qft_adder/index.html',
   'en/p_bit/index.html',
   'zh-cn/p_bit/index.html',
   '_astro/index.js',
@@ -1633,7 +1713,7 @@ for (const asset of [
 
 test('images mentioned only by unsynced pages are not copied; unreferenced old images remain', async (t) => {
   const root = await fixture(t)
-  await writeFile(join(root, 'new/readout_of_patterns/index.html'), '<img src="images/unused.png">')
+  await writeFile(join(root, 'new/eigenphases/index.html'), '<img src="images/unused.png">')
   await writeFile(join(root, 'old/images/unused.png'), 'keep legacy image')
   assert.equal(compose(root).status, 0)
   assert.equal(await readFile(join(root, 'old/images/unused.png'), 'utf8'), 'keep legacy image')
