@@ -27,6 +27,12 @@ const syncedPages = [
   { source: 'basis_inner_product/index.html', destination: 'basis_inner_product.html' },
   { source: 'matrix_adjoint/index.html', destination: 'matrix_adjoint.html' },
   { source: 'unitary_observable/index.html', destination: 'unitary_observable.html' },
+  {
+    source: 'quantum_key_distribution/index.html',
+    destination: 'quantum_key_distribution.html',
+  },
+  { source: 'bb84_protocol/index.html', destination: 'bb84_protocol.html' },
+  { source: 'bb84_circuit/index.html', destination: 'bb84_circuit.html' },
   { source: 'en/index.html', destination: 'en/index.html' },
   { source: 'en/qpu/index.html', destination: 'en/qpu.html' },
   { source: 'en/what_qpu_do_faster/index.html', destination: 'en/what_qpu_do_faster.html' },
@@ -50,6 +56,12 @@ const syncedPages = [
   { source: 'en/basis_inner_product/index.html', destination: 'en/basis_inner_product.html' },
   { source: 'en/matrix_adjoint/index.html', destination: 'en/matrix_adjoint.html' },
   { source: 'en/unitary_observable/index.html', destination: 'en/unitary_observable.html' },
+  {
+    source: 'en/quantum_key_distribution/index.html',
+    destination: 'en/quantum_key_distribution.html',
+  },
+  { source: 'en/bb84_protocol/index.html', destination: 'en/bb84_protocol.html' },
+  { source: 'en/bb84_circuit/index.html', destination: 'en/bb84_circuit.html' },
   { source: 'zh-cn/index.html', destination: 'zh-cn/index.html' },
   { source: 'zh-cn/qpu/index.html', destination: 'zh-cn/qpu.html' },
   { source: 'zh-cn/what_qpu_do_faster/index.html', destination: 'zh-cn/what_qpu_do_faster.html' },
@@ -88,6 +100,12 @@ const syncedPages = [
   },
   { source: 'zh-cn/matrix_adjoint/index.html', destination: 'zh-cn/matrix_adjoint.html' },
   { source: 'zh-cn/unitary_observable/index.html', destination: 'zh-cn/unitary_observable.html' },
+  {
+    source: 'zh-cn/quantum_key_distribution/index.html',
+    destination: 'zh-cn/quantum_key_distribution.html',
+  },
+  { source: 'zh-cn/bb84_protocol/index.html', destination: 'zh-cn/bb84_protocol.html' },
+  { source: 'zh-cn/bb84_circuit/index.html', destination: 'zh-cn/bb84_circuit.html' },
 ]
 const sharedAssets = ['_astro', 'qni-webgpu', 'qni-favicon.ico', 'mathjax']
 

@@ -94,6 +94,9 @@ const globalRelativePhasePage = '<h1>全体位相と相対位相</h1>'
 const basisInnerProductPage = '<h1>基底と内積</h1>'
 const matrixAdjointPage = '<h1>行列と随伴</h1>'
 const unitaryObservablePage = '<h1>ユニタリと観測量</h1>'
+const qkdPage = '<h1>量子鍵配送</h1>'
+const bb84ProtocolPage = '<h1>BB84 プロトコル</h1>'
+const bb84CircuitPage = '<h1>BB84 回路</h1>'
 const enPages = {
   'en/index.html': `<h1>Getting Started</h1><img src="/qni/${enImages[0]}">`,
   'en/qpu/index.html': `<h1>What is a QPU?</h1><img src="/qni/${enImages[1]}">`,
@@ -118,6 +121,9 @@ const enPages = {
   'en/basis_inner_product/index.html': '<h1>Bases and Inner Products</h1>',
   'en/matrix_adjoint/index.html': '<h1>Matrices and Adjoints</h1>',
   'en/unitary_observable/index.html': '<h1>Unitaries and Observables</h1>',
+  'en/quantum_key_distribution/index.html': '<h1>Quantum Key Distribution</h1>',
+  'en/bb84_protocol/index.html': '<h1>BB84 Protocol</h1>',
+  'en/bb84_circuit/index.html': '<h1>BB84 Circuit</h1>',
 }
 const zhPages = {
   'zh-cn/index.html': `<h1>前言</h1><img src="/qni/${zhImages[0]}">`,
@@ -143,6 +149,9 @@ const zhPages = {
   'zh-cn/basis_inner_product/index.html': '<h1>基与内积</h1>',
   'zh-cn/matrix_adjoint/index.html': '<h1>矩阵与伴随</h1>',
   'zh-cn/unitary_observable/index.html': '<h1>幺正矩阵与观测量</h1>',
+  'zh-cn/quantum_key_distribution/index.html': '<h1>量子密钥分发</h1>',
+  'zh-cn/bb84_protocol/index.html': '<h1>BB84 协议</h1>',
+  'zh-cn/bb84_circuit/index.html': '<h1>BB84 电路</h1>',
 }
 
 async function fixture(t) {
@@ -172,7 +181,10 @@ async function fixture(t) {
     'old/basis_inner_product.html': 'old basis_inner_product page',
     'old/matrix_adjoint.html': 'old matrix_adjoint page',
     'old/unitary_observable.html': 'old unitary_observable page',
-    'old/quantum_key_distribution.html': 'real legacy page',
+    'old/quantum_key_distribution.html': 'old quantum_key_distribution page',
+    'old/bb84_protocol.html': 'old bb84_protocol page',
+    'old/bb84_circuit.html': 'old bb84_circuit page',
+    'old/multi_qubit_circle_notation.html': 'real legacy page',
     'old/images/introduction/qni_screenshot_grover.png': 'legacy screenshot',
     'new/index.html': introduction,
     'new/qpu/index.html': qpuPage,
@@ -197,9 +209,12 @@ async function fixture(t) {
     'new/basis_inner_product/index.html': basisInnerProductPage,
     'new/matrix_adjoint/index.html': matrixAdjointPage,
     'new/unitary_observable/index.html': unitaryObservablePage,
+    'new/quantum_key_distribution/index.html': qkdPage,
+    'new/bb84_protocol/index.html': bb84ProtocolPage,
+    'new/bb84_circuit/index.html': bb84CircuitPage,
     ...Object.fromEntries(Object.entries(enPages).map(([k, v]) => [`new/${k}`, v])),
     ...Object.fromEntries(Object.entries(zhPages).map(([k, v]) => [`new/${k}`, v])),
-    'new/quantum_key_distribution/index.html': 'must not publish',
+    'new/multi_qubit_circle_notation/index.html': 'must not publish',
     'new/app/index.html': 'diagnostic must not publish',
     'new/images/unused.png': 'unused',
     'new/favicon.svg': 'experimental icon must not publish',
@@ -275,6 +290,9 @@ test('command syncs selected pages and referenced images while preserving unsele
     await readFile(join(root, 'old/unitary_observable.html'), 'utf8'),
     unitaryObservablePage
   )
+  assert.equal(await readFile(join(root, 'old/quantum_key_distribution.html'), 'utf8'), qkdPage)
+  assert.equal(await readFile(join(root, 'old/bb84_protocol.html'), 'utf8'), bb84ProtocolPage)
+  assert.equal(await readFile(join(root, 'old/bb84_circuit.html'), 'utf8'), bb84CircuitPage)
   assert.equal(await readFile(join(root, 'old/en/index.html'), 'utf8'), enPages['en/index.html'])
   assert.equal(await readFile(join(root, 'old/en/qpu.html'), 'utf8'), enPages['en/qpu/index.html'])
   assert.equal(
@@ -308,6 +326,18 @@ test('command syncs selected pages and referenced images while preserving unsele
   assert.equal(
     await readFile(join(root, 'old/en/unitary_observable.html'), 'utf8'),
     enPages['en/unitary_observable/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/quantum_key_distribution.html'), 'utf8'),
+    enPages['en/quantum_key_distribution/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/bb84_protocol.html'), 'utf8'),
+    enPages['en/bb84_protocol/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/bb84_circuit.html'), 'utf8'),
+    enPages['en/bb84_circuit/index.html']
   )
   assert.equal(
     await readFile(join(root, 'old/zh-cn/index.html'), 'utf8'),
@@ -349,6 +379,18 @@ test('command syncs selected pages and referenced images while preserving unsele
     await readFile(join(root, 'old/zh-cn/unitary_observable.html'), 'utf8'),
     zhPages['zh-cn/unitary_observable/index.html']
   )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/quantum_key_distribution.html'), 'utf8'),
+    zhPages['zh-cn/quantum_key_distribution/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/bb84_protocol.html'), 'utf8'),
+    zhPages['zh-cn/bb84_protocol/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/bb84_circuit.html'), 'utf8'),
+    zhPages['zh-cn/bb84_circuit/index.html']
+  )
   for (const [file, bytes] of Object.entries(before))
     if (
       ![
@@ -375,11 +417,9 @@ test('command syncs selected pages and referenced images while preserving unsele
         'basis_inner_product.html',
         'matrix_adjoint.html',
         'unitary_observable.html',
-        'amplitude_probability.html',
-        'global_relative_phase.html',
-        'basis_inner_product.html',
-        'matrix_adjoint.html',
-        'unitary_observable.html',
+        'quantum_key_distribution.html',
+        'bb84_protocol.html',
+        'bb84_circuit.html',
         'images/introduction/qni_screenshot_grover.png',
       ].includes(file)
     )
@@ -424,6 +464,9 @@ test('command syncs selected pages and referenced images while preserving unsele
       'basis_inner_product.html',
       'matrix_adjoint.html',
       'unitary_observable.html',
+      'quantum_key_distribution.html',
+      'bb84_protocol.html',
+      'bb84_circuit.html',
       'en/index.html',
       'en/qpu.html',
       'en/what_qpu_do_faster.html',
@@ -447,6 +490,9 @@ test('command syncs selected pages and referenced images while preserving unsele
       'en/basis_inner_product.html',
       'en/matrix_adjoint.html',
       'en/unitary_observable.html',
+      'en/quantum_key_distribution.html',
+      'en/bb84_protocol.html',
+      'en/bb84_circuit.html',
       'zh-cn/index.html',
       'zh-cn/qpu.html',
       'zh-cn/what_qpu_do_faster.html',
@@ -470,7 +516,10 @@ test('command syncs selected pages and referenced images while preserving unsele
       'zh-cn/basis_inner_product.html',
       'zh-cn/matrix_adjoint.html',
       'zh-cn/unitary_observable.html',
-      'quantum_key_distribution.html',
+      'zh-cn/quantum_key_distribution.html',
+      'zh-cn/bb84_protocol.html',
+      'zh-cn/bb84_circuit.html',
+      'multi_qubit_circle_notation.html',
       ...assets,
     ].sort()
   )
@@ -568,7 +617,7 @@ for (const image of imageAssets) {
     assert.equal(compose(root).status, 0)
     assert.equal(await readFile(join(root, 'old', image), 'utf8'), image)
     assert.equal(
-      await readFile(join(root, 'old/quantum_key_distribution.html'), 'utf8'),
+      await readFile(join(root, 'old/multi_qubit_circle_notation.html'), 'utf8'),
       'real legacy page'
     )
   })
@@ -620,6 +669,12 @@ for (const asset of [
   'matrix_adjoint/index.html',
   'unitary_observable',
   'unitary_observable/index.html',
+  'quantum_key_distribution',
+  'quantum_key_distribution/index.html',
+  'bb84_protocol',
+  'bb84_protocol/index.html',
+  'bb84_circuit',
+  'bb84_circuit/index.html',
   'en/p_bit/index.html',
   'zh-cn/p_bit/index.html',
   '_astro/index.js',
@@ -639,7 +694,7 @@ for (const asset of [
 test('images mentioned only by unsynced pages are not copied; unreferenced old images remain', async (t) => {
   const root = await fixture(t)
   await writeFile(
-    join(root, 'new/quantum_key_distribution/index.html'),
+    join(root, 'new/multi_qubit_circle_notation/index.html'),
     '<img src="images/unused.png">'
   )
   await writeFile(join(root, 'old/images/unused.png'), 'keep legacy image')
