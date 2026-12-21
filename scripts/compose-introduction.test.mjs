@@ -133,6 +133,9 @@ const superpositionQuantumLogicPage = '<h1>重ね合わせ上での論理演算<
 const phaseLogicPage = '<h1>位相論理演算</h1>'
 const phaseLogicCombinationPage = '<h1>位相論理演算の組合わせ</h1>'
 const satPage = '<h1>充足可能性問題</h1>'
+const deutschAlgorithmPage = '<h1>ドイッチュのアルゴリズム</h1>'
+const deutschJozsaAlgorithmPage = '<h1>ドイッチュ＝ジョサのアルゴリズム</h1>'
+const simonsAlgorithmPage = '<h1>サイモンのアルゴリズム</h1>'
 const enPages = {
   'en/index.html': `<h1>Getting Started</h1><img src="/qni/${enImages[0]}">`,
   'en/qpu/index.html': `<h1>What is a QPU?</h1><img src="/qni/${enImages[1]}">`,
@@ -196,6 +199,9 @@ const enPages = {
   'en/phase_logic/index.html': '<h1>Phase Logic</h1>',
   'en/phase_logic_combination/index.html': '<h1>Combining Phase Logic</h1>',
   'en/sat/index.html': '<h1>Satisfiability Problem (SAT)</h1>',
+  'en/deutsch_algorithm/index.html': '<h1>Deutsch Algorithm</h1>',
+  'en/deutsch_jozsa_algorithm/index.html': '<h1>Deutsch-Jozsa Algorithm</h1>',
+  'en/simons_algorithm/index.html': '<h1>Simon Algorithm</h1>',
 }
 const zhPages = {
   'zh-cn/index.html': `<h1>前言</h1><img src="/qni/${zhImages[0]}">`,
@@ -260,6 +266,9 @@ const zhPages = {
   'zh-cn/phase_logic/index.html': '<h1>相位逻辑运算</h1>',
   'zh-cn/phase_logic_combination/index.html': '<h1>相位逻辑运算的组合</h1>',
   'zh-cn/sat/index.html': '<h1>可满足性问题（SAT）</h1>',
+  'zh-cn/deutsch_algorithm/index.html': '<h1>多伊奇算法</h1>',
+  'zh-cn/deutsch_jozsa_algorithm/index.html': '<h1>多伊奇-约萨算法</h1>',
+  'zh-cn/simons_algorithm/index.html': '<h1>西蒙算法</h1>',
 }
 
 async function fixture(t) {
@@ -328,6 +337,9 @@ async function fixture(t) {
     'old/phase_logic.html': 'old phase_logic page',
     'old/phase_logic_combination.html': 'old phase_logic_combination page',
     'old/sat.html': 'old sat page',
+    'old/deutsch_algorithm.html': 'old deutsch_algorithm page',
+    'old/deutsch_jozsa_algorithm.html': 'old deutsch_jozsa_algorithm page',
+    'old/simons_algorithm.html': 'old simons_algorithm page',
     'old/grover_iam.html': 'real legacy page',
     'old/images/introduction/qni_screenshot_grover.png': 'legacy screenshot',
     'new/index.html': introduction,
@@ -392,6 +404,9 @@ async function fixture(t) {
     'new/phase_logic/index.html': phaseLogicPage,
     'new/phase_logic_combination/index.html': phaseLogicCombinationPage,
     'new/sat/index.html': satPage,
+    'new/deutsch_algorithm/index.html': deutschAlgorithmPage,
+    'new/deutsch_jozsa_algorithm/index.html': deutschJozsaAlgorithmPage,
+    'new/simons_algorithm/index.html': simonsAlgorithmPage,
     ...Object.fromEntries(Object.entries(enPages).map(([k, v]) => [`new/${k}`, v])),
     ...Object.fromEntries(Object.entries(zhPages).map(([k, v]) => [`new/${k}`, v])),
     'new/grover_iam/index.html': 'must not publish',
@@ -578,6 +593,15 @@ test('command syncs selected pages and referenced images while preserving unsele
     phaseLogicCombinationPage
   )
   assert.equal(await readFile(join(root, 'old/sat.html'), 'utf8'), satPage)
+  assert.equal(
+    await readFile(join(root, 'old/deutsch_algorithm.html'), 'utf8'),
+    deutschAlgorithmPage
+  )
+  assert.equal(
+    await readFile(join(root, 'old/deutsch_jozsa_algorithm.html'), 'utf8'),
+    deutschJozsaAlgorithmPage
+  )
+  assert.equal(await readFile(join(root, 'old/simons_algorithm.html'), 'utf8'), simonsAlgorithmPage)
   assert.equal(await readFile(join(root, 'old/en/index.html'), 'utf8'), enPages['en/index.html'])
   assert.equal(await readFile(join(root, 'old/en/qpu.html'), 'utf8'), enPages['en/qpu/index.html'])
   assert.equal(
@@ -953,6 +977,18 @@ test('command syncs selected pages and referenced images while preserving unsele
     await readFile(join(root, 'old/zh-cn/sat.html'), 'utf8'),
     zhPages['zh-cn/sat/index.html']
   )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/deutsch_algorithm.html'), 'utf8'),
+    zhPages['zh-cn/deutsch_algorithm/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/deutsch_jozsa_algorithm.html'), 'utf8'),
+    zhPages['zh-cn/deutsch_jozsa_algorithm/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/simons_algorithm.html'), 'utf8'),
+    zhPages['zh-cn/simons_algorithm/index.html']
+  )
   for (const [file, bytes] of Object.entries(before))
     if (
       ![
@@ -1018,6 +1054,9 @@ test('command syncs selected pages and referenced images while preserving unsele
         'phase_logic.html',
         'phase_logic_combination.html',
         'sat.html',
+        'deutsch_algorithm.html',
+        'deutsch_jozsa_algorithm.html',
+        'simons_algorithm.html',
         'disentangle.html',
         'entanglement_operation.html',
         'discriminating_bell_states.html',
@@ -1037,6 +1076,9 @@ test('command syncs selected pages and referenced images while preserving unsele
         'phase_logic.html',
         'phase_logic_combination.html',
         'sat.html',
+        'deutsch_algorithm.html',
+        'deutsch_jozsa_algorithm.html',
+        'simons_algorithm.html',
         'images/introduction/qni_screenshot_grover.png',
       ].includes(file)
     )
@@ -1120,6 +1162,9 @@ test('command syncs selected pages and referenced images while preserving unsele
       'phase_logic.html',
       'phase_logic_combination.html',
       'sat.html',
+      'deutsch_algorithm.html',
+      'deutsch_jozsa_algorithm.html',
+      'simons_algorithm.html',
       'en/index.html',
       'en/qpu.html',
       'en/what_qpu_do_faster.html',
@@ -1182,6 +1227,9 @@ test('command syncs selected pages and referenced images while preserving unsele
       'en/phase_logic.html',
       'en/phase_logic_combination.html',
       'en/sat.html',
+      'en/deutsch_algorithm.html',
+      'en/deutsch_jozsa_algorithm.html',
+      'en/simons_algorithm.html',
       'zh-cn/index.html',
       'zh-cn/qpu.html',
       'zh-cn/what_qpu_do_faster.html',
@@ -1244,6 +1292,9 @@ test('command syncs selected pages and referenced images while preserving unsele
       'zh-cn/phase_logic.html',
       'zh-cn/phase_logic_combination.html',
       'zh-cn/sat.html',
+      'zh-cn/deutsch_algorithm.html',
+      'zh-cn/deutsch_jozsa_algorithm.html',
+      'zh-cn/simons_algorithm.html',
       'grover_iam.html',
       ...assets,
     ].sort()
@@ -1469,6 +1520,12 @@ for (const asset of [
   'phase_logic_combination/index.html',
   'sat',
   'sat/index.html',
+  'deutsch_algorithm',
+  'deutsch_algorithm/index.html',
+  'deutsch_jozsa_algorithm',
+  'deutsch_jozsa_algorithm/index.html',
+  'simons_algorithm',
+  'simons_algorithm/index.html',
   'en/p_bit/index.html',
   'zh-cn/p_bit/index.html',
   '_astro/index.js',
