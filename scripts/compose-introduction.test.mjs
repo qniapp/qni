@@ -1118,7 +1118,7 @@ for (const image of imageAssets) {
     assert.equal(compose(root).status, 0)
     assert.equal(await readFile(join(root, 'old', image), 'utf8'), image)
     assert.equal(
-      await readFile(join(root, 'old/teleportation_circuit.html'), 'utf8'),
+      await readFile(join(root, 'old/increment_circuit.html'), 'utf8'),
       'real legacy page'
     )
   })
@@ -1244,10 +1244,7 @@ for (const asset of [
 
 test('images mentioned only by unsynced pages are not copied; unreferenced old images remain', async (t) => {
   const root = await fixture(t)
-  await writeFile(
-    join(root, 'new/teleportation_circuit/index.html'),
-    '<img src="images/unused.png">'
-  )
+  await writeFile(join(root, 'new/increment_circuit/index.html'), '<img src="images/unused.png">')
   await writeFile(join(root, 'old/images/unused.png'), 'keep legacy image')
   assert.equal(compose(root).status, 0)
   assert.equal(await readFile(join(root, 'old/images/unused.png'), 'utf8'), 'keep legacy image')
