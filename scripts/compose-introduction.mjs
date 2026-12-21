@@ -97,6 +97,10 @@ const syncedPages = [
   { source: 'grover_iteration/index.html', destination: 'grover_iteration.html' },
   { source: 'multiple_marked_values/index.html', destination: 'multiple_marked_values.html' },
   { source: 'grover_iam_indetail/index.html', destination: 'grover_iam_indetail.html' },
+  { source: 'readout_of_patterns/index.html', destination: 'readout_of_patterns.html' },
+  { source: 'inverse_qft/index.html', destination: 'inverse_qft.html' },
+  { source: 'inside_the_qft/index.html', destination: 'inside_the_qft.html' },
+  { source: 'qft_adder/index.html', destination: 'qft_adder.html' },
   { source: 'en/index.html', destination: 'en/index.html' },
   { source: 'en/qpu/index.html', destination: 'en/qpu.html' },
   { source: 'en/what_qpu_do_faster/index.html', destination: 'en/what_qpu_do_faster.html' },
@@ -205,6 +209,10 @@ const syncedPages = [
   { source: 'en/grover_iteration/index.html', destination: 'en/grover_iteration.html' },
   { source: 'en/multiple_marked_values/index.html', destination: 'en/multiple_marked_values.html' },
   { source: 'en/grover_iam_indetail/index.html', destination: 'en/grover_iam_indetail.html' },
+  { source: 'en/readout_of_patterns/index.html', destination: 'en/readout_of_patterns.html' },
+  { source: 'en/inverse_qft/index.html', destination: 'en/inverse_qft.html' },
+  { source: 'en/inside_the_qft/index.html', destination: 'en/inside_the_qft.html' },
+  { source: 'en/qft_adder/index.html', destination: 'en/qft_adder.html' },
   { source: 'zh-cn/index.html', destination: 'zh-cn/index.html' },
   { source: 'zh-cn/qpu/index.html', destination: 'zh-cn/qpu.html' },
   { source: 'zh-cn/what_qpu_do_faster/index.html', destination: 'zh-cn/what_qpu_do_faster.html' },
@@ -364,6 +372,13 @@ const syncedPages = [
     source: 'zh-cn/grover_iam_indetail/index.html',
     destination: 'zh-cn/grover_iam_indetail.html',
   },
+  {
+    source: 'zh-cn/readout_of_patterns/index.html',
+    destination: 'zh-cn/readout_of_patterns.html',
+  },
+  { source: 'zh-cn/inverse_qft/index.html', destination: 'zh-cn/inverse_qft.html' },
+  { source: 'zh-cn/inside_the_qft/index.html', destination: 'zh-cn/inside_the_qft.html' },
+  { source: 'zh-cn/qft_adder/index.html', destination: 'zh-cn/qft_adder.html' },
 ]
 const sharedAssets = ['_astro', 'qni-webgpu', 'qni-favicon.ico', 'mathjax']
 
