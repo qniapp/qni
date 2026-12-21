@@ -99,6 +99,13 @@ const uncertaintyPrinciplePage = '<h1>非可換性と不確定性</h1>'
 const qkdPage = '<h1>量子鍵配送</h1>'
 const bb84ProtocolPage = '<h1>BB84 プロトコル</h1>'
 const bb84CircuitPage = '<h1>BB84 回路</h1>'
+const multiQubitCirclePage = '<h1>状態ベクトル表示</h1>'
+const multiQubitSuperpositionPage = '<h1>重ね合わせ状態</h1>'
+const multiQubitOperationPage = '<h1>複数量子ビットでの演算</h1>'
+const operatorPairPage = '<h1>演算ペア</h1>'
+const randomByteGeneratorPage = '<h1>ランダムバイトジェネレータ</h1>'
+const multiQubitPhaseGatePage = '<h1>PHASE ゲート</h1>'
+const partialMeasurementPage = '<h1>1 ビット測定</h1>'
 const enPages = {
   'en/index.html': `<h1>Getting Started</h1><img src="/qni/${enImages[0]}">`,
   'en/qpu/index.html': `<h1>What is a QPU?</h1><img src="/qni/${enImages[1]}">`,
@@ -128,6 +135,13 @@ const enPages = {
   'en/quantum_key_distribution/index.html': '<h1>Quantum Key Distribution</h1>',
   'en/bb84_protocol/index.html': '<h1>BB84 Protocol</h1>',
   'en/bb84_circuit/index.html': '<h1>BB84 Circuit</h1>',
+  'en/multi_qubit_circle_notation/index.html': '<h1>State Vector Notation</h1>',
+  'en/multi_qubit_superposition/index.html': '<h1>Superposition</h1>',
+  'en/multi_qubit_operation/index.html': '<h1>Multi-Qubit Operations</h1>',
+  'en/operator_pair/index.html': '<h1>Operation Pairs</h1>',
+  'en/random_byte_generator/index.html': '<h1>Random Byte Generator</h1>',
+  'en/multi_qubit_phase_gate/index.html': '<h1>PHASE Gate</h1>',
+  'en/partial_measurement/index.html': '<h1>Single-Qubit Measurement</h1>',
 }
 const zhPages = {
   'zh-cn/index.html': `<h1>前言</h1><img src="/qni/${zhImages[0]}">`,
@@ -158,6 +172,13 @@ const zhPages = {
   'zh-cn/quantum_key_distribution/index.html': '<h1>量子密钥分发</h1>',
   'zh-cn/bb84_protocol/index.html': '<h1>BB84 协议</h1>',
   'zh-cn/bb84_circuit/index.html': '<h1>BB84 电路</h1>',
+  'zh-cn/multi_qubit_circle_notation/index.html': '<h1>状态向量表示</h1>',
+  'zh-cn/multi_qubit_superposition/index.html': '<h1>叠加态</h1>',
+  'zh-cn/multi_qubit_operation/index.html': '<h1>多量子比特上的运算</h1>',
+  'zh-cn/operator_pair/index.html': '<h1>运算对</h1>',
+  'zh-cn/random_byte_generator/index.html': '<h1>随机字节生成器</h1>',
+  'zh-cn/multi_qubit_phase_gate/index.html': '<h1>PHASE 门</h1>',
+  'zh-cn/partial_measurement/index.html': '<h1>单比特测量</h1>',
 }
 
 async function fixture(t) {
@@ -192,7 +213,14 @@ async function fixture(t) {
     'old/quantum_key_distribution.html': 'old quantum_key_distribution page',
     'old/bb84_protocol.html': 'old bb84_protocol page',
     'old/bb84_circuit.html': 'old bb84_circuit page',
-    'old/multi_qubit_circle_notation.html': 'real legacy page',
+    'old/multi_qubit_circle_notation.html': 'old multi_qubit_circle_notation page',
+    'old/multi_qubit_superposition.html': 'old multi_qubit_superposition page',
+    'old/multi_qubit_operation.html': 'old multi_qubit_operation page',
+    'old/operator_pair.html': 'old operator_pair page',
+    'old/random_byte_generator.html': 'old random_byte_generator page',
+    'old/multi_qubit_phase_gate.html': 'old multi_qubit_phase_gate page',
+    'old/partial_measurement.html': 'old partial_measurement page',
+    'old/swap_gate.html': 'real legacy page',
     'old/images/introduction/qni_screenshot_grover.png': 'legacy screenshot',
     'new/index.html': introduction,
     'new/qpu/index.html': qpuPage,
@@ -222,9 +250,16 @@ async function fixture(t) {
     'new/quantum_key_distribution/index.html': qkdPage,
     'new/bb84_protocol/index.html': bb84ProtocolPage,
     'new/bb84_circuit/index.html': bb84CircuitPage,
+    'new/multi_qubit_circle_notation/index.html': multiQubitCirclePage,
+    'new/multi_qubit_superposition/index.html': multiQubitSuperpositionPage,
+    'new/multi_qubit_operation/index.html': multiQubitOperationPage,
+    'new/operator_pair/index.html': operatorPairPage,
+    'new/random_byte_generator/index.html': randomByteGeneratorPage,
+    'new/multi_qubit_phase_gate/index.html': multiQubitPhaseGatePage,
+    'new/partial_measurement/index.html': partialMeasurementPage,
     ...Object.fromEntries(Object.entries(enPages).map(([k, v]) => [`new/${k}`, v])),
     ...Object.fromEntries(Object.entries(zhPages).map(([k, v]) => [`new/${k}`, v])),
-    'new/multi_qubit_circle_notation/index.html': 'must not publish',
+    'new/swap_gate/index.html': 'must not publish',
     'new/app/index.html': 'diagnostic must not publish',
     'new/images/unused.png': 'unused',
     'new/favicon.svg': 'experimental icon must not publish',
@@ -311,6 +346,31 @@ test('command syncs selected pages and referenced images while preserving unsele
   assert.equal(await readFile(join(root, 'old/quantum_key_distribution.html'), 'utf8'), qkdPage)
   assert.equal(await readFile(join(root, 'old/bb84_protocol.html'), 'utf8'), bb84ProtocolPage)
   assert.equal(await readFile(join(root, 'old/bb84_circuit.html'), 'utf8'), bb84CircuitPage)
+  assert.equal(
+    await readFile(join(root, 'old/multi_qubit_circle_notation.html'), 'utf8'),
+    multiQubitCirclePage
+  )
+  assert.equal(
+    await readFile(join(root, 'old/multi_qubit_superposition.html'), 'utf8'),
+    multiQubitSuperpositionPage
+  )
+  assert.equal(
+    await readFile(join(root, 'old/multi_qubit_operation.html'), 'utf8'),
+    multiQubitOperationPage
+  )
+  assert.equal(await readFile(join(root, 'old/operator_pair.html'), 'utf8'), operatorPairPage)
+  assert.equal(
+    await readFile(join(root, 'old/random_byte_generator.html'), 'utf8'),
+    randomByteGeneratorPage
+  )
+  assert.equal(
+    await readFile(join(root, 'old/multi_qubit_phase_gate.html'), 'utf8'),
+    multiQubitPhaseGatePage
+  )
+  assert.equal(
+    await readFile(join(root, 'old/partial_measurement.html'), 'utf8'),
+    partialMeasurementPage
+  )
   assert.equal(await readFile(join(root, 'old/en/index.html'), 'utf8'), enPages['en/index.html'])
   assert.equal(await readFile(join(root, 'old/en/qpu.html'), 'utf8'), enPages['en/qpu/index.html'])
   assert.equal(
@@ -360,6 +420,34 @@ test('command syncs selected pages and referenced images while preserving unsele
   assert.equal(
     await readFile(join(root, 'old/en/bb84_circuit.html'), 'utf8'),
     enPages['en/bb84_circuit/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/multi_qubit_circle_notation.html'), 'utf8'),
+    enPages['en/multi_qubit_circle_notation/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/multi_qubit_superposition.html'), 'utf8'),
+    enPages['en/multi_qubit_superposition/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/multi_qubit_operation.html'), 'utf8'),
+    enPages['en/multi_qubit_operation/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/operator_pair.html'), 'utf8'),
+    enPages['en/operator_pair/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/random_byte_generator.html'), 'utf8'),
+    enPages['en/random_byte_generator/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/multi_qubit_phase_gate.html'), 'utf8'),
+    enPages['en/multi_qubit_phase_gate/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/partial_measurement.html'), 'utf8'),
+    enPages['en/partial_measurement/index.html']
   )
   assert.equal(
     await readFile(join(root, 'old/zh-cn/index.html'), 'utf8'),
@@ -417,6 +505,34 @@ test('command syncs selected pages and referenced images while preserving unsele
     await readFile(join(root, 'old/zh-cn/bb84_circuit.html'), 'utf8'),
     zhPages['zh-cn/bb84_circuit/index.html']
   )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/multi_qubit_circle_notation.html'), 'utf8'),
+    zhPages['zh-cn/multi_qubit_circle_notation/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/multi_qubit_superposition.html'), 'utf8'),
+    zhPages['zh-cn/multi_qubit_superposition/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/multi_qubit_operation.html'), 'utf8'),
+    zhPages['zh-cn/multi_qubit_operation/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/operator_pair.html'), 'utf8'),
+    zhPages['zh-cn/operator_pair/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/random_byte_generator.html'), 'utf8'),
+    zhPages['zh-cn/random_byte_generator/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/multi_qubit_phase_gate.html'), 'utf8'),
+    zhPages['zh-cn/multi_qubit_phase_gate/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/partial_measurement.html'), 'utf8'),
+    zhPages['zh-cn/partial_measurement/index.html']
+  )
   for (const [file, bytes] of Object.entries(before))
     if (
       ![
@@ -448,6 +564,20 @@ test('command syncs selected pages and referenced images while preserving unsele
         'quantum_key_distribution.html',
         'bb84_protocol.html',
         'bb84_circuit.html',
+        'multi_qubit_circle_notation.html',
+        'multi_qubit_superposition.html',
+        'multi_qubit_operation.html',
+        'operator_pair.html',
+        'random_byte_generator.html',
+        'multi_qubit_phase_gate.html',
+        'partial_measurement.html',
+        'multi_qubit_circle_notation.html',
+        'multi_qubit_superposition.html',
+        'multi_qubit_operation.html',
+        'operator_pair.html',
+        'random_byte_generator.html',
+        'multi_qubit_phase_gate.html',
+        'partial_measurement.html',
         'images/introduction/qni_screenshot_grover.png',
       ].includes(file)
     )
@@ -525,6 +655,13 @@ test('command syncs selected pages and referenced images while preserving unsele
       'en/quantum_key_distribution.html',
       'en/bb84_protocol.html',
       'en/bb84_circuit.html',
+      'en/multi_qubit_circle_notation.html',
+      'en/multi_qubit_superposition.html',
+      'en/multi_qubit_operation.html',
+      'en/operator_pair.html',
+      'en/random_byte_generator.html',
+      'en/multi_qubit_phase_gate.html',
+      'en/partial_measurement.html',
       'zh-cn/index.html',
       'zh-cn/qpu.html',
       'zh-cn/what_qpu_do_faster.html',
@@ -553,7 +690,14 @@ test('command syncs selected pages and referenced images while preserving unsele
       'zh-cn/quantum_key_distribution.html',
       'zh-cn/bb84_protocol.html',
       'zh-cn/bb84_circuit.html',
-      'multi_qubit_circle_notation.html',
+      'zh-cn/multi_qubit_circle_notation.html',
+      'zh-cn/multi_qubit_superposition.html',
+      'zh-cn/multi_qubit_operation.html',
+      'zh-cn/operator_pair.html',
+      'zh-cn/random_byte_generator.html',
+      'zh-cn/multi_qubit_phase_gate.html',
+      'zh-cn/partial_measurement.html',
+      'swap_gate.html',
       ...assets,
     ].sort()
   )
@@ -650,10 +794,7 @@ for (const image of imageAssets) {
     await writeFile(join(root, 'old', image), 'previous image')
     assert.equal(compose(root).status, 0)
     assert.equal(await readFile(join(root, 'old', image), 'utf8'), image)
-    assert.equal(
-      await readFile(join(root, 'old/multi_qubit_circle_notation.html'), 'utf8'),
-      'real legacy page'
-    )
+    assert.equal(await readFile(join(root, 'old/swap_gate.html'), 'utf8'), 'real legacy page')
   })
 }
 
@@ -713,6 +854,20 @@ for (const asset of [
   'bb84_protocol/index.html',
   'bb84_circuit',
   'bb84_circuit/index.html',
+  'multi_qubit_circle_notation',
+  'multi_qubit_circle_notation/index.html',
+  'multi_qubit_superposition',
+  'multi_qubit_superposition/index.html',
+  'multi_qubit_operation',
+  'multi_qubit_operation/index.html',
+  'operator_pair',
+  'operator_pair/index.html',
+  'random_byte_generator',
+  'random_byte_generator/index.html',
+  'multi_qubit_phase_gate',
+  'multi_qubit_phase_gate/index.html',
+  'partial_measurement',
+  'partial_measurement/index.html',
   'en/p_bit/index.html',
   'zh-cn/p_bit/index.html',
   '_astro/index.js',
@@ -731,10 +886,7 @@ for (const asset of [
 
 test('images mentioned only by unsynced pages are not copied; unreferenced old images remain', async (t) => {
   const root = await fixture(t)
-  await writeFile(
-    join(root, 'new/multi_qubit_circle_notation/index.html'),
-    '<img src="images/unused.png">'
-  )
+  await writeFile(join(root, 'new/swap_gate/index.html'), '<img src="images/unused.png">')
   await writeFile(join(root, 'old/images/unused.png'), 'keep legacy image')
   assert.equal(compose(root).status, 0)
   assert.equal(await readFile(join(root, 'old/images/unused.png'), 'utf8'), 'keep legacy image')

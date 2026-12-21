@@ -35,6 +35,19 @@ const syncedPages = [
   },
   { source: 'bb84_protocol/index.html', destination: 'bb84_protocol.html' },
   { source: 'bb84_circuit/index.html', destination: 'bb84_circuit.html' },
+  {
+    source: 'multi_qubit_circle_notation/index.html',
+    destination: 'multi_qubit_circle_notation.html',
+  },
+  {
+    source: 'multi_qubit_superposition/index.html',
+    destination: 'multi_qubit_superposition.html',
+  },
+  { source: 'multi_qubit_operation/index.html', destination: 'multi_qubit_operation.html' },
+  { source: 'operator_pair/index.html', destination: 'operator_pair.html' },
+  { source: 'random_byte_generator/index.html', destination: 'random_byte_generator.html' },
+  { source: 'multi_qubit_phase_gate/index.html', destination: 'multi_qubit_phase_gate.html' },
+  { source: 'partial_measurement/index.html', destination: 'partial_measurement.html' },
   { source: 'en/index.html', destination: 'en/index.html' },
   { source: 'en/qpu/index.html', destination: 'en/qpu.html' },
   { source: 'en/what_qpu_do_faster/index.html', destination: 'en/what_qpu_do_faster.html' },
@@ -66,6 +79,19 @@ const syncedPages = [
   },
   { source: 'en/bb84_protocol/index.html', destination: 'en/bb84_protocol.html' },
   { source: 'en/bb84_circuit/index.html', destination: 'en/bb84_circuit.html' },
+  {
+    source: 'en/multi_qubit_circle_notation/index.html',
+    destination: 'en/multi_qubit_circle_notation.html',
+  },
+  {
+    source: 'en/multi_qubit_superposition/index.html',
+    destination: 'en/multi_qubit_superposition.html',
+  },
+  { source: 'en/multi_qubit_operation/index.html', destination: 'en/multi_qubit_operation.html' },
+  { source: 'en/operator_pair/index.html', destination: 'en/operator_pair.html' },
+  { source: 'en/random_byte_generator/index.html', destination: 'en/random_byte_generator.html' },
+  { source: 'en/multi_qubit_phase_gate/index.html', destination: 'en/multi_qubit_phase_gate.html' },
+  { source: 'en/partial_measurement/index.html', destination: 'en/partial_measurement.html' },
   { source: 'zh-cn/index.html', destination: 'zh-cn/index.html' },
   { source: 'zh-cn/qpu/index.html', destination: 'zh-cn/qpu.html' },
   { source: 'zh-cn/what_qpu_do_faster/index.html', destination: 'zh-cn/what_qpu_do_faster.html' },
@@ -118,6 +144,31 @@ const syncedPages = [
   },
   { source: 'zh-cn/bb84_protocol/index.html', destination: 'zh-cn/bb84_protocol.html' },
   { source: 'zh-cn/bb84_circuit/index.html', destination: 'zh-cn/bb84_circuit.html' },
+  {
+    source: 'zh-cn/multi_qubit_circle_notation/index.html',
+    destination: 'zh-cn/multi_qubit_circle_notation.html',
+  },
+  {
+    source: 'zh-cn/multi_qubit_superposition/index.html',
+    destination: 'zh-cn/multi_qubit_superposition.html',
+  },
+  {
+    source: 'zh-cn/multi_qubit_operation/index.html',
+    destination: 'zh-cn/multi_qubit_operation.html',
+  },
+  { source: 'zh-cn/operator_pair/index.html', destination: 'zh-cn/operator_pair.html' },
+  {
+    source: 'zh-cn/random_byte_generator/index.html',
+    destination: 'zh-cn/random_byte_generator.html',
+  },
+  {
+    source: 'zh-cn/multi_qubit_phase_gate/index.html',
+    destination: 'zh-cn/multi_qubit_phase_gate.html',
+  },
+  {
+    source: 'zh-cn/partial_measurement/index.html',
+    destination: 'zh-cn/partial_measurement.html',
+  },
 ]
 const sharedAssets = ['_astro', 'qni-webgpu', 'qni-favicon.ico', 'mathjax']
 
