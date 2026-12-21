@@ -136,6 +136,10 @@ const satPage = '<h1>充足可能性問題</h1>'
 const deutschAlgorithmPage = '<h1>ドイッチュのアルゴリズム</h1>'
 const deutschJozsaAlgorithmPage = '<h1>ドイッチュ＝ジョサのアルゴリズム</h1>'
 const simonsAlgorithmPage = '<h1>サイモンのアルゴリズム</h1>'
+const groverIamPage = '<h1>折り返し変換</h1>'
+const groverIterationPage = '<h1>グローバー反復</h1>'
+const multipleMarkedValuesPage = '<h1>複数の位相反転</h1>'
+const groverIamIndetailPage = '<h1>折り返しの仕組み</h1>'
 const enPages = {
   'en/index.html': `<h1>Getting Started</h1><img src="/qni/${enImages[0]}">`,
   'en/qpu/index.html': `<h1>What is a QPU?</h1><img src="/qni/${enImages[1]}">`,
@@ -202,6 +206,10 @@ const enPages = {
   'en/deutsch_algorithm/index.html': '<h1>Deutsch Algorithm</h1>',
   'en/deutsch_jozsa_algorithm/index.html': '<h1>Deutsch-Jozsa Algorithm</h1>',
   'en/simons_algorithm/index.html': '<h1>Simon Algorithm</h1>',
+  'en/grover_iam/index.html': '<h1>Inversion About the Mean</h1>',
+  'en/grover_iteration/index.html': '<h1>Grover Iteration</h1>',
+  'en/multiple_marked_values/index.html': '<h1>Multiple Marked Values</h1>',
+  'en/grover_iam_indetail/index.html': '<h1>How Reflection Works</h1>',
 }
 const zhPages = {
   'zh-cn/index.html': `<h1>前言</h1><img src="/qni/${zhImages[0]}">`,
@@ -269,6 +277,10 @@ const zhPages = {
   'zh-cn/deutsch_algorithm/index.html': '<h1>多伊奇算法</h1>',
   'zh-cn/deutsch_jozsa_algorithm/index.html': '<h1>多伊奇-约萨算法</h1>',
   'zh-cn/simons_algorithm/index.html': '<h1>西蒙算法</h1>',
+  'zh-cn/grover_iam/index.html': '<h1>均值翻折变换</h1>',
+  'zh-cn/grover_iteration/index.html': '<h1>格罗弗迭代</h1>',
+  'zh-cn/multiple_marked_values/index.html': '<h1>放大多个振幅</h1>',
+  'zh-cn/grover_iam_indetail/index.html': '<h1>翻折的原理</h1>',
 }
 
 async function fixture(t) {
@@ -340,7 +352,11 @@ async function fixture(t) {
     'old/deutsch_algorithm.html': 'old deutsch_algorithm page',
     'old/deutsch_jozsa_algorithm.html': 'old deutsch_jozsa_algorithm page',
     'old/simons_algorithm.html': 'old simons_algorithm page',
-    'old/grover_iam.html': 'real legacy page',
+    'old/grover_iam.html': 'old grover_iam page',
+    'old/grover_iteration.html': 'old grover_iteration page',
+    'old/multiple_marked_values.html': 'old multiple_marked_values page',
+    'old/grover_iam_indetail.html': 'old grover_iam_indetail page',
+    'old/readout_of_patterns.html': 'real legacy page',
     'old/images/introduction/qni_screenshot_grover.png': 'legacy screenshot',
     'new/index.html': introduction,
     'new/qpu/index.html': qpuPage,
@@ -407,9 +423,13 @@ async function fixture(t) {
     'new/deutsch_algorithm/index.html': deutschAlgorithmPage,
     'new/deutsch_jozsa_algorithm/index.html': deutschJozsaAlgorithmPage,
     'new/simons_algorithm/index.html': simonsAlgorithmPage,
+    'new/grover_iam/index.html': groverIamPage,
+    'new/grover_iteration/index.html': groverIterationPage,
+    'new/multiple_marked_values/index.html': multipleMarkedValuesPage,
+    'new/grover_iam_indetail/index.html': groverIamIndetailPage,
     ...Object.fromEntries(Object.entries(enPages).map(([k, v]) => [`new/${k}`, v])),
     ...Object.fromEntries(Object.entries(zhPages).map(([k, v]) => [`new/${k}`, v])),
-    'new/grover_iam/index.html': 'must not publish',
+    'new/readout_of_patterns/index.html': 'must not publish',
     'new/app/index.html': 'diagnostic must not publish',
     'new/images/unused.png': 'unused',
     'new/favicon.svg': 'experimental icon must not publish',
@@ -602,6 +622,16 @@ test('command syncs selected pages and referenced images while preserving unsele
     deutschJozsaAlgorithmPage
   )
   assert.equal(await readFile(join(root, 'old/simons_algorithm.html'), 'utf8'), simonsAlgorithmPage)
+  assert.equal(await readFile(join(root, 'old/grover_iam.html'), 'utf8'), groverIamPage)
+  assert.equal(await readFile(join(root, 'old/grover_iteration.html'), 'utf8'), groverIterationPage)
+  assert.equal(
+    await readFile(join(root, 'old/multiple_marked_values.html'), 'utf8'),
+    multipleMarkedValuesPage
+  )
+  assert.equal(
+    await readFile(join(root, 'old/grover_iam_indetail.html'), 'utf8'),
+    groverIamIndetailPage
+  )
   assert.equal(await readFile(join(root, 'old/en/index.html'), 'utf8'), enPages['en/index.html'])
   assert.equal(await readFile(join(root, 'old/en/qpu.html'), 'utf8'), enPages['en/qpu/index.html'])
   assert.equal(
@@ -989,6 +1019,38 @@ test('command syncs selected pages and referenced images while preserving unsele
     await readFile(join(root, 'old/zh-cn/simons_algorithm.html'), 'utf8'),
     zhPages['zh-cn/simons_algorithm/index.html']
   )
+  assert.equal(
+    await readFile(join(root, 'old/en/grover_iam.html'), 'utf8'),
+    enPages['en/grover_iam/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/grover_iteration.html'), 'utf8'),
+    enPages['en/grover_iteration/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/multiple_marked_values.html'), 'utf8'),
+    enPages['en/multiple_marked_values/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/grover_iam_indetail.html'), 'utf8'),
+    enPages['en/grover_iam_indetail/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/grover_iam.html'), 'utf8'),
+    zhPages['zh-cn/grover_iam/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/grover_iteration.html'), 'utf8'),
+    zhPages['zh-cn/grover_iteration/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/multiple_marked_values.html'), 'utf8'),
+    zhPages['zh-cn/multiple_marked_values/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/grover_iam_indetail.html'), 'utf8'),
+    zhPages['zh-cn/grover_iam_indetail/index.html']
+  )
   for (const [file, bytes] of Object.entries(before))
     if (
       ![
@@ -1079,6 +1141,10 @@ test('command syncs selected pages and referenced images while preserving unsele
         'deutsch_algorithm.html',
         'deutsch_jozsa_algorithm.html',
         'simons_algorithm.html',
+        'grover_iam.html',
+        'grover_iteration.html',
+        'multiple_marked_values.html',
+        'grover_iam_indetail.html',
         'images/introduction/qni_screenshot_grover.png',
       ].includes(file)
     )
@@ -1165,6 +1231,10 @@ test('command syncs selected pages and referenced images while preserving unsele
       'deutsch_algorithm.html',
       'deutsch_jozsa_algorithm.html',
       'simons_algorithm.html',
+      'grover_iam.html',
+      'grover_iteration.html',
+      'multiple_marked_values.html',
+      'grover_iam_indetail.html',
       'en/index.html',
       'en/qpu.html',
       'en/what_qpu_do_faster.html',
@@ -1230,6 +1300,10 @@ test('command syncs selected pages and referenced images while preserving unsele
       'en/deutsch_algorithm.html',
       'en/deutsch_jozsa_algorithm.html',
       'en/simons_algorithm.html',
+      'en/grover_iam.html',
+      'en/grover_iteration.html',
+      'en/multiple_marked_values.html',
+      'en/grover_iam_indetail.html',
       'zh-cn/index.html',
       'zh-cn/qpu.html',
       'zh-cn/what_qpu_do_faster.html',
@@ -1295,7 +1369,11 @@ test('command syncs selected pages and referenced images while preserving unsele
       'zh-cn/deutsch_algorithm.html',
       'zh-cn/deutsch_jozsa_algorithm.html',
       'zh-cn/simons_algorithm.html',
-      'grover_iam.html',
+      'zh-cn/grover_iam.html',
+      'zh-cn/grover_iteration.html',
+      'zh-cn/multiple_marked_values.html',
+      'zh-cn/grover_iam_indetail.html',
+      'readout_of_patterns.html',
       ...assets,
     ].sort()
   )
@@ -1392,7 +1470,10 @@ for (const image of imageAssets) {
     await writeFile(join(root, 'old', image), 'previous image')
     assert.equal(compose(root).status, 0)
     assert.equal(await readFile(join(root, 'old', image), 'utf8'), image)
-    assert.equal(await readFile(join(root, 'old/grover_iam.html'), 'utf8'), 'real legacy page')
+    assert.equal(
+      await readFile(join(root, 'old/readout_of_patterns.html'), 'utf8'),
+      'real legacy page'
+    )
   })
 }
 
@@ -1526,6 +1607,14 @@ for (const asset of [
   'deutsch_jozsa_algorithm/index.html',
   'simons_algorithm',
   'simons_algorithm/index.html',
+  'grover_iam',
+  'grover_iam/index.html',
+  'grover_iteration',
+  'grover_iteration/index.html',
+  'multiple_marked_values',
+  'multiple_marked_values/index.html',
+  'grover_iam_indetail',
+  'grover_iam_indetail/index.html',
   'en/p_bit/index.html',
   'zh-cn/p_bit/index.html',
   '_astro/index.js',
@@ -1544,7 +1633,7 @@ for (const asset of [
 
 test('images mentioned only by unsynced pages are not copied; unreferenced old images remain', async (t) => {
   const root = await fixture(t)
-  await writeFile(join(root, 'new/grover_iam/index.html'), '<img src="images/unused.png">')
+  await writeFile(join(root, 'new/readout_of_patterns/index.html'), '<img src="images/unused.png">')
   await writeFile(join(root, 'old/images/unused.png'), 'keep legacy image')
   assert.equal(compose(root).status, 0)
   assert.equal(await readFile(join(root, 'old/images/unused.png'), 'utf8'), 'keep legacy image')
