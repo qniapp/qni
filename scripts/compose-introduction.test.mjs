@@ -127,6 +127,12 @@ const decrementCircuitPage = '<h1>デクリメント回路</h1>'
 const additionCircuitPage = '<h1>足し算回路</h1>'
 const subtractionCircuitPage = '<h1>引き算回路</h1>'
 const multiplicationCircuitPage = '<h1>かけ算回路</h1>'
+const uncomputePage = '<h1>ゴミビットとアンコンピュート</h1>'
+const quantumLogicPage = '<h1>量子論理ゲート</h1>'
+const superpositionQuantumLogicPage = '<h1>重ね合わせ上での論理演算</h1>'
+const phaseLogicPage = '<h1>位相論理演算</h1>'
+const phaseLogicCombinationPage = '<h1>位相論理演算の組合わせ</h1>'
+const satPage = '<h1>充足可能性問題</h1>'
 const enPages = {
   'en/index.html': `<h1>Getting Started</h1><img src="/qni/${enImages[0]}">`,
   'en/qpu/index.html': `<h1>What is a QPU?</h1><img src="/qni/${enImages[1]}">`,
@@ -184,6 +190,12 @@ const enPages = {
   'en/addition_circuit/index.html': '<h1>Addition Circuit</h1>',
   'en/subtraction_circuit/index.html': '<h1>Subtraction Circuit</h1>',
   'en/multiplication_circuit/index.html': '<h1>Multiplication Circuit</h1>',
+  'en/uncompute/index.html': '<h1>Garbage Qubits and Uncomputation</h1>',
+  'en/quantum_logic/index.html': '<h1>Quantum Logic Gates</h1>',
+  'en/superposition_quantum_logic/index.html': '<h1>Logic on Superpositions</h1>',
+  'en/phase_logic/index.html': '<h1>Phase Logic</h1>',
+  'en/phase_logic_combination/index.html': '<h1>Combining Phase Logic</h1>',
+  'en/sat/index.html': '<h1>Satisfiability Problem (SAT)</h1>',
 }
 const zhPages = {
   'zh-cn/index.html': `<h1>前言</h1><img src="/qni/${zhImages[0]}">`,
@@ -242,6 +254,12 @@ const zhPages = {
   'zh-cn/addition_circuit/index.html': '<h1>加法电路</h1>',
   'zh-cn/subtraction_circuit/index.html': '<h1>减法电路</h1>',
   'zh-cn/multiplication_circuit/index.html': '<h1>乘法电路</h1>',
+  'zh-cn/uncompute/index.html': '<h1>垃圾比特与反计算</h1>',
+  'zh-cn/quantum_logic/index.html': '<h1>量子逻辑门</h1>',
+  'zh-cn/superposition_quantum_logic/index.html': '<h1>叠加态上的逻辑运算</h1>',
+  'zh-cn/phase_logic/index.html': '<h1>相位逻辑运算</h1>',
+  'zh-cn/phase_logic_combination/index.html': '<h1>相位逻辑运算的组合</h1>',
+  'zh-cn/sat/index.html': '<h1>可满足性问题（SAT）</h1>',
 }
 
 async function fixture(t) {
@@ -304,7 +322,13 @@ async function fixture(t) {
     'old/addition_circuit.html': 'old addition_circuit page',
     'old/subtraction_circuit.html': 'old subtraction_circuit page',
     'old/multiplication_circuit.html': 'old multiplication_circuit page',
-    'old/quantum_logic.html': 'real legacy page',
+    'old/uncompute.html': 'old uncompute page',
+    'old/quantum_logic.html': 'old quantum_logic page',
+    'old/superposition_quantum_logic.html': 'old superposition_quantum_logic page',
+    'old/phase_logic.html': 'old phase_logic page',
+    'old/phase_logic_combination.html': 'old phase_logic_combination page',
+    'old/sat.html': 'old sat page',
+    'old/grover_iam.html': 'real legacy page',
     'old/images/introduction/qni_screenshot_grover.png': 'legacy screenshot',
     'new/index.html': introduction,
     'new/qpu/index.html': qpuPage,
@@ -362,9 +386,15 @@ async function fixture(t) {
     'new/addition_circuit/index.html': additionCircuitPage,
     'new/subtraction_circuit/index.html': subtractionCircuitPage,
     'new/multiplication_circuit/index.html': multiplicationCircuitPage,
+    'new/uncompute/index.html': uncomputePage,
+    'new/quantum_logic/index.html': quantumLogicPage,
+    'new/superposition_quantum_logic/index.html': superpositionQuantumLogicPage,
+    'new/phase_logic/index.html': phaseLogicPage,
+    'new/phase_logic_combination/index.html': phaseLogicCombinationPage,
+    'new/sat/index.html': satPage,
     ...Object.fromEntries(Object.entries(enPages).map(([k, v]) => [`new/${k}`, v])),
     ...Object.fromEntries(Object.entries(zhPages).map(([k, v]) => [`new/${k}`, v])),
-    'new/quantum_logic/index.html': 'must not publish',
+    'new/grover_iam/index.html': 'must not publish',
     'new/app/index.html': 'diagnostic must not publish',
     'new/images/unused.png': 'unused',
     'new/favicon.svg': 'experimental icon must not publish',
@@ -536,6 +566,18 @@ test('command syncs selected pages and referenced images while preserving unsele
     await readFile(join(root, 'old/multiplication_circuit.html'), 'utf8'),
     multiplicationCircuitPage
   )
+  assert.equal(await readFile(join(root, 'old/uncompute.html'), 'utf8'), uncomputePage)
+  assert.equal(await readFile(join(root, 'old/quantum_logic.html'), 'utf8'), quantumLogicPage)
+  assert.equal(
+    await readFile(join(root, 'old/superposition_quantum_logic.html'), 'utf8'),
+    superpositionQuantumLogicPage
+  )
+  assert.equal(await readFile(join(root, 'old/phase_logic.html'), 'utf8'), phaseLogicPage)
+  assert.equal(
+    await readFile(join(root, 'old/phase_logic_combination.html'), 'utf8'),
+    phaseLogicCombinationPage
+  )
+  assert.equal(await readFile(join(root, 'old/sat.html'), 'utf8'), satPage)
   assert.equal(await readFile(join(root, 'old/en/index.html'), 'utf8'), enPages['en/index.html'])
   assert.equal(await readFile(join(root, 'old/en/qpu.html'), 'utf8'), enPages['en/qpu/index.html'])
   assert.equal(
@@ -698,6 +740,27 @@ test('command syncs selected pages and referenced images while preserving unsele
     await readFile(join(root, 'old/en/multiplication_circuit.html'), 'utf8'),
     enPages['en/multiplication_circuit/index.html']
   )
+  assert.equal(
+    await readFile(join(root, 'old/en/uncompute.html'), 'utf8'),
+    enPages['en/uncompute/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/quantum_logic.html'), 'utf8'),
+    enPages['en/quantum_logic/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/superposition_quantum_logic.html'), 'utf8'),
+    enPages['en/superposition_quantum_logic/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/phase_logic.html'), 'utf8'),
+    enPages['en/phase_logic/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/phase_logic_combination.html'), 'utf8'),
+    enPages['en/phase_logic_combination/index.html']
+  )
+  assert.equal(await readFile(join(root, 'old/en/sat.html'), 'utf8'), enPages['en/sat/index.html'])
   assert.equal(
     await readFile(join(root, 'old/zh-cn/index.html'), 'utf8'),
     zhPages['zh-cn/index.html']
@@ -866,6 +929,30 @@ test('command syncs selected pages and referenced images while preserving unsele
     await readFile(join(root, 'old/zh-cn/multiplication_circuit.html'), 'utf8'),
     zhPages['zh-cn/multiplication_circuit/index.html']
   )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/uncompute.html'), 'utf8'),
+    zhPages['zh-cn/uncompute/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/quantum_logic.html'), 'utf8'),
+    zhPages['zh-cn/quantum_logic/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/superposition_quantum_logic.html'), 'utf8'),
+    zhPages['zh-cn/superposition_quantum_logic/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/phase_logic.html'), 'utf8'),
+    zhPages['zh-cn/phase_logic/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/phase_logic_combination.html'), 'utf8'),
+    zhPages['zh-cn/phase_logic_combination/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/sat.html'), 'utf8'),
+    zhPages['zh-cn/sat/index.html']
+  )
   for (const [file, bytes] of Object.entries(before))
     if (
       ![
@@ -925,6 +1012,12 @@ test('command syncs selected pages and referenced images while preserving unsele
         'addition_circuit.html',
         'subtraction_circuit.html',
         'multiplication_circuit.html',
+        'uncompute.html',
+        'quantum_logic.html',
+        'superposition_quantum_logic.html',
+        'phase_logic.html',
+        'phase_logic_combination.html',
+        'sat.html',
         'disentangle.html',
         'entanglement_operation.html',
         'discriminating_bell_states.html',
@@ -938,6 +1031,12 @@ test('command syncs selected pages and referenced images while preserving unsele
         'addition_circuit.html',
         'subtraction_circuit.html',
         'multiplication_circuit.html',
+        'uncompute.html',
+        'quantum_logic.html',
+        'superposition_quantum_logic.html',
+        'phase_logic.html',
+        'phase_logic_combination.html',
+        'sat.html',
         'images/introduction/qni_screenshot_grover.png',
       ].includes(file)
     )
@@ -1015,6 +1114,12 @@ test('command syncs selected pages and referenced images while preserving unsele
       'addition_circuit.html',
       'subtraction_circuit.html',
       'multiplication_circuit.html',
+      'uncompute.html',
+      'quantum_logic.html',
+      'superposition_quantum_logic.html',
+      'phase_logic.html',
+      'phase_logic_combination.html',
+      'sat.html',
       'en/index.html',
       'en/qpu.html',
       'en/what_qpu_do_faster.html',
@@ -1071,6 +1176,12 @@ test('command syncs selected pages and referenced images while preserving unsele
       'en/addition_circuit.html',
       'en/subtraction_circuit.html',
       'en/multiplication_circuit.html',
+      'en/uncompute.html',
+      'en/quantum_logic.html',
+      'en/superposition_quantum_logic.html',
+      'en/phase_logic.html',
+      'en/phase_logic_combination.html',
+      'en/sat.html',
       'zh-cn/index.html',
       'zh-cn/qpu.html',
       'zh-cn/what_qpu_do_faster.html',
@@ -1127,7 +1238,13 @@ test('command syncs selected pages and referenced images while preserving unsele
       'zh-cn/addition_circuit.html',
       'zh-cn/subtraction_circuit.html',
       'zh-cn/multiplication_circuit.html',
-      'quantum_logic.html',
+      'zh-cn/uncompute.html',
+      'zh-cn/quantum_logic.html',
+      'zh-cn/superposition_quantum_logic.html',
+      'zh-cn/phase_logic.html',
+      'zh-cn/phase_logic_combination.html',
+      'zh-cn/sat.html',
+      'grover_iam.html',
       ...assets,
     ].sort()
   )
@@ -1224,7 +1341,7 @@ for (const image of imageAssets) {
     await writeFile(join(root, 'old', image), 'previous image')
     assert.equal(compose(root).status, 0)
     assert.equal(await readFile(join(root, 'old', image), 'utf8'), image)
-    assert.equal(await readFile(join(root, 'old/quantum_logic.html'), 'utf8'), 'real legacy page')
+    assert.equal(await readFile(join(root, 'old/grover_iam.html'), 'utf8'), 'real legacy page')
   })
 }
 
@@ -1340,6 +1457,18 @@ for (const asset of [
   'subtraction_circuit/index.html',
   'multiplication_circuit',
   'multiplication_circuit/index.html',
+  'uncompute',
+  'uncompute/index.html',
+  'quantum_logic',
+  'quantum_logic/index.html',
+  'superposition_quantum_logic',
+  'superposition_quantum_logic/index.html',
+  'phase_logic',
+  'phase_logic/index.html',
+  'phase_logic_combination',
+  'phase_logic_combination/index.html',
+  'sat',
+  'sat/index.html',
   'en/p_bit/index.html',
   'zh-cn/p_bit/index.html',
   '_astro/index.js',
@@ -1358,7 +1487,7 @@ for (const asset of [
 
 test('images mentioned only by unsynced pages are not copied; unreferenced old images remain', async (t) => {
   const root = await fixture(t)
-  await writeFile(join(root, 'new/quantum_logic/index.html'), '<img src="images/unused.png">')
+  await writeFile(join(root, 'new/grover_iam/index.html'), '<img src="images/unused.png">')
   await writeFile(join(root, 'old/images/unused.png'), 'keep legacy image')
   assert.equal(compose(root).status, 0)
   assert.equal(await readFile(join(root, 'old/images/unused.png'), 'utf8'), 'keep legacy image')

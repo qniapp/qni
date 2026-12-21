@@ -81,6 +81,15 @@ const syncedPages = [
   { source: 'addition_circuit/index.html', destination: 'addition_circuit.html' },
   { source: 'subtraction_circuit/index.html', destination: 'subtraction_circuit.html' },
   { source: 'multiplication_circuit/index.html', destination: 'multiplication_circuit.html' },
+  { source: 'uncompute/index.html', destination: 'uncompute.html' },
+  { source: 'quantum_logic/index.html', destination: 'quantum_logic.html' },
+  {
+    source: 'superposition_quantum_logic/index.html',
+    destination: 'superposition_quantum_logic.html',
+  },
+  { source: 'phase_logic/index.html', destination: 'phase_logic.html' },
+  { source: 'phase_logic_combination/index.html', destination: 'phase_logic_combination.html' },
+  { source: 'sat/index.html', destination: 'sat.html' },
   { source: 'en/index.html', destination: 'en/index.html' },
   { source: 'en/qpu/index.html', destination: 'en/qpu.html' },
   { source: 'en/what_qpu_do_faster/index.html', destination: 'en/what_qpu_do_faster.html' },
@@ -167,6 +176,18 @@ const syncedPages = [
     source: 'en/multiplication_circuit/index.html',
     destination: 'en/multiplication_circuit.html',
   },
+  { source: 'en/uncompute/index.html', destination: 'en/uncompute.html' },
+  { source: 'en/quantum_logic/index.html', destination: 'en/quantum_logic.html' },
+  {
+    source: 'en/superposition_quantum_logic/index.html',
+    destination: 'en/superposition_quantum_logic.html',
+  },
+  { source: 'en/phase_logic/index.html', destination: 'en/phase_logic.html' },
+  {
+    source: 'en/phase_logic_combination/index.html',
+    destination: 'en/phase_logic_combination.html',
+  },
+  { source: 'en/sat/index.html', destination: 'en/sat.html' },
   { source: 'zh-cn/index.html', destination: 'zh-cn/index.html' },
   { source: 'zh-cn/qpu/index.html', destination: 'zh-cn/qpu.html' },
   { source: 'zh-cn/what_qpu_do_faster/index.html', destination: 'zh-cn/what_qpu_do_faster.html' },
@@ -298,6 +319,18 @@ const syncedPages = [
     source: 'zh-cn/multiplication_circuit/index.html',
     destination: 'zh-cn/multiplication_circuit.html',
   },
+  { source: 'zh-cn/uncompute/index.html', destination: 'zh-cn/uncompute.html' },
+  { source: 'zh-cn/quantum_logic/index.html', destination: 'zh-cn/quantum_logic.html' },
+  {
+    source: 'zh-cn/superposition_quantum_logic/index.html',
+    destination: 'zh-cn/superposition_quantum_logic.html',
+  },
+  { source: 'zh-cn/phase_logic/index.html', destination: 'zh-cn/phase_logic.html' },
+  {
+    source: 'zh-cn/phase_logic_combination/index.html',
+    destination: 'zh-cn/phase_logic_combination.html',
+  },
+  { source: 'zh-cn/sat/index.html', destination: 'zh-cn/sat.html' },
 ]
 const sharedAssets = ['_astro', 'qni-webgpu', 'qni-favicon.ico', 'mathjax']
 
