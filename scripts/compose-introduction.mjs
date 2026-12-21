@@ -66,6 +66,16 @@ const syncedPages = [
     source: 'superdense_coding_circuit/index.html',
     destination: 'superdense_coding_circuit.html',
   },
+  { source: 'teleportation_circuit/index.html', destination: 'teleportation_circuit.html' },
+  {
+    source: 'cascading_teleportation/index.html',
+    destination: 'cascading_teleportation.html',
+  },
+  {
+    source: 'long_distance_entanglement/index.html',
+    destination: 'long_distance_entanglement.html',
+  },
+  { source: 'bell_inequality_e91/index.html', destination: 'bell_inequality_e91.html' },
   { source: 'en/index.html', destination: 'en/index.html' },
   { source: 'en/qpu/index.html', destination: 'en/qpu.html' },
   { source: 'en/what_qpu_do_faster/index.html', destination: 'en/what_qpu_do_faster.html' },
@@ -131,6 +141,19 @@ const syncedPages = [
     source: 'en/superdense_coding_circuit/index.html',
     destination: 'en/superdense_coding_circuit.html',
   },
+  {
+    source: 'en/teleportation_circuit/index.html',
+    destination: 'en/teleportation_circuit.html',
+  },
+  {
+    source: 'en/cascading_teleportation/index.html',
+    destination: 'en/cascading_teleportation.html',
+  },
+  {
+    source: 'en/long_distance_entanglement/index.html',
+    destination: 'en/long_distance_entanglement.html',
+  },
+  { source: 'en/bell_inequality_e91/index.html', destination: 'en/bell_inequality_e91.html' },
   { source: 'zh-cn/index.html', destination: 'zh-cn/index.html' },
   { source: 'zh-cn/qpu/index.html', destination: 'zh-cn/qpu.html' },
   { source: 'zh-cn/what_qpu_do_faster/index.html', destination: 'zh-cn/what_qpu_do_faster.html' },
@@ -234,6 +257,22 @@ const syncedPages = [
   {
     source: 'zh-cn/superdense_coding_circuit/index.html',
     destination: 'zh-cn/superdense_coding_circuit.html',
+  },
+  {
+    source: 'zh-cn/teleportation_circuit/index.html',
+    destination: 'zh-cn/teleportation_circuit.html',
+  },
+  {
+    source: 'zh-cn/cascading_teleportation/index.html',
+    destination: 'zh-cn/cascading_teleportation.html',
+  },
+  {
+    source: 'zh-cn/long_distance_entanglement/index.html',
+    destination: 'zh-cn/long_distance_entanglement.html',
+  },
+  {
+    source: 'zh-cn/bell_inequality_e91/index.html',
+    destination: 'zh-cn/bell_inequality_e91.html',
   },
 ]
 const sharedAssets = ['_astro', 'qni-webgpu', 'qni-favicon.ico', 'mathjax']

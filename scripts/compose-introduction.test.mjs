@@ -118,6 +118,10 @@ const disentanglePage = '<h1>もつれをほどく</h1>'
 const entanglementOperationPage = '<h1>もつれを操作する</h1>'
 const discriminatingBellStatesPage = '<h1>ベル状態の判別</h1>'
 const superdenseCodingCircuitPage = '<h1>超密度符号化回路</h1>'
+const teleportationCircuitPage = '<h1>テレポーテーション回路</h1>'
+const cascadingTeleportationPage = '<h1>多段テレポーテーション</h1>'
+const longDistanceEntanglementPage = '<h1>長距離間の量子もつれ</h1>'
+const bellInequalityE91Page = '<h1>ベルの不等式と E91</h1>'
 const enPages = {
   'en/index.html': `<h1>Getting Started</h1><img src="/qni/${enImages[0]}">`,
   'en/qpu/index.html': `<h1>What is a QPU?</h1><img src="/qni/${enImages[1]}">`,
@@ -166,6 +170,10 @@ const enPages = {
   'en/entanglement_operation/index.html': '<h1>Operating on Entanglement</h1>',
   'en/discriminating_bell_states/index.html': '<h1>Discriminating Bell States</h1>',
   'en/superdense_coding_circuit/index.html': '<h1>Superdense Coding Circuit</h1>',
+  'en/teleportation_circuit/index.html': '<h1>Teleportation Circuit</h1>',
+  'en/cascading_teleportation/index.html': '<h1>Cascading Teleportation</h1>',
+  'en/long_distance_entanglement/index.html': '<h1>Long-Distance Entanglement</h1>',
+  'en/bell_inequality_e91/index.html': '<h1>Bell Inequality & E91</h1>',
 }
 const zhPages = {
   'zh-cn/index.html': `<h1>前言</h1><img src="/qni/${zhImages[0]}">`,
@@ -215,6 +223,10 @@ const zhPages = {
   'zh-cn/entanglement_operation/index.html': '<h1>操作纠缠态</h1>',
   'zh-cn/discriminating_bell_states/index.html': '<h1>区分贝尔态</h1>',
   'zh-cn/superdense_coding_circuit/index.html': '<h1>超密集编码电路</h1>',
+  'zh-cn/teleportation_circuit/index.html': '<h1>量子隐形传态电路</h1>',
+  'zh-cn/cascading_teleportation/index.html': '<h1>多级隐形传态</h1>',
+  'zh-cn/long_distance_entanglement/index.html': '<h1>远距离量子纠缠</h1>',
+  'zh-cn/bell_inequality_e91/index.html': '<h1>贝尔不等式与 E91</h1>',
 }
 
 async function fixture(t) {
@@ -268,7 +280,11 @@ async function fixture(t) {
     'old/entanglement_operation.html': 'old entanglement_operation page',
     'old/discriminating_bell_states.html': 'old discriminating_bell_states page',
     'old/superdense_coding_circuit.html': 'old superdense_coding_circuit page',
-    'old/teleportation_circuit.html': 'real legacy page',
+    'old/teleportation_circuit.html': 'old teleportation_circuit page',
+    'old/cascading_teleportation.html': 'old cascading_teleportation page',
+    'old/long_distance_entanglement.html': 'old long_distance_entanglement page',
+    'old/bell_inequality_e91.html': 'old bell_inequality_e91 page',
+    'old/increment_circuit.html': 'real legacy page',
     'old/images/introduction/qni_screenshot_grover.png': 'legacy screenshot',
     'new/index.html': introduction,
     'new/qpu/index.html': qpuPage,
@@ -317,9 +333,13 @@ async function fixture(t) {
     'new/entanglement_operation/index.html': entanglementOperationPage,
     'new/discriminating_bell_states/index.html': discriminatingBellStatesPage,
     'new/superdense_coding_circuit/index.html': superdenseCodingCircuitPage,
+    'new/teleportation_circuit/index.html': teleportationCircuitPage,
+    'new/cascading_teleportation/index.html': cascadingTeleportationPage,
+    'new/long_distance_entanglement/index.html': longDistanceEntanglementPage,
+    'new/bell_inequality_e91/index.html': bellInequalityE91Page,
     ...Object.fromEntries(Object.entries(enPages).map(([k, v]) => [`new/${k}`, v])),
     ...Object.fromEntries(Object.entries(zhPages).map(([k, v]) => [`new/${k}`, v])),
-    'new/teleportation_circuit/index.html': 'must not publish',
+    'new/increment_circuit/index.html': 'must not publish',
     'new/app/index.html': 'diagnostic must not publish',
     'new/images/unused.png': 'unused',
     'new/favicon.svg': 'experimental icon must not publish',
@@ -458,6 +478,22 @@ test('command syncs selected pages and referenced images while preserving unsele
     await readFile(join(root, 'old/superdense_coding_circuit.html'), 'utf8'),
     superdenseCodingCircuitPage
   )
+  assert.equal(
+    await readFile(join(root, 'old/teleportation_circuit.html'), 'utf8'),
+    teleportationCircuitPage
+  )
+  assert.equal(
+    await readFile(join(root, 'old/cascading_teleportation.html'), 'utf8'),
+    cascadingTeleportationPage
+  )
+  assert.equal(
+    await readFile(join(root, 'old/long_distance_entanglement.html'), 'utf8'),
+    longDistanceEntanglementPage
+  )
+  assert.equal(
+    await readFile(join(root, 'old/bell_inequality_e91.html'), 'utf8'),
+    bellInequalityE91Page
+  )
   assert.equal(await readFile(join(root, 'old/en/index.html'), 'utf8'), enPages['en/index.html'])
   assert.equal(await readFile(join(root, 'old/en/qpu.html'), 'utf8'), enPages['en/qpu/index.html'])
   assert.equal(
@@ -583,6 +619,22 @@ test('command syncs selected pages and referenced images while preserving unsele
   assert.equal(
     await readFile(join(root, 'old/en/superdense_coding_circuit.html'), 'utf8'),
     enPages['en/superdense_coding_circuit/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/teleportation_circuit.html'), 'utf8'),
+    enPages['en/teleportation_circuit/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/cascading_teleportation.html'), 'utf8'),
+    enPages['en/cascading_teleportation/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/long_distance_entanglement.html'), 'utf8'),
+    enPages['en/long_distance_entanglement/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/bell_inequality_e91.html'), 'utf8'),
+    enPages['en/bell_inequality_e91/index.html']
   )
   assert.equal(
     await readFile(join(root, 'old/zh-cn/index.html'), 'utf8'),
@@ -716,6 +768,22 @@ test('command syncs selected pages and referenced images while preserving unsele
     await readFile(join(root, 'old/zh-cn/superdense_coding_circuit.html'), 'utf8'),
     zhPages['zh-cn/superdense_coding_circuit/index.html']
   )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/teleportation_circuit.html'), 'utf8'),
+    zhPages['zh-cn/teleportation_circuit/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/cascading_teleportation.html'), 'utf8'),
+    zhPages['zh-cn/cascading_teleportation/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/long_distance_entanglement.html'), 'utf8'),
+    zhPages['zh-cn/long_distance_entanglement/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/bell_inequality_e91.html'), 'utf8'),
+    zhPages['zh-cn/bell_inequality_e91/index.html']
+  )
   for (const [file, bytes] of Object.entries(before))
     if (
       ![
@@ -766,10 +834,18 @@ test('command syncs selected pages and referenced images while preserving unsele
         'entanglement_operation.html',
         'discriminating_bell_states.html',
         'superdense_coding_circuit.html',
+        'teleportation_circuit.html',
+        'cascading_teleportation.html',
+        'long_distance_entanglement.html',
+        'bell_inequality_e91.html',
         'disentangle.html',
         'entanglement_operation.html',
         'discriminating_bell_states.html',
         'superdense_coding_circuit.html',
+        'teleportation_circuit.html',
+        'cascading_teleportation.html',
+        'long_distance_entanglement.html',
+        'bell_inequality_e91.html',
         'images/introduction/qni_screenshot_grover.png',
       ].includes(file)
     )
@@ -838,6 +914,10 @@ test('command syncs selected pages and referenced images while preserving unsele
       'entanglement_operation.html',
       'discriminating_bell_states.html',
       'superdense_coding_circuit.html',
+      'teleportation_circuit.html',
+      'cascading_teleportation.html',
+      'long_distance_entanglement.html',
+      'bell_inequality_e91.html',
       'en/index.html',
       'en/qpu.html',
       'en/what_qpu_do_faster.html',
@@ -885,6 +965,10 @@ test('command syncs selected pages and referenced images while preserving unsele
       'en/entanglement_operation.html',
       'en/discriminating_bell_states.html',
       'en/superdense_coding_circuit.html',
+      'en/teleportation_circuit.html',
+      'en/cascading_teleportation.html',
+      'en/long_distance_entanglement.html',
+      'en/bell_inequality_e91.html',
       'zh-cn/index.html',
       'zh-cn/qpu.html',
       'zh-cn/what_qpu_do_faster.html',
@@ -932,7 +1016,11 @@ test('command syncs selected pages and referenced images while preserving unsele
       'zh-cn/entanglement_operation.html',
       'zh-cn/discriminating_bell_states.html',
       'zh-cn/superdense_coding_circuit.html',
-      'teleportation_circuit.html',
+      'zh-cn/teleportation_circuit.html',
+      'zh-cn/cascading_teleportation.html',
+      'zh-cn/long_distance_entanglement.html',
+      'zh-cn/bell_inequality_e91.html',
+      'increment_circuit.html',
       ...assets,
     ].sort()
   )
@@ -1130,6 +1218,14 @@ for (const asset of [
   'discriminating_bell_states/index.html',
   'superdense_coding_circuit',
   'superdense_coding_circuit/index.html',
+  'teleportation_circuit',
+  'teleportation_circuit/index.html',
+  'cascading_teleportation',
+  'cascading_teleportation/index.html',
+  'long_distance_entanglement',
+  'long_distance_entanglement/index.html',
+  'bell_inequality_e91',
+  'bell_inequality_e91/index.html',
   'en/p_bit/index.html',
   'zh-cn/p_bit/index.html',
   '_astro/index.js',
