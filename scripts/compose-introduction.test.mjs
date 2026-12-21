@@ -122,6 +122,11 @@ const teleportationCircuitPage = '<h1>テレポーテーション回路</h1>'
 const cascadingTeleportationPage = '<h1>多段テレポーテーション</h1>'
 const longDistanceEntanglementPage = '<h1>長距離間の量子もつれ</h1>'
 const bellInequalityE91Page = '<h1>ベルの不等式と E91</h1>'
+const incrementCircuitPage = '<h1>インクリメント回路</h1>'
+const decrementCircuitPage = '<h1>デクリメント回路</h1>'
+const additionCircuitPage = '<h1>足し算回路</h1>'
+const subtractionCircuitPage = '<h1>引き算回路</h1>'
+const multiplicationCircuitPage = '<h1>かけ算回路</h1>'
 const enPages = {
   'en/index.html': `<h1>Getting Started</h1><img src="/qni/${enImages[0]}">`,
   'en/qpu/index.html': `<h1>What is a QPU?</h1><img src="/qni/${enImages[1]}">`,
@@ -174,6 +179,11 @@ const enPages = {
   'en/cascading_teleportation/index.html': '<h1>Cascading Teleportation</h1>',
   'en/long_distance_entanglement/index.html': '<h1>Long-Distance Entanglement</h1>',
   'en/bell_inequality_e91/index.html': '<h1>Bell Inequality & E91</h1>',
+  'en/increment_circuit/index.html': '<h1>Increment Circuit</h1>',
+  'en/decrement_circuit/index.html': '<h1>Decrement Circuit</h1>',
+  'en/addition_circuit/index.html': '<h1>Addition Circuit</h1>',
+  'en/subtraction_circuit/index.html': '<h1>Subtraction Circuit</h1>',
+  'en/multiplication_circuit/index.html': '<h1>Multiplication Circuit</h1>',
 }
 const zhPages = {
   'zh-cn/index.html': `<h1>前言</h1><img src="/qni/${zhImages[0]}">`,
@@ -227,6 +237,11 @@ const zhPages = {
   'zh-cn/cascading_teleportation/index.html': '<h1>多级隐形传态</h1>',
   'zh-cn/long_distance_entanglement/index.html': '<h1>远距离量子纠缠</h1>',
   'zh-cn/bell_inequality_e91/index.html': '<h1>贝尔不等式与 E91</h1>',
+  'zh-cn/increment_circuit/index.html': '<h1>自增电路</h1>',
+  'zh-cn/decrement_circuit/index.html': '<h1>自减电路</h1>',
+  'zh-cn/addition_circuit/index.html': '<h1>加法电路</h1>',
+  'zh-cn/subtraction_circuit/index.html': '<h1>减法电路</h1>',
+  'zh-cn/multiplication_circuit/index.html': '<h1>乘法电路</h1>',
 }
 
 async function fixture(t) {
@@ -284,7 +299,12 @@ async function fixture(t) {
     'old/cascading_teleportation.html': 'old cascading_teleportation page',
     'old/long_distance_entanglement.html': 'old long_distance_entanglement page',
     'old/bell_inequality_e91.html': 'old bell_inequality_e91 page',
-    'old/increment_circuit.html': 'real legacy page',
+    'old/increment_circuit.html': 'old increment_circuit page',
+    'old/decrement_circuit.html': 'old decrement_circuit page',
+    'old/addition_circuit.html': 'old addition_circuit page',
+    'old/subtraction_circuit.html': 'old subtraction_circuit page',
+    'old/multiplication_circuit.html': 'old multiplication_circuit page',
+    'old/quantum_logic.html': 'real legacy page',
     'old/images/introduction/qni_screenshot_grover.png': 'legacy screenshot',
     'new/index.html': introduction,
     'new/qpu/index.html': qpuPage,
@@ -337,9 +357,14 @@ async function fixture(t) {
     'new/cascading_teleportation/index.html': cascadingTeleportationPage,
     'new/long_distance_entanglement/index.html': longDistanceEntanglementPage,
     'new/bell_inequality_e91/index.html': bellInequalityE91Page,
+    'new/increment_circuit/index.html': incrementCircuitPage,
+    'new/decrement_circuit/index.html': decrementCircuitPage,
+    'new/addition_circuit/index.html': additionCircuitPage,
+    'new/subtraction_circuit/index.html': subtractionCircuitPage,
+    'new/multiplication_circuit/index.html': multiplicationCircuitPage,
     ...Object.fromEntries(Object.entries(enPages).map(([k, v]) => [`new/${k}`, v])),
     ...Object.fromEntries(Object.entries(zhPages).map(([k, v]) => [`new/${k}`, v])),
-    'new/increment_circuit/index.html': 'must not publish',
+    'new/quantum_logic/index.html': 'must not publish',
     'new/app/index.html': 'diagnostic must not publish',
     'new/images/unused.png': 'unused',
     'new/favicon.svg': 'experimental icon must not publish',
@@ -494,6 +519,23 @@ test('command syncs selected pages and referenced images while preserving unsele
     await readFile(join(root, 'old/bell_inequality_e91.html'), 'utf8'),
     bellInequalityE91Page
   )
+  assert.equal(
+    await readFile(join(root, 'old/increment_circuit.html'), 'utf8'),
+    incrementCircuitPage
+  )
+  assert.equal(
+    await readFile(join(root, 'old/decrement_circuit.html'), 'utf8'),
+    decrementCircuitPage
+  )
+  assert.equal(await readFile(join(root, 'old/addition_circuit.html'), 'utf8'), additionCircuitPage)
+  assert.equal(
+    await readFile(join(root, 'old/subtraction_circuit.html'), 'utf8'),
+    subtractionCircuitPage
+  )
+  assert.equal(
+    await readFile(join(root, 'old/multiplication_circuit.html'), 'utf8'),
+    multiplicationCircuitPage
+  )
   assert.equal(await readFile(join(root, 'old/en/index.html'), 'utf8'), enPages['en/index.html'])
   assert.equal(await readFile(join(root, 'old/en/qpu.html'), 'utf8'), enPages['en/qpu/index.html'])
   assert.equal(
@@ -635,6 +677,26 @@ test('command syncs selected pages and referenced images while preserving unsele
   assert.equal(
     await readFile(join(root, 'old/en/bell_inequality_e91.html'), 'utf8'),
     enPages['en/bell_inequality_e91/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/increment_circuit.html'), 'utf8'),
+    enPages['en/increment_circuit/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/decrement_circuit.html'), 'utf8'),
+    enPages['en/decrement_circuit/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/addition_circuit.html'), 'utf8'),
+    enPages['en/addition_circuit/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/subtraction_circuit.html'), 'utf8'),
+    enPages['en/subtraction_circuit/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/multiplication_circuit.html'), 'utf8'),
+    enPages['en/multiplication_circuit/index.html']
   )
   assert.equal(
     await readFile(join(root, 'old/zh-cn/index.html'), 'utf8'),
@@ -784,6 +846,26 @@ test('command syncs selected pages and referenced images while preserving unsele
     await readFile(join(root, 'old/zh-cn/bell_inequality_e91.html'), 'utf8'),
     zhPages['zh-cn/bell_inequality_e91/index.html']
   )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/increment_circuit.html'), 'utf8'),
+    zhPages['zh-cn/increment_circuit/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/decrement_circuit.html'), 'utf8'),
+    zhPages['zh-cn/decrement_circuit/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/addition_circuit.html'), 'utf8'),
+    zhPages['zh-cn/addition_circuit/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/subtraction_circuit.html'), 'utf8'),
+    zhPages['zh-cn/subtraction_circuit/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/multiplication_circuit.html'), 'utf8'),
+    zhPages['zh-cn/multiplication_circuit/index.html']
+  )
   for (const [file, bytes] of Object.entries(before))
     if (
       ![
@@ -838,6 +920,11 @@ test('command syncs selected pages and referenced images while preserving unsele
         'cascading_teleportation.html',
         'long_distance_entanglement.html',
         'bell_inequality_e91.html',
+        'increment_circuit.html',
+        'decrement_circuit.html',
+        'addition_circuit.html',
+        'subtraction_circuit.html',
+        'multiplication_circuit.html',
         'disentangle.html',
         'entanglement_operation.html',
         'discriminating_bell_states.html',
@@ -846,6 +933,11 @@ test('command syncs selected pages and referenced images while preserving unsele
         'cascading_teleportation.html',
         'long_distance_entanglement.html',
         'bell_inequality_e91.html',
+        'increment_circuit.html',
+        'decrement_circuit.html',
+        'addition_circuit.html',
+        'subtraction_circuit.html',
+        'multiplication_circuit.html',
         'images/introduction/qni_screenshot_grover.png',
       ].includes(file)
     )
@@ -918,6 +1010,11 @@ test('command syncs selected pages and referenced images while preserving unsele
       'cascading_teleportation.html',
       'long_distance_entanglement.html',
       'bell_inequality_e91.html',
+      'increment_circuit.html',
+      'decrement_circuit.html',
+      'addition_circuit.html',
+      'subtraction_circuit.html',
+      'multiplication_circuit.html',
       'en/index.html',
       'en/qpu.html',
       'en/what_qpu_do_faster.html',
@@ -969,6 +1066,11 @@ test('command syncs selected pages and referenced images while preserving unsele
       'en/cascading_teleportation.html',
       'en/long_distance_entanglement.html',
       'en/bell_inequality_e91.html',
+      'en/increment_circuit.html',
+      'en/decrement_circuit.html',
+      'en/addition_circuit.html',
+      'en/subtraction_circuit.html',
+      'en/multiplication_circuit.html',
       'zh-cn/index.html',
       'zh-cn/qpu.html',
       'zh-cn/what_qpu_do_faster.html',
@@ -1020,7 +1122,12 @@ test('command syncs selected pages and referenced images while preserving unsele
       'zh-cn/cascading_teleportation.html',
       'zh-cn/long_distance_entanglement.html',
       'zh-cn/bell_inequality_e91.html',
-      'increment_circuit.html',
+      'zh-cn/increment_circuit.html',
+      'zh-cn/decrement_circuit.html',
+      'zh-cn/addition_circuit.html',
+      'zh-cn/subtraction_circuit.html',
+      'zh-cn/multiplication_circuit.html',
+      'quantum_logic.html',
       ...assets,
     ].sort()
   )
@@ -1117,10 +1224,7 @@ for (const image of imageAssets) {
     await writeFile(join(root, 'old', image), 'previous image')
     assert.equal(compose(root).status, 0)
     assert.equal(await readFile(join(root, 'old', image), 'utf8'), image)
-    assert.equal(
-      await readFile(join(root, 'old/increment_circuit.html'), 'utf8'),
-      'real legacy page'
-    )
+    assert.equal(await readFile(join(root, 'old/quantum_logic.html'), 'utf8'), 'real legacy page')
   })
 }
 
@@ -1226,6 +1330,16 @@ for (const asset of [
   'long_distance_entanglement/index.html',
   'bell_inequality_e91',
   'bell_inequality_e91/index.html',
+  'increment_circuit',
+  'increment_circuit/index.html',
+  'decrement_circuit',
+  'decrement_circuit/index.html',
+  'addition_circuit',
+  'addition_circuit/index.html',
+  'subtraction_circuit',
+  'subtraction_circuit/index.html',
+  'multiplication_circuit',
+  'multiplication_circuit/index.html',
   'en/p_bit/index.html',
   'zh-cn/p_bit/index.html',
   '_astro/index.js',
@@ -1244,7 +1358,7 @@ for (const asset of [
 
 test('images mentioned only by unsynced pages are not copied; unreferenced old images remain', async (t) => {
   const root = await fixture(t)
-  await writeFile(join(root, 'new/increment_circuit/index.html'), '<img src="images/unused.png">')
+  await writeFile(join(root, 'new/quantum_logic/index.html'), '<img src="images/unused.png">')
   await writeFile(join(root, 'old/images/unused.png'), 'keep legacy image')
   assert.equal(compose(root).status, 0)
   assert.equal(await readFile(join(root, 'old/images/unused.png'), 'utf8'), 'keep legacy image')
