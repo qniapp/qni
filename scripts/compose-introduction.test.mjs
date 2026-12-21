@@ -95,6 +95,7 @@ const globalRelativePhasePage = '<h1>全体位相と相対位相</h1>'
 const basisInnerProductPage = '<h1>基底と内積</h1>'
 const matrixAdjointPage = '<h1>行列と随伴</h1>'
 const unitaryObservablePage = '<h1>ユニタリと観測量</h1>'
+const uncertaintyPrinciplePage = '<h1>非可換性と不確定性</h1>'
 const qkdPage = '<h1>量子鍵配送</h1>'
 const bb84ProtocolPage = '<h1>BB84 プロトコル</h1>'
 const bb84CircuitPage = '<h1>BB84 回路</h1>'
@@ -123,6 +124,7 @@ const enPages = {
   'en/basis_inner_product/index.html': '<h1>Bases and Inner Products</h1>',
   'en/matrix_adjoint/index.html': '<h1>Matrices and Adjoints</h1>',
   'en/unitary_observable/index.html': '<h1>Unitaries and Observables</h1>',
+  'en/uncertainty_principle/index.html': '<h1>Non-Commutativity and Uncertainty</h1>',
   'en/quantum_key_distribution/index.html': '<h1>Quantum Key Distribution</h1>',
   'en/bb84_protocol/index.html': '<h1>BB84 Protocol</h1>',
   'en/bb84_circuit/index.html': '<h1>BB84 Circuit</h1>',
@@ -152,6 +154,7 @@ const zhPages = {
   'zh-cn/basis_inner_product/index.html': '<h1>基与内积</h1>',
   'zh-cn/matrix_adjoint/index.html': '<h1>矩阵与伴随</h1>',
   'zh-cn/unitary_observable/index.html': '<h1>幺正矩阵与观测量</h1>',
+  'zh-cn/uncertainty_principle/index.html': '<h1>非对易性与不确定性</h1>',
   'zh-cn/quantum_key_distribution/index.html': '<h1>量子密钥分发</h1>',
   'zh-cn/bb84_protocol/index.html': '<h1>BB84 协议</h1>',
   'zh-cn/bb84_circuit/index.html': '<h1>BB84 电路</h1>',
@@ -185,6 +188,7 @@ async function fixture(t) {
     'old/basis_inner_product.html': 'old basis_inner_product page',
     'old/matrix_adjoint.html': 'old matrix_adjoint page',
     'old/unitary_observable.html': 'old unitary_observable page',
+    'old/uncertainty_principle.html': 'old uncertainty_principle page',
     'old/quantum_key_distribution.html': 'old quantum_key_distribution page',
     'old/bb84_protocol.html': 'old bb84_protocol page',
     'old/bb84_circuit.html': 'old bb84_circuit page',
@@ -214,6 +218,7 @@ async function fixture(t) {
     'new/basis_inner_product/index.html': basisInnerProductPage,
     'new/matrix_adjoint/index.html': matrixAdjointPage,
     'new/unitary_observable/index.html': unitaryObservablePage,
+    'new/uncertainty_principle/index.html': uncertaintyPrinciplePage,
     'new/quantum_key_distribution/index.html': qkdPage,
     'new/bb84_protocol/index.html': bb84ProtocolPage,
     'new/bb84_circuit/index.html': bb84CircuitPage,
@@ -299,6 +304,10 @@ test('command syncs selected pages and referenced images while preserving unsele
     await readFile(join(root, 'old/unitary_observable.html'), 'utf8'),
     unitaryObservablePage
   )
+  assert.equal(
+    await readFile(join(root, 'old/uncertainty_principle.html'), 'utf8'),
+    uncertaintyPrinciplePage
+  )
   assert.equal(await readFile(join(root, 'old/quantum_key_distribution.html'), 'utf8'), qkdPage)
   assert.equal(await readFile(join(root, 'old/bb84_protocol.html'), 'utf8'), bb84ProtocolPage)
   assert.equal(await readFile(join(root, 'old/bb84_circuit.html'), 'utf8'), bb84CircuitPage)
@@ -335,6 +344,10 @@ test('command syncs selected pages and referenced images while preserving unsele
   assert.equal(
     await readFile(join(root, 'old/en/unitary_observable.html'), 'utf8'),
     enPages['en/unitary_observable/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/uncertainty_principle.html'), 'utf8'),
+    enPages['en/uncertainty_principle/index.html']
   )
   assert.equal(
     await readFile(join(root, 'old/en/quantum_key_distribution.html'), 'utf8'),
@@ -389,6 +402,10 @@ test('command syncs selected pages and referenced images while preserving unsele
     zhPages['zh-cn/unitary_observable/index.html']
   )
   assert.equal(
+    await readFile(join(root, 'old/zh-cn/uncertainty_principle.html'), 'utf8'),
+    zhPages['zh-cn/uncertainty_principle/index.html']
+  )
+  assert.equal(
     await readFile(join(root, 'old/zh-cn/quantum_key_distribution.html'), 'utf8'),
     zhPages['zh-cn/quantum_key_distribution/index.html']
   )
@@ -427,6 +444,7 @@ test('command syncs selected pages and referenced images while preserving unsele
         'basis_inner_product.html',
         'matrix_adjoint.html',
         'unitary_observable.html',
+        'uncertainty_principle.html',
         'quantum_key_distribution.html',
         'bb84_protocol.html',
         'bb84_circuit.html',
@@ -475,6 +493,7 @@ test('command syncs selected pages and referenced images while preserving unsele
       'basis_inner_product.html',
       'matrix_adjoint.html',
       'unitary_observable.html',
+      'uncertainty_principle.html',
       'quantum_key_distribution.html',
       'bb84_protocol.html',
       'bb84_circuit.html',
@@ -502,6 +521,7 @@ test('command syncs selected pages and referenced images while preserving unsele
       'en/basis_inner_product.html',
       'en/matrix_adjoint.html',
       'en/unitary_observable.html',
+      'en/uncertainty_principle.html',
       'en/quantum_key_distribution.html',
       'en/bb84_protocol.html',
       'en/bb84_circuit.html',
@@ -529,6 +549,7 @@ test('command syncs selected pages and referenced images while preserving unsele
       'zh-cn/basis_inner_product.html',
       'zh-cn/matrix_adjoint.html',
       'zh-cn/unitary_observable.html',
+      'zh-cn/uncertainty_principle.html',
       'zh-cn/quantum_key_distribution.html',
       'zh-cn/bb84_protocol.html',
       'zh-cn/bb84_circuit.html',
@@ -684,6 +705,8 @@ for (const asset of [
   'matrix_adjoint/index.html',
   'unitary_observable',
   'unitary_observable/index.html',
+  'uncertainty_principle',
+  'uncertainty_principle/index.html',
   'quantum_key_distribution',
   'quantum_key_distribution/index.html',
   'bb84_protocol',

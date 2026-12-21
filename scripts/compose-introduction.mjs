@@ -28,6 +28,7 @@ const syncedPages = [
   { source: 'basis_inner_product/index.html', destination: 'basis_inner_product.html' },
   { source: 'matrix_adjoint/index.html', destination: 'matrix_adjoint.html' },
   { source: 'unitary_observable/index.html', destination: 'unitary_observable.html' },
+  { source: 'uncertainty_principle/index.html', destination: 'uncertainty_principle.html' },
   {
     source: 'quantum_key_distribution/index.html',
     destination: 'quantum_key_distribution.html',
@@ -58,6 +59,7 @@ const syncedPages = [
   { source: 'en/basis_inner_product/index.html', destination: 'en/basis_inner_product.html' },
   { source: 'en/matrix_adjoint/index.html', destination: 'en/matrix_adjoint.html' },
   { source: 'en/unitary_observable/index.html', destination: 'en/unitary_observable.html' },
+  { source: 'en/uncertainty_principle/index.html', destination: 'en/uncertainty_principle.html' },
   {
     source: 'en/quantum_key_distribution/index.html',
     destination: 'en/quantum_key_distribution.html',
@@ -106,6 +108,10 @@ const syncedPages = [
   },
   { source: 'zh-cn/matrix_adjoint/index.html', destination: 'zh-cn/matrix_adjoint.html' },
   { source: 'zh-cn/unitary_observable/index.html', destination: 'zh-cn/unitary_observable.html' },
+  {
+    source: 'zh-cn/uncertainty_principle/index.html',
+    destination: 'zh-cn/uncertainty_principle.html',
+  },
   {
     source: 'zh-cn/quantum_key_distribution/index.html',
     destination: 'zh-cn/quantum_key_distribution.html',
