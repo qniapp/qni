@@ -106,6 +106,11 @@ const operatorPairPage = '<h1>演算ペア</h1>'
 const randomByteGeneratorPage = '<h1>ランダムバイトジェネレータ</h1>'
 const multiQubitPhaseGatePage = '<h1>PHASE ゲート</h1>'
 const partialMeasurementPage = '<h1>1 ビット測定</h1>'
+const swapGatePage = '<h1>SWAP ゲート</h1>'
+const cnotGatePage = '<h1>CNOT ゲート</h1>'
+const swapFromCnotsPage = '<h1>SWAP パズル</h1>'
+const cphasePage = '<h1>CPHASE ゲート</h1>'
+const entanglementPage = '<h1>量子もつれ</h1>'
 const enPages = {
   'en/index.html': `<h1>Getting Started</h1><img src="/qni/${enImages[0]}">`,
   'en/qpu/index.html': `<h1>What is a QPU?</h1><img src="/qni/${enImages[1]}">`,
@@ -142,6 +147,11 @@ const enPages = {
   'en/random_byte_generator/index.html': '<h1>Random Byte Generator</h1>',
   'en/multi_qubit_phase_gate/index.html': '<h1>PHASE Gate</h1>',
   'en/partial_measurement/index.html': '<h1>Single-Qubit Measurement</h1>',
+  'en/swap_gate/index.html': '<h1>SWAP Gate</h1>',
+  'en/cnot_gate/index.html': '<h1>CNOT Gate</h1>',
+  'en/swap_from_cnots/index.html': '<h1>SWAP Puzzle</h1>',
+  'en/cphase/index.html': '<h1>CPHASE Gate</h1>',
+  'en/entanglement/index.html': '<h1>Entanglement</h1>',
 }
 const zhPages = {
   'zh-cn/index.html': `<h1>前言</h1><img src="/qni/${zhImages[0]}">`,
@@ -179,6 +189,11 @@ const zhPages = {
   'zh-cn/random_byte_generator/index.html': '<h1>随机字节生成器</h1>',
   'zh-cn/multi_qubit_phase_gate/index.html': '<h1>PHASE 门</h1>',
   'zh-cn/partial_measurement/index.html': '<h1>单比特测量</h1>',
+  'zh-cn/swap_gate/index.html': '<h1>SWAP 门</h1>',
+  'zh-cn/cnot_gate/index.html': '<h1>CNOT 门</h1>',
+  'zh-cn/swap_from_cnots/index.html': '<h1>SWAP 谜题</h1>',
+  'zh-cn/cphase/index.html': '<h1>CPHASE 门</h1>',
+  'zh-cn/entanglement/index.html': '<h1>量子纠缠</h1>',
 }
 
 async function fixture(t) {
@@ -220,7 +235,12 @@ async function fixture(t) {
     'old/random_byte_generator.html': 'old random_byte_generator page',
     'old/multi_qubit_phase_gate.html': 'old multi_qubit_phase_gate page',
     'old/partial_measurement.html': 'old partial_measurement page',
-    'old/swap_gate.html': 'real legacy page',
+    'old/swap_gate.html': 'old swap_gate page',
+    'old/cnot_gate.html': 'old cnot_gate page',
+    'old/swap_from_cnots.html': 'old swap_from_cnots page',
+    'old/cphase.html': 'old cphase page',
+    'old/entanglement.html': 'old entanglement page',
+    'old/disentangle.html': 'real legacy page',
     'old/images/introduction/qni_screenshot_grover.png': 'legacy screenshot',
     'new/index.html': introduction,
     'new/qpu/index.html': qpuPage,
@@ -257,9 +277,14 @@ async function fixture(t) {
     'new/random_byte_generator/index.html': randomByteGeneratorPage,
     'new/multi_qubit_phase_gate/index.html': multiQubitPhaseGatePage,
     'new/partial_measurement/index.html': partialMeasurementPage,
+    'new/swap_gate/index.html': swapGatePage,
+    'new/cnot_gate/index.html': cnotGatePage,
+    'new/swap_from_cnots/index.html': swapFromCnotsPage,
+    'new/cphase/index.html': cphasePage,
+    'new/entanglement/index.html': entanglementPage,
     ...Object.fromEntries(Object.entries(enPages).map(([k, v]) => [`new/${k}`, v])),
     ...Object.fromEntries(Object.entries(zhPages).map(([k, v]) => [`new/${k}`, v])),
-    'new/swap_gate/index.html': 'must not publish',
+    'new/disentangle/index.html': 'must not publish',
     'new/app/index.html': 'diagnostic must not publish',
     'new/images/unused.png': 'unused',
     'new/favicon.svg': 'experimental icon must not publish',
@@ -371,6 +396,11 @@ test('command syncs selected pages and referenced images while preserving unsele
     await readFile(join(root, 'old/partial_measurement.html'), 'utf8'),
     partialMeasurementPage
   )
+  assert.equal(await readFile(join(root, 'old/swap_gate.html'), 'utf8'), swapGatePage)
+  assert.equal(await readFile(join(root, 'old/cnot_gate.html'), 'utf8'), cnotGatePage)
+  assert.equal(await readFile(join(root, 'old/swap_from_cnots.html'), 'utf8'), swapFromCnotsPage)
+  assert.equal(await readFile(join(root, 'old/cphase.html'), 'utf8'), cphasePage)
+  assert.equal(await readFile(join(root, 'old/entanglement.html'), 'utf8'), entanglementPage)
   assert.equal(await readFile(join(root, 'old/en/index.html'), 'utf8'), enPages['en/index.html'])
   assert.equal(await readFile(join(root, 'old/en/qpu.html'), 'utf8'), enPages['en/qpu/index.html'])
   assert.equal(
@@ -448,6 +478,26 @@ test('command syncs selected pages and referenced images while preserving unsele
   assert.equal(
     await readFile(join(root, 'old/en/partial_measurement.html'), 'utf8'),
     enPages['en/partial_measurement/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/swap_gate.html'), 'utf8'),
+    enPages['en/swap_gate/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/cnot_gate.html'), 'utf8'),
+    enPages['en/cnot_gate/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/swap_from_cnots.html'), 'utf8'),
+    enPages['en/swap_from_cnots/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/cphase.html'), 'utf8'),
+    enPages['en/cphase/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/entanglement.html'), 'utf8'),
+    enPages['en/entanglement/index.html']
   )
   assert.equal(
     await readFile(join(root, 'old/zh-cn/index.html'), 'utf8'),
@@ -533,6 +583,26 @@ test('command syncs selected pages and referenced images while preserving unsele
     await readFile(join(root, 'old/zh-cn/partial_measurement.html'), 'utf8'),
     zhPages['zh-cn/partial_measurement/index.html']
   )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/swap_gate.html'), 'utf8'),
+    zhPages['zh-cn/swap_gate/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/cnot_gate.html'), 'utf8'),
+    zhPages['zh-cn/cnot_gate/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/swap_from_cnots.html'), 'utf8'),
+    zhPages['zh-cn/swap_from_cnots/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/cphase.html'), 'utf8'),
+    zhPages['zh-cn/cphase/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/entanglement.html'), 'utf8'),
+    zhPages['zh-cn/entanglement/index.html']
+  )
   for (const [file, bytes] of Object.entries(before))
     if (
       ![
@@ -571,6 +641,11 @@ test('command syncs selected pages and referenced images while preserving unsele
         'random_byte_generator.html',
         'multi_qubit_phase_gate.html',
         'partial_measurement.html',
+        'swap_gate.html',
+        'cnot_gate.html',
+        'swap_from_cnots.html',
+        'cphase.html',
+        'entanglement.html',
         'images/introduction/qni_screenshot_grover.png',
       ].includes(file)
     )
@@ -627,6 +702,11 @@ test('command syncs selected pages and referenced images while preserving unsele
       'random_byte_generator.html',
       'multi_qubit_phase_gate.html',
       'partial_measurement.html',
+      'swap_gate.html',
+      'cnot_gate.html',
+      'swap_from_cnots.html',
+      'cphase.html',
+      'entanglement.html',
       'en/index.html',
       'en/qpu.html',
       'en/what_qpu_do_faster.html',
@@ -662,6 +742,11 @@ test('command syncs selected pages and referenced images while preserving unsele
       'en/random_byte_generator.html',
       'en/multi_qubit_phase_gate.html',
       'en/partial_measurement.html',
+      'en/swap_gate.html',
+      'en/cnot_gate.html',
+      'en/swap_from_cnots.html',
+      'en/cphase.html',
+      'en/entanglement.html',
       'zh-cn/index.html',
       'zh-cn/qpu.html',
       'zh-cn/what_qpu_do_faster.html',
@@ -697,7 +782,12 @@ test('command syncs selected pages and referenced images while preserving unsele
       'zh-cn/random_byte_generator.html',
       'zh-cn/multi_qubit_phase_gate.html',
       'zh-cn/partial_measurement.html',
-      'swap_gate.html',
+      'zh-cn/swap_gate.html',
+      'zh-cn/cnot_gate.html',
+      'zh-cn/swap_from_cnots.html',
+      'zh-cn/cphase.html',
+      'zh-cn/entanglement.html',
+      'disentangle.html',
       ...assets,
     ].sort()
   )
@@ -794,7 +884,7 @@ for (const image of imageAssets) {
     await writeFile(join(root, 'old', image), 'previous image')
     assert.equal(compose(root).status, 0)
     assert.equal(await readFile(join(root, 'old', image), 'utf8'), image)
-    assert.equal(await readFile(join(root, 'old/swap_gate.html'), 'utf8'), 'real legacy page')
+    assert.equal(await readFile(join(root, 'old/disentangle.html'), 'utf8'), 'real legacy page')
   })
 }
 
@@ -868,6 +958,16 @@ for (const asset of [
   'multi_qubit_phase_gate/index.html',
   'partial_measurement',
   'partial_measurement/index.html',
+  'swap_gate',
+  'swap_gate/index.html',
+  'cnot_gate',
+  'cnot_gate/index.html',
+  'swap_from_cnots',
+  'swap_from_cnots/index.html',
+  'cphase',
+  'cphase/index.html',
+  'entanglement',
+  'entanglement/index.html',
   'en/p_bit/index.html',
   'zh-cn/p_bit/index.html',
   '_astro/index.js',
@@ -886,7 +986,7 @@ for (const asset of [
 
 test('images mentioned only by unsynced pages are not copied; unreferenced old images remain', async (t) => {
   const root = await fixture(t)
-  await writeFile(join(root, 'new/swap_gate/index.html'), '<img src="images/unused.png">')
+  await writeFile(join(root, 'new/disentangle/index.html'), '<img src="images/unused.png">')
   await writeFile(join(root, 'old/images/unused.png'), 'keep legacy image')
   assert.equal(compose(root).status, 0)
   assert.equal(await readFile(join(root, 'old/images/unused.png'), 'utf8'), 'keep legacy image')
