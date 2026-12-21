@@ -84,6 +84,7 @@ const circleNotationPage = '<h1>状態ベクトル表示</h1>'
 const cpuVsQpuPage = '<h1>CPU 命令との違い</h1>'
 const xGatePage = '<h1>X ゲート (量子 NOT)</h1>'
 const hGatePage = '<h1>H ゲート (アダマール)</h1>'
+const quantumInterferencePage = '<h1>量子干渉</h1>'
 const phaseGatePage = '<h1>PHASE ゲート</h1>'
 const writeOpPage = '<h1>WRITE 命令</h1>'
 const measurementOpPage = '<h1>MEASUREMENT 命令</h1>'
@@ -111,6 +112,7 @@ const enPages = {
   'en/cpu_vs_qpu_operations/index.html': '<h1>CPU vs. QPU Operations</h1>',
   'en/x_gate/index.html': '<h1>X Gate (Quantum NOT)</h1>',
   'en/h_gate/index.html': '<h1>H Gate</h1>',
+  'en/quantum_interference/index.html': '<h1>Quantum Interference</h1>',
   'en/phase_gate/index.html': '<h1>PHASE Gate</h1>',
   'en/write_operation/index.html': '<h1>WRITE Operation</h1>',
   'en/measurement_operation/index.html': '<h1>MEASUREMENT Operation</h1>',
@@ -139,6 +141,7 @@ const zhPages = {
   'zh-cn/cpu_vs_qpu_operations/index.html': '<h1>与 CPU 指令的区别</h1>',
   'zh-cn/x_gate/index.html': '<h1>X 门（量子 NOT）</h1>',
   'zh-cn/h_gate/index.html': '<h1>H 门</h1>',
+  'zh-cn/quantum_interference/index.html': '<h1>量子干涉</h1>',
   'zh-cn/phase_gate/index.html': '<h1>PHASE 门</h1>',
   'zh-cn/write_operation/index.html': '<h1>WRITE 指令</h1>',
   'zh-cn/measurement_operation/index.html': '<h1>MEASUREMENT 指令</h1>',
@@ -171,6 +174,7 @@ async function fixture(t) {
     'old/cpu_vs_qpu_operations.html': 'old cpu_vs_qpu_operations page',
     'old/x_gate.html': 'old x_gate page',
     'old/h_gate.html': 'old h_gate page',
+    'old/quantum_interference.html': 'old quantum_interference page',
     'old/phase_gate.html': 'old phase_gate page',
     'old/write_operation.html': 'old write_operation page',
     'old/measurement_operation.html': 'old measurement_operation page',
@@ -199,6 +203,7 @@ async function fixture(t) {
     'new/cpu_vs_qpu_operations/index.html': cpuVsQpuPage,
     'new/x_gate/index.html': xGatePage,
     'new/h_gate/index.html': hGatePage,
+    'new/quantum_interference/index.html': quantumInterferencePage,
     'new/phase_gate/index.html': phaseGatePage,
     'new/write_operation/index.html': writeOpPage,
     'new/measurement_operation/index.html': measurementOpPage,
@@ -265,6 +270,10 @@ test('command syncs selected pages and referenced images while preserving unsele
   assert.equal(await readFile(join(root, 'old/cpu_vs_qpu_operations.html'), 'utf8'), cpuVsQpuPage)
   assert.equal(await readFile(join(root, 'old/x_gate.html'), 'utf8'), xGatePage)
   assert.equal(await readFile(join(root, 'old/h_gate.html'), 'utf8'), hGatePage)
+  assert.equal(
+    await readFile(join(root, 'old/quantum_interference.html'), 'utf8'),
+    quantumInterferencePage
+  )
   assert.equal(await readFile(join(root, 'old/phase_gate.html'), 'utf8'), phaseGatePage)
   assert.equal(await readFile(join(root, 'old/write_operation.html'), 'utf8'), writeOpPage)
   assert.equal(
@@ -407,6 +416,7 @@ test('command syncs selected pages and referenced images while preserving unsele
         'cpu_vs_qpu_operations.html',
         'x_gate.html',
         'h_gate.html',
+        'quantum_interference.html',
         'phase_gate.html',
         'write_operation.html',
         'measurement_operation.html',
@@ -454,6 +464,7 @@ test('command syncs selected pages and referenced images while preserving unsele
       'cpu_vs_qpu_operations.html',
       'x_gate.html',
       'h_gate.html',
+      'quantum_interference.html',
       'phase_gate.html',
       'write_operation.html',
       'measurement_operation.html',
@@ -480,6 +491,7 @@ test('command syncs selected pages and referenced images while preserving unsele
       'en/cpu_vs_qpu_operations.html',
       'en/x_gate.html',
       'en/h_gate.html',
+      'en/quantum_interference.html',
       'en/phase_gate.html',
       'en/write_operation.html',
       'en/measurement_operation.html',
@@ -506,6 +518,7 @@ test('command syncs selected pages and referenced images while preserving unsele
       'zh-cn/cpu_vs_qpu_operations.html',
       'zh-cn/x_gate.html',
       'zh-cn/h_gate.html',
+      'zh-cn/quantum_interference.html',
       'zh-cn/phase_gate.html',
       'zh-cn/write_operation.html',
       'zh-cn/measurement_operation.html',
@@ -649,6 +662,8 @@ for (const asset of [
   'x_gate/index.html',
   'h_gate',
   'h_gate/index.html',
+  'quantum_interference',
+  'quantum_interference/index.html',
   'phase_gate',
   'phase_gate/index.html',
   'write_operation',

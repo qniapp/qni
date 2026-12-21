@@ -17,6 +17,7 @@ const syncedPages = [
   { source: 'cpu_vs_qpu_operations/index.html', destination: 'cpu_vs_qpu_operations.html' },
   { source: 'x_gate/index.html', destination: 'x_gate.html' },
   { source: 'h_gate/index.html', destination: 'h_gate.html' },
+  { source: 'quantum_interference/index.html', destination: 'quantum_interference.html' },
   { source: 'phase_gate/index.html', destination: 'phase_gate.html' },
   { source: 'write_operation/index.html', destination: 'write_operation.html' },
   { source: 'measurement_operation/index.html', destination: 'measurement_operation.html' },
@@ -46,6 +47,7 @@ const syncedPages = [
   { source: 'en/cpu_vs_qpu_operations/index.html', destination: 'en/cpu_vs_qpu_operations.html' },
   { source: 'en/x_gate/index.html', destination: 'en/x_gate.html' },
   { source: 'en/h_gate/index.html', destination: 'en/h_gate.html' },
+  { source: 'en/quantum_interference/index.html', destination: 'en/quantum_interference.html' },
   { source: 'en/phase_gate/index.html', destination: 'en/phase_gate.html' },
   { source: 'en/write_operation/index.html', destination: 'en/write_operation.html' },
   { source: 'en/measurement_operation/index.html', destination: 'en/measurement_operation.html' },
@@ -78,6 +80,10 @@ const syncedPages = [
   },
   { source: 'zh-cn/x_gate/index.html', destination: 'zh-cn/x_gate.html' },
   { source: 'zh-cn/h_gate/index.html', destination: 'zh-cn/h_gate.html' },
+  {
+    source: 'zh-cn/quantum_interference/index.html',
+    destination: 'zh-cn/quantum_interference.html',
+  },
   { source: 'zh-cn/phase_gate/index.html', destination: 'zh-cn/phase_gate.html' },
   { source: 'zh-cn/write_operation/index.html', destination: 'zh-cn/write_operation.html' },
   {
