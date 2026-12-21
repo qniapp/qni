@@ -90,6 +90,9 @@ const syncedPages = [
   { source: 'phase_logic/index.html', destination: 'phase_logic.html' },
   { source: 'phase_logic_combination/index.html', destination: 'phase_logic_combination.html' },
   { source: 'sat/index.html', destination: 'sat.html' },
+  { source: 'deutsch_algorithm/index.html', destination: 'deutsch_algorithm.html' },
+  { source: 'deutsch_jozsa_algorithm/index.html', destination: 'deutsch_jozsa_algorithm.html' },
+  { source: 'simons_algorithm/index.html', destination: 'simons_algorithm.html' },
   { source: 'en/index.html', destination: 'en/index.html' },
   { source: 'en/qpu/index.html', destination: 'en/qpu.html' },
   { source: 'en/what_qpu_do_faster/index.html', destination: 'en/what_qpu_do_faster.html' },
@@ -188,6 +191,12 @@ const syncedPages = [
     destination: 'en/phase_logic_combination.html',
   },
   { source: 'en/sat/index.html', destination: 'en/sat.html' },
+  { source: 'en/deutsch_algorithm/index.html', destination: 'en/deutsch_algorithm.html' },
+  {
+    source: 'en/deutsch_jozsa_algorithm/index.html',
+    destination: 'en/deutsch_jozsa_algorithm.html',
+  },
+  { source: 'en/simons_algorithm/index.html', destination: 'en/simons_algorithm.html' },
   { source: 'zh-cn/index.html', destination: 'zh-cn/index.html' },
   { source: 'zh-cn/qpu/index.html', destination: 'zh-cn/qpu.html' },
   { source: 'zh-cn/what_qpu_do_faster/index.html', destination: 'zh-cn/what_qpu_do_faster.html' },
@@ -331,6 +340,12 @@ const syncedPages = [
     destination: 'zh-cn/phase_logic_combination.html',
   },
   { source: 'zh-cn/sat/index.html', destination: 'zh-cn/sat.html' },
+  { source: 'zh-cn/deutsch_algorithm/index.html', destination: 'zh-cn/deutsch_algorithm.html' },
+  {
+    source: 'zh-cn/deutsch_jozsa_algorithm/index.html',
+    destination: 'zh-cn/deutsch_jozsa_algorithm.html',
+  },
+  { source: 'zh-cn/simons_algorithm/index.html', destination: 'zh-cn/simons_algorithm.html' },
 ]
 const sharedAssets = ['_astro', 'qni-webgpu', 'qni-favicon.ico', 'mathjax']
 
