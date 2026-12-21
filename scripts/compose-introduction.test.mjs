@@ -111,6 +111,9 @@ const cnotGatePage = '<h1>CNOT ゲート</h1>'
 const swapFromCnotsPage = '<h1>SWAP パズル</h1>'
 const cphasePage = '<h1>CPHASE ゲート</h1>'
 const entanglementPage = '<h1>量子もつれ</h1>'
+const tensorProductStatePage = '<h1>積状態の振幅表</h1>'
+const tensorProductGatesPage = '<h1>ゲートのテンソル積</h1>'
+const entangledStatePage = '<h1>積に分けられない状態</h1>'
 const enPages = {
   'en/index.html': `<h1>Getting Started</h1><img src="/qni/${enImages[0]}">`,
   'en/qpu/index.html': `<h1>What is a QPU?</h1><img src="/qni/${enImages[1]}">`,
@@ -152,6 +155,9 @@ const enPages = {
   'en/swap_from_cnots/index.html': '<h1>SWAP Puzzle</h1>',
   'en/cphase/index.html': '<h1>CPHASE Gate</h1>',
   'en/entanglement/index.html': '<h1>Entanglement</h1>',
+  'en/tensor_product_state/index.html': '<h1>Product-State Amplitude Table</h1>',
+  'en/tensor_product_gates/index.html': '<h1>Tensor Product of Gates</h1>',
+  'en/entangled_state/index.html': '<h1>Non-Factorable States</h1>',
 }
 const zhPages = {
   'zh-cn/index.html': `<h1>前言</h1><img src="/qni/${zhImages[0]}">`,
@@ -194,6 +200,9 @@ const zhPages = {
   'zh-cn/swap_from_cnots/index.html': '<h1>SWAP 谜题</h1>',
   'zh-cn/cphase/index.html': '<h1>CPHASE 门</h1>',
   'zh-cn/entanglement/index.html': '<h1>量子纠缠</h1>',
+  'zh-cn/tensor_product_state/index.html': '<h1>积态的振幅表</h1>',
+  'zh-cn/tensor_product_gates/index.html': '<h1>门的张量积</h1>',
+  'zh-cn/entangled_state/index.html': '<h1>不可分解的状态</h1>',
 }
 
 async function fixture(t) {
@@ -240,6 +249,9 @@ async function fixture(t) {
     'old/swap_from_cnots.html': 'old swap_from_cnots page',
     'old/cphase.html': 'old cphase page',
     'old/entanglement.html': 'old entanglement page',
+    'old/tensor_product_state.html': 'old tensor_product_state page',
+    'old/tensor_product_gates.html': 'old tensor_product_gates page',
+    'old/entangled_state.html': 'old entangled_state page',
     'old/disentangle.html': 'real legacy page',
     'old/images/introduction/qni_screenshot_grover.png': 'legacy screenshot',
     'new/index.html': introduction,
@@ -282,6 +294,9 @@ async function fixture(t) {
     'new/swap_from_cnots/index.html': swapFromCnotsPage,
     'new/cphase/index.html': cphasePage,
     'new/entanglement/index.html': entanglementPage,
+    'new/tensor_product_state/index.html': tensorProductStatePage,
+    'new/tensor_product_gates/index.html': tensorProductGatesPage,
+    'new/entangled_state/index.html': entangledStatePage,
     ...Object.fromEntries(Object.entries(enPages).map(([k, v]) => [`new/${k}`, v])),
     ...Object.fromEntries(Object.entries(zhPages).map(([k, v]) => [`new/${k}`, v])),
     'new/disentangle/index.html': 'must not publish',
@@ -401,6 +416,15 @@ test('command syncs selected pages and referenced images while preserving unsele
   assert.equal(await readFile(join(root, 'old/swap_from_cnots.html'), 'utf8'), swapFromCnotsPage)
   assert.equal(await readFile(join(root, 'old/cphase.html'), 'utf8'), cphasePage)
   assert.equal(await readFile(join(root, 'old/entanglement.html'), 'utf8'), entanglementPage)
+  assert.equal(
+    await readFile(join(root, 'old/tensor_product_state.html'), 'utf8'),
+    tensorProductStatePage
+  )
+  assert.equal(
+    await readFile(join(root, 'old/tensor_product_gates.html'), 'utf8'),
+    tensorProductGatesPage
+  )
+  assert.equal(await readFile(join(root, 'old/entangled_state.html'), 'utf8'), entangledStatePage)
   assert.equal(await readFile(join(root, 'old/en/index.html'), 'utf8'), enPages['en/index.html'])
   assert.equal(await readFile(join(root, 'old/en/qpu.html'), 'utf8'), enPages['en/qpu/index.html'])
   assert.equal(
@@ -498,6 +522,18 @@ test('command syncs selected pages and referenced images while preserving unsele
   assert.equal(
     await readFile(join(root, 'old/en/entanglement.html'), 'utf8'),
     enPages['en/entanglement/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/tensor_product_state.html'), 'utf8'),
+    enPages['en/tensor_product_state/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/tensor_product_gates.html'), 'utf8'),
+    enPages['en/tensor_product_gates/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/entangled_state.html'), 'utf8'),
+    enPages['en/entangled_state/index.html']
   )
   assert.equal(
     await readFile(join(root, 'old/zh-cn/index.html'), 'utf8'),
@@ -603,6 +639,18 @@ test('command syncs selected pages and referenced images while preserving unsele
     await readFile(join(root, 'old/zh-cn/entanglement.html'), 'utf8'),
     zhPages['zh-cn/entanglement/index.html']
   )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/tensor_product_state.html'), 'utf8'),
+    zhPages['zh-cn/tensor_product_state/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/tensor_product_gates.html'), 'utf8'),
+    zhPages['zh-cn/tensor_product_gates/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/entangled_state.html'), 'utf8'),
+    zhPages['zh-cn/entangled_state/index.html']
+  )
   for (const [file, bytes] of Object.entries(before))
     if (
       ![
@@ -646,6 +694,9 @@ test('command syncs selected pages and referenced images while preserving unsele
         'swap_from_cnots.html',
         'cphase.html',
         'entanglement.html',
+        'tensor_product_state.html',
+        'tensor_product_gates.html',
+        'entangled_state.html',
         'images/introduction/qni_screenshot_grover.png',
       ].includes(file)
     )
@@ -707,6 +758,9 @@ test('command syncs selected pages and referenced images while preserving unsele
       'swap_from_cnots.html',
       'cphase.html',
       'entanglement.html',
+      'tensor_product_state.html',
+      'tensor_product_gates.html',
+      'entangled_state.html',
       'en/index.html',
       'en/qpu.html',
       'en/what_qpu_do_faster.html',
@@ -747,6 +801,9 @@ test('command syncs selected pages and referenced images while preserving unsele
       'en/swap_from_cnots.html',
       'en/cphase.html',
       'en/entanglement.html',
+      'en/tensor_product_state.html',
+      'en/tensor_product_gates.html',
+      'en/entangled_state.html',
       'zh-cn/index.html',
       'zh-cn/qpu.html',
       'zh-cn/what_qpu_do_faster.html',
@@ -787,6 +844,9 @@ test('command syncs selected pages and referenced images while preserving unsele
       'zh-cn/swap_from_cnots.html',
       'zh-cn/cphase.html',
       'zh-cn/entanglement.html',
+      'zh-cn/tensor_product_state.html',
+      'zh-cn/tensor_product_gates.html',
+      'zh-cn/entangled_state.html',
       'disentangle.html',
       ...assets,
     ].sort()
@@ -968,6 +1028,12 @@ for (const asset of [
   'cphase/index.html',
   'entanglement',
   'entanglement/index.html',
+  'tensor_product_state',
+  'tensor_product_state/index.html',
+  'tensor_product_gates',
+  'tensor_product_gates/index.html',
+  'entangled_state',
+  'entangled_state/index.html',
   'en/p_bit/index.html',
   'zh-cn/p_bit/index.html',
   '_astro/index.js',

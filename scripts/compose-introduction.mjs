@@ -53,6 +53,9 @@ const syncedPages = [
   { source: 'swap_from_cnots/index.html', destination: 'swap_from_cnots.html' },
   { source: 'cphase/index.html', destination: 'cphase.html' },
   { source: 'entanglement/index.html', destination: 'entanglement.html' },
+  { source: 'tensor_product_state/index.html', destination: 'tensor_product_state.html' },
+  { source: 'tensor_product_gates/index.html', destination: 'tensor_product_gates.html' },
+  { source: 'entangled_state/index.html', destination: 'entangled_state.html' },
   { source: 'en/index.html', destination: 'en/index.html' },
   { source: 'en/qpu/index.html', destination: 'en/qpu.html' },
   { source: 'en/what_qpu_do_faster/index.html', destination: 'en/what_qpu_do_faster.html' },
@@ -102,6 +105,9 @@ const syncedPages = [
   { source: 'en/swap_from_cnots/index.html', destination: 'en/swap_from_cnots.html' },
   { source: 'en/cphase/index.html', destination: 'en/cphase.html' },
   { source: 'en/entanglement/index.html', destination: 'en/entanglement.html' },
+  { source: 'en/tensor_product_state/index.html', destination: 'en/tensor_product_state.html' },
+  { source: 'en/tensor_product_gates/index.html', destination: 'en/tensor_product_gates.html' },
+  { source: 'en/entangled_state/index.html', destination: 'en/entangled_state.html' },
   { source: 'zh-cn/index.html', destination: 'zh-cn/index.html' },
   { source: 'zh-cn/qpu/index.html', destination: 'zh-cn/qpu.html' },
   { source: 'zh-cn/what_qpu_do_faster/index.html', destination: 'zh-cn/what_qpu_do_faster.html' },
@@ -184,6 +190,15 @@ const syncedPages = [
   { source: 'zh-cn/swap_from_cnots/index.html', destination: 'zh-cn/swap_from_cnots.html' },
   { source: 'zh-cn/cphase/index.html', destination: 'zh-cn/cphase.html' },
   { source: 'zh-cn/entanglement/index.html', destination: 'zh-cn/entanglement.html' },
+  {
+    source: 'zh-cn/tensor_product_state/index.html',
+    destination: 'zh-cn/tensor_product_state.html',
+  },
+  {
+    source: 'zh-cn/tensor_product_gates/index.html',
+    destination: 'zh-cn/tensor_product_gates.html',
+  },
+  { source: 'zh-cn/entangled_state/index.html', destination: 'zh-cn/entangled_state.html' },
 ]
 const sharedAssets = ['_astro', 'qni-webgpu', 'qni-favicon.ico', 'mathjax']
 
