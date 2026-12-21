@@ -93,6 +93,10 @@ const syncedPages = [
   { source: 'deutsch_algorithm/index.html', destination: 'deutsch_algorithm.html' },
   { source: 'deutsch_jozsa_algorithm/index.html', destination: 'deutsch_jozsa_algorithm.html' },
   { source: 'simons_algorithm/index.html', destination: 'simons_algorithm.html' },
+  { source: 'grover_iam/index.html', destination: 'grover_iam.html' },
+  { source: 'grover_iteration/index.html', destination: 'grover_iteration.html' },
+  { source: 'multiple_marked_values/index.html', destination: 'multiple_marked_values.html' },
+  { source: 'grover_iam_indetail/index.html', destination: 'grover_iam_indetail.html' },
   { source: 'en/index.html', destination: 'en/index.html' },
   { source: 'en/qpu/index.html', destination: 'en/qpu.html' },
   { source: 'en/what_qpu_do_faster/index.html', destination: 'en/what_qpu_do_faster.html' },
@@ -197,6 +201,10 @@ const syncedPages = [
     destination: 'en/deutsch_jozsa_algorithm.html',
   },
   { source: 'en/simons_algorithm/index.html', destination: 'en/simons_algorithm.html' },
+  { source: 'en/grover_iam/index.html', destination: 'en/grover_iam.html' },
+  { source: 'en/grover_iteration/index.html', destination: 'en/grover_iteration.html' },
+  { source: 'en/multiple_marked_values/index.html', destination: 'en/multiple_marked_values.html' },
+  { source: 'en/grover_iam_indetail/index.html', destination: 'en/grover_iam_indetail.html' },
   { source: 'zh-cn/index.html', destination: 'zh-cn/index.html' },
   { source: 'zh-cn/qpu/index.html', destination: 'zh-cn/qpu.html' },
   { source: 'zh-cn/what_qpu_do_faster/index.html', destination: 'zh-cn/what_qpu_do_faster.html' },
@@ -346,6 +354,16 @@ const syncedPages = [
     destination: 'zh-cn/deutsch_jozsa_algorithm.html',
   },
   { source: 'zh-cn/simons_algorithm/index.html', destination: 'zh-cn/simons_algorithm.html' },
+  { source: 'zh-cn/grover_iam/index.html', destination: 'zh-cn/grover_iam.html' },
+  { source: 'zh-cn/grover_iteration/index.html', destination: 'zh-cn/grover_iteration.html' },
+  {
+    source: 'zh-cn/multiple_marked_values/index.html',
+    destination: 'zh-cn/multiple_marked_values.html',
+  },
+  {
+    source: 'zh-cn/grover_iam_indetail/index.html',
+    destination: 'zh-cn/grover_iam_indetail.html',
+  },
 ]
 const sharedAssets = ['_astro', 'qni-webgpu', 'qni-favicon.ico', 'mathjax']
 
