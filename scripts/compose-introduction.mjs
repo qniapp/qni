@@ -114,6 +114,10 @@ const syncedPages = [
   { source: 'shor_u/index.html', destination: 'shor_u.html' },
   { source: 'shor_qft/index.html', destination: 'shor_qft.html' },
   { source: 'complexity_classes/index.html', destination: 'complexity_classes.html' },
+  { source: 'decoherence/index.html', destination: 'decoherence.html' },
+  { source: 'bit_flip_code/index.html', destination: 'bit_flip_code.html' },
+  { source: 'phase_flip_code/index.html', destination: 'phase_flip_code.html' },
+  { source: 'no_cloning_theorem_proof/index.html', destination: 'no_cloning_theorem_proof.html' },
   { source: 'en/index.html', destination: 'en/index.html' },
   { source: 'en/qpu/index.html', destination: 'en/qpu.html' },
   { source: 'en/what_qpu_do_faster/index.html', destination: 'en/what_qpu_do_faster.html' },
@@ -239,6 +243,13 @@ const syncedPages = [
   { source: 'en/shor_u/index.html', destination: 'en/shor_u.html' },
   { source: 'en/shor_qft/index.html', destination: 'en/shor_qft.html' },
   { source: 'en/complexity_classes/index.html', destination: 'en/complexity_classes.html' },
+  { source: 'en/decoherence/index.html', destination: 'en/decoherence.html' },
+  { source: 'en/bit_flip_code/index.html', destination: 'en/bit_flip_code.html' },
+  { source: 'en/phase_flip_code/index.html', destination: 'en/phase_flip_code.html' },
+  {
+    source: 'en/no_cloning_theorem_proof/index.html',
+    destination: 'en/no_cloning_theorem_proof.html',
+  },
   { source: 'zh-cn/index.html', destination: 'zh-cn/index.html' },
   { source: 'zh-cn/qpu/index.html', destination: 'zh-cn/qpu.html' },
   { source: 'zh-cn/what_qpu_do_faster/index.html', destination: 'zh-cn/what_qpu_do_faster.html' },
@@ -420,6 +431,13 @@ const syncedPages = [
   {
     source: 'zh-cn/complexity_classes/index.html',
     destination: 'zh-cn/complexity_classes.html',
+  },
+  { source: 'zh-cn/decoherence/index.html', destination: 'zh-cn/decoherence.html' },
+  { source: 'zh-cn/bit_flip_code/index.html', destination: 'zh-cn/bit_flip_code.html' },
+  { source: 'zh-cn/phase_flip_code/index.html', destination: 'zh-cn/phase_flip_code.html' },
+  {
+    source: 'zh-cn/no_cloning_theorem_proof/index.html',
+    destination: 'zh-cn/no_cloning_theorem_proof.html',
   },
 ]
 const sharedAssets = ['_astro', 'qni-webgpu', 'qni-favicon.ico', 'mathjax']
