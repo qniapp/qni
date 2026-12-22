@@ -154,6 +154,10 @@ const shorRPage = '<h1>周期 r を求める</h1>'
 const shorUPage = '<h1>a^x mod(N) の実装</h1>'
 const shorQftPage = '<h1>周期パターンの読み出し</h1>'
 const complexityClassesPage = '<h1>計算量クラスの地図</h1>'
+const decoherencePage = '<h1>デコヒーレンス</h1>'
+const bitFlipCodePage = '<h1>ビット反転誤り訂正</h1>'
+const phaseFlipCodePage = '<h1>位相反転誤り訂正</h1>'
+const noCloningProofPage = '<h1>クローン禁止定理の証明</h1>'
 const enPages = {
   'en/index.html': `<h1>Getting Started</h1><img src="/qni/${enImages[0]}">`,
   'en/qpu/index.html': `<h1>What is a QPU?</h1><img src="/qni/${enImages[1]}">`,
@@ -238,6 +242,10 @@ const enPages = {
   'en/shor_u/index.html': '<h1>Implementing a^x mod N</h1>',
   'en/shor_qft/index.html': '<h1>Reading Out the Period Pattern</h1>',
   'en/complexity_classes/index.html': '<h1>Map of Complexity Classes</h1>',
+  'en/decoherence/index.html': '<h1>Decoherence</h1>',
+  'en/bit_flip_code/index.html': '<h1>Bit-Flip Error Correction</h1>',
+  'en/phase_flip_code/index.html': '<h1>Phase-Flip Error Correction</h1>',
+  'en/no_cloning_theorem_proof/index.html': '<h1>Proof of the No-Cloning Theorem</h1>',
 }
 const zhPages = {
   'zh-cn/index.html': `<h1>前言</h1><img src="/qni/${zhImages[0]}">`,
@@ -323,6 +331,10 @@ const zhPages = {
   'zh-cn/shor_u/index.html': '<h1>实现 a^x mod N</h1>',
   'zh-cn/shor_qft/index.html': '<h1>读取周期模式</h1>',
   'zh-cn/complexity_classes/index.html': '<h1>计算复杂度类的地图</h1>',
+  'zh-cn/decoherence/index.html': '<h1>退相干</h1>',
+  'zh-cn/bit_flip_code/index.html': '<h1>比特翻转纠错</h1>',
+  'zh-cn/phase_flip_code/index.html': '<h1>相位翻转纠错</h1>',
+  'zh-cn/no_cloning_theorem_proof/index.html': '<h1>不可克隆定理的证明</h1>',
 }
 
 async function fixture(t) {
@@ -411,7 +423,8 @@ async function fixture(t) {
     'old/shor_r.html': 'old shor_r page',
     'old/shor_u.html': 'old shor_u page',
     'old/shor_qft.html': 'old shor_qft page',
-    'old/no_cloning_theorem_proof.html': 'real legacy page',
+    'old/no_cloning_theorem_proof.html': 'old no_cloning_theorem_proof page',
+    'old/unsynced_page.html': 'real legacy page',
     'old/images/introduction/qni_screenshot_grover.png': 'legacy screenshot',
     'new/index.html': introduction,
     'new/qpu/index.html': qpuPage,
@@ -496,9 +509,13 @@ async function fixture(t) {
     'new/shor_u/index.html': shorUPage,
     'new/shor_qft/index.html': shorQftPage,
     'new/complexity_classes/index.html': complexityClassesPage,
+    'new/decoherence/index.html': decoherencePage,
+    'new/bit_flip_code/index.html': bitFlipCodePage,
+    'new/phase_flip_code/index.html': phaseFlipCodePage,
+    'new/no_cloning_theorem_proof/index.html': noCloningProofPage,
     ...Object.fromEntries(Object.entries(enPages).map(([k, v]) => [`new/${k}`, v])),
     ...Object.fromEntries(Object.entries(zhPages).map(([k, v]) => [`new/${k}`, v])),
-    'new/no_cloning_theorem_proof/index.html': 'must not publish',
+    'new/unsynced_page/index.html': 'must not publish',
     'new/app/index.html': 'diagnostic must not publish',
     'new/images/unused.png': 'unused',
     'new/favicon.svg': 'experimental icon must not publish',
@@ -723,6 +740,13 @@ test('command syncs selected pages and referenced images while preserving unsele
   assert.equal(
     await readFile(join(root, 'old/complexity_classes.html'), 'utf8'),
     complexityClassesPage
+  )
+  assert.equal(await readFile(join(root, 'old/decoherence.html'), 'utf8'), decoherencePage)
+  assert.equal(await readFile(join(root, 'old/bit_flip_code.html'), 'utf8'), bitFlipCodePage)
+  assert.equal(await readFile(join(root, 'old/phase_flip_code.html'), 'utf8'), phaseFlipCodePage)
+  assert.equal(
+    await readFile(join(root, 'old/no_cloning_theorem_proof.html'), 'utf8'),
+    noCloningProofPage
   )
   assert.equal(await readFile(join(root, 'old/en/index.html'), 'utf8'), enPages['en/index.html'])
   assert.equal(await readFile(join(root, 'old/en/qpu.html'), 'utf8'), enPages['en/qpu/index.html'])
@@ -1200,6 +1224,22 @@ test('command syncs selected pages and referenced images while preserving unsele
     enPages['en/complexity_classes/index.html']
   )
   assert.equal(
+    await readFile(join(root, 'old/en/decoherence.html'), 'utf8'),
+    enPages['en/decoherence/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/bit_flip_code.html'), 'utf8'),
+    enPages['en/bit_flip_code/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/phase_flip_code.html'), 'utf8'),
+    enPages['en/phase_flip_code/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/no_cloning_theorem_proof.html'), 'utf8'),
+    enPages['en/no_cloning_theorem_proof/index.html']
+  )
+  assert.equal(
     await readFile(join(root, 'old/zh-cn/readout_of_patterns.html'), 'utf8'),
     zhPages['zh-cn/readout_of_patterns/index.html']
   )
@@ -1254,6 +1294,22 @@ test('command syncs selected pages and referenced images while preserving unsele
   assert.equal(
     await readFile(join(root, 'old/zh-cn/complexity_classes.html'), 'utf8'),
     zhPages['zh-cn/complexity_classes/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/decoherence.html'), 'utf8'),
+    zhPages['zh-cn/decoherence/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/bit_flip_code.html'), 'utf8'),
+    zhPages['zh-cn/bit_flip_code/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/phase_flip_code.html'), 'utf8'),
+    zhPages['zh-cn/phase_flip_code/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/no_cloning_theorem_proof.html'), 'utf8'),
+    zhPages['zh-cn/no_cloning_theorem_proof/index.html']
   )
   for (const [file, bytes] of Object.entries(before))
     if (
@@ -1362,6 +1418,7 @@ test('command syncs selected pages and referenced images while preserving unsele
         'shor_r.html',
         'shor_u.html',
         'shor_qft.html',
+        'no_cloning_theorem_proof.html',
         'images/introduction/qni_screenshot_grover.png',
       ].includes(file)
     )
@@ -1466,6 +1523,10 @@ test('command syncs selected pages and referenced images while preserving unsele
       'shor_u.html',
       'shor_qft.html',
       'complexity_classes.html',
+      'decoherence.html',
+      'bit_flip_code.html',
+      'phase_flip_code.html',
+      'no_cloning_theorem_proof.html',
       'en/index.html',
       'en/qpu.html',
       'en/what_qpu_do_faster.html',
@@ -1549,6 +1610,10 @@ test('command syncs selected pages and referenced images while preserving unsele
       'en/shor_u.html',
       'en/shor_qft.html',
       'en/complexity_classes.html',
+      'en/decoherence.html',
+      'en/bit_flip_code.html',
+      'en/phase_flip_code.html',
+      'en/no_cloning_theorem_proof.html',
       'zh-cn/index.html',
       'zh-cn/qpu.html',
       'zh-cn/what_qpu_do_faster.html',
@@ -1632,7 +1697,11 @@ test('command syncs selected pages and referenced images while preserving unsele
       'zh-cn/shor_u.html',
       'zh-cn/shor_qft.html',
       'zh-cn/complexity_classes.html',
-      'no_cloning_theorem_proof.html',
+      'zh-cn/decoherence.html',
+      'zh-cn/bit_flip_code.html',
+      'zh-cn/phase_flip_code.html',
+      'zh-cn/no_cloning_theorem_proof.html',
+      'unsynced_page.html',
       ...assets,
     ].sort()
   )
@@ -1729,10 +1798,7 @@ for (const image of imageAssets) {
     await writeFile(join(root, 'old', image), 'previous image')
     assert.equal(compose(root).status, 0)
     assert.equal(await readFile(join(root, 'old', image), 'utf8'), image)
-    assert.equal(
-      await readFile(join(root, 'old/no_cloning_theorem_proof.html'), 'utf8'),
-      'real legacy page'
-    )
+    assert.equal(await readFile(join(root, 'old/unsynced_page.html'), 'utf8'), 'real legacy page')
   })
 }
 
@@ -1902,6 +1968,14 @@ for (const asset of [
   'shor_qft/index.html',
   'complexity_classes',
   'complexity_classes/index.html',
+  'decoherence',
+  'decoherence/index.html',
+  'bit_flip_code',
+  'bit_flip_code/index.html',
+  'phase_flip_code',
+  'phase_flip_code/index.html',
+  'no_cloning_theorem_proof',
+  'no_cloning_theorem_proof/index.html',
   'en/p_bit/index.html',
   'zh-cn/p_bit/index.html',
   '_astro/index.js',
@@ -1920,10 +1994,7 @@ for (const asset of [
 
 test('images mentioned only by unsynced pages are not copied; unreferenced old images remain', async (t) => {
   const root = await fixture(t)
-  await writeFile(
-    join(root, 'new/no_cloning_theorem_proof/index.html'),
-    '<img src="images/unused.png">'
-  )
+  await writeFile(join(root, 'new/unsynced_page/index.html'), '<img src="images/unused.png">')
   await writeFile(join(root, 'old/images/unused.png'), 'keep legacy image')
   assert.equal(compose(root).status, 0)
   assert.equal(await readFile(join(root, 'old/images/unused.png'), 'utf8'), 'keep legacy image')
