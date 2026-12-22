@@ -144,6 +144,10 @@ const readoutOfPatternsPage = '<h1>パターンの読み出し</h1>'
 const inverseQftPage = '<h1>逆 QFT</h1>'
 const insideTheQftPage = '<h1>QFT の内部</h1>'
 const qftAdderPage = '<h1>QFT 足し算</h1>'
+const eigenphasesPage = '<h1>固有位相</h1>'
+const qpeCircuitPage = '<h1>量子位相推定回路</h1>'
+const phaseKickbackPage = '<h1>位相キックバック</h1>'
+const qpeOutputPage = '<h1>量子位相推定の出力</h1>'
 const enPages = {
   'en/index.html': `<h1>Getting Started</h1><img src="/qni/${enImages[0]}">`,
   'en/qpu/index.html': `<h1>What is a QPU?</h1><img src="/qni/${enImages[1]}">`,
@@ -218,6 +222,10 @@ const enPages = {
   'en/inverse_qft/index.html': '<h1>Inverse QFT</h1>',
   'en/inside_the_qft/index.html': '<h1>Inside the QFT</h1>',
   'en/qft_adder/index.html': '<h1>QFT Adder</h1>',
+  'en/eigenphases/index.html': '<h1>Eigenphases</h1>',
+  'en/quantum_phase_estimation_circuit/index.html': '<h1>QPE Circuit</h1>',
+  'en/phase_kickback/index.html': '<h1>Phase Kickback</h1>',
+  'en/qpe_output/index.html': '<h1>QPE Output</h1>',
 }
 const zhPages = {
   'zh-cn/index.html': `<h1>前言</h1><img src="/qni/${zhImages[0]}">`,
@@ -293,6 +301,10 @@ const zhPages = {
   'zh-cn/inverse_qft/index.html': '<h1>逆 QFT</h1>',
   'zh-cn/inside_the_qft/index.html': '<h1>QFT 的内部</h1>',
   'zh-cn/qft_adder/index.html': '<h1>QFT 加法</h1>',
+  'zh-cn/eigenphases/index.html': '<h1>固有相位</h1>',
+  'zh-cn/quantum_phase_estimation_circuit/index.html': '<h1>量子相位估计电路</h1>',
+  'zh-cn/phase_kickback/index.html': '<h1>相位回踢</h1>',
+  'zh-cn/qpe_output/index.html': '<h1>量子相位估计的输出</h1>',
 }
 
 async function fixture(t) {
@@ -372,7 +384,11 @@ async function fixture(t) {
     'old/inverse_qft.html': 'old inverse_qft page',
     'old/inside_the_qft.html': 'old inside_the_qft page',
     'old/qft_adder.html': 'old qft_adder page',
-    'old/eigenphases.html': 'real legacy page',
+    'old/eigenphases.html': 'old eigenphases page',
+    'old/quantum_phase_estimation_circuit.html': 'old quantum_phase_estimation_circuit page',
+    'old/phase_kickback.html': 'old phase_kickback page',
+    'old/qpe_output.html': 'old qpe_output page',
+    'old/shor_hsp.html': 'real legacy page',
     'old/images/introduction/qni_screenshot_grover.png': 'legacy screenshot',
     'new/index.html': introduction,
     'new/qpu/index.html': qpuPage,
@@ -447,9 +463,13 @@ async function fixture(t) {
     'new/inverse_qft/index.html': inverseQftPage,
     'new/inside_the_qft/index.html': insideTheQftPage,
     'new/qft_adder/index.html': qftAdderPage,
+    'new/eigenphases/index.html': eigenphasesPage,
+    'new/quantum_phase_estimation_circuit/index.html': qpeCircuitPage,
+    'new/phase_kickback/index.html': phaseKickbackPage,
+    'new/qpe_output/index.html': qpeOutputPage,
     ...Object.fromEntries(Object.entries(enPages).map(([k, v]) => [`new/${k}`, v])),
     ...Object.fromEntries(Object.entries(zhPages).map(([k, v]) => [`new/${k}`, v])),
-    'new/eigenphases/index.html': 'must not publish',
+    'new/shor_hsp/index.html': 'must not publish',
     'new/app/index.html': 'diagnostic must not publish',
     'new/images/unused.png': 'unused',
     'new/favicon.svg': 'experimental icon must not publish',
@@ -659,6 +679,13 @@ test('command syncs selected pages and referenced images while preserving unsele
   assert.equal(await readFile(join(root, 'old/inverse_qft.html'), 'utf8'), inverseQftPage)
   assert.equal(await readFile(join(root, 'old/inside_the_qft.html'), 'utf8'), insideTheQftPage)
   assert.equal(await readFile(join(root, 'old/qft_adder.html'), 'utf8'), qftAdderPage)
+  assert.equal(await readFile(join(root, 'old/eigenphases.html'), 'utf8'), eigenphasesPage)
+  assert.equal(
+    await readFile(join(root, 'old/quantum_phase_estimation_circuit.html'), 'utf8'),
+    qpeCircuitPage
+  )
+  assert.equal(await readFile(join(root, 'old/phase_kickback.html'), 'utf8'), phaseKickbackPage)
+  assert.equal(await readFile(join(root, 'old/qpe_output.html'), 'utf8'), qpeOutputPage)
   assert.equal(await readFile(join(root, 'old/en/index.html'), 'utf8'), enPages['en/index.html'])
   assert.equal(await readFile(join(root, 'old/en/qpu.html'), 'utf8'), enPages['en/qpu/index.html'])
   assert.equal(
@@ -1095,6 +1122,22 @@ test('command syncs selected pages and referenced images while preserving unsele
     enPages['en/qft_adder/index.html']
   )
   assert.equal(
+    await readFile(join(root, 'old/en/eigenphases.html'), 'utf8'),
+    enPages['en/eigenphases/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/quantum_phase_estimation_circuit.html'), 'utf8'),
+    enPages['en/quantum_phase_estimation_circuit/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/phase_kickback.html'), 'utf8'),
+    enPages['en/phase_kickback/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/en/qpe_output.html'), 'utf8'),
+    enPages['en/qpe_output/index.html']
+  )
+  assert.equal(
     await readFile(join(root, 'old/zh-cn/readout_of_patterns.html'), 'utf8'),
     zhPages['zh-cn/readout_of_patterns/index.html']
   )
@@ -1109,6 +1152,22 @@ test('command syncs selected pages and referenced images while preserving unsele
   assert.equal(
     await readFile(join(root, 'old/zh-cn/qft_adder.html'), 'utf8'),
     zhPages['zh-cn/qft_adder/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/eigenphases.html'), 'utf8'),
+    zhPages['zh-cn/eigenphases/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/quantum_phase_estimation_circuit.html'), 'utf8'),
+    zhPages['zh-cn/quantum_phase_estimation_circuit/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/phase_kickback.html'), 'utf8'),
+    zhPages['zh-cn/phase_kickback/index.html']
+  )
+  assert.equal(
+    await readFile(join(root, 'old/zh-cn/qpe_output.html'), 'utf8'),
+    zhPages['zh-cn/qpe_output/index.html']
   )
   for (const [file, bytes] of Object.entries(before))
     if (
@@ -1208,6 +1267,10 @@ test('command syncs selected pages and referenced images while preserving unsele
         'inverse_qft.html',
         'inside_the_qft.html',
         'qft_adder.html',
+        'eigenphases.html',
+        'quantum_phase_estimation_circuit.html',
+        'phase_kickback.html',
+        'qpe_output.html',
         'images/introduction/qni_screenshot_grover.png',
       ].includes(file)
     )
@@ -1302,6 +1365,10 @@ test('command syncs selected pages and referenced images while preserving unsele
       'inverse_qft.html',
       'inside_the_qft.html',
       'qft_adder.html',
+      'eigenphases.html',
+      'quantum_phase_estimation_circuit.html',
+      'phase_kickback.html',
+      'qpe_output.html',
       'en/index.html',
       'en/qpu.html',
       'en/what_qpu_do_faster.html',
@@ -1375,6 +1442,10 @@ test('command syncs selected pages and referenced images while preserving unsele
       'en/inverse_qft.html',
       'en/inside_the_qft.html',
       'en/qft_adder.html',
+      'en/eigenphases.html',
+      'en/quantum_phase_estimation_circuit.html',
+      'en/phase_kickback.html',
+      'en/qpe_output.html',
       'zh-cn/index.html',
       'zh-cn/qpu.html',
       'zh-cn/what_qpu_do_faster.html',
@@ -1448,7 +1519,11 @@ test('command syncs selected pages and referenced images while preserving unsele
       'zh-cn/inverse_qft.html',
       'zh-cn/inside_the_qft.html',
       'zh-cn/qft_adder.html',
-      'eigenphases.html',
+      'zh-cn/eigenphases.html',
+      'zh-cn/quantum_phase_estimation_circuit.html',
+      'zh-cn/phase_kickback.html',
+      'zh-cn/qpe_output.html',
+      'shor_hsp.html',
       ...assets,
     ].sort()
   )
@@ -1545,7 +1620,7 @@ for (const image of imageAssets) {
     await writeFile(join(root, 'old', image), 'previous image')
     assert.equal(compose(root).status, 0)
     assert.equal(await readFile(join(root, 'old', image), 'utf8'), image)
-    assert.equal(await readFile(join(root, 'old/eigenphases.html'), 'utf8'), 'real legacy page')
+    assert.equal(await readFile(join(root, 'old/shor_hsp.html'), 'utf8'), 'real legacy page')
   })
 }
 
@@ -1695,6 +1770,14 @@ for (const asset of [
   'inside_the_qft/index.html',
   'qft_adder',
   'qft_adder/index.html',
+  'eigenphases',
+  'eigenphases/index.html',
+  'quantum_phase_estimation_circuit',
+  'quantum_phase_estimation_circuit/index.html',
+  'phase_kickback',
+  'phase_kickback/index.html',
+  'qpe_output',
+  'qpe_output/index.html',
   'en/p_bit/index.html',
   'zh-cn/p_bit/index.html',
   '_astro/index.js',
@@ -1713,7 +1796,7 @@ for (const asset of [
 
 test('images mentioned only by unsynced pages are not copied; unreferenced old images remain', async (t) => {
   const root = await fixture(t)
-  await writeFile(join(root, 'new/eigenphases/index.html'), '<img src="images/unused.png">')
+  await writeFile(join(root, 'new/shor_hsp/index.html'), '<img src="images/unused.png">')
   await writeFile(join(root, 'old/images/unused.png'), 'keep legacy image')
   assert.equal(compose(root).status, 0)
   assert.equal(await readFile(join(root, 'old/images/unused.png'), 'utf8'), 'keep legacy image')

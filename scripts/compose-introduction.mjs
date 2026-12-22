@@ -101,6 +101,13 @@ const syncedPages = [
   { source: 'inverse_qft/index.html', destination: 'inverse_qft.html' },
   { source: 'inside_the_qft/index.html', destination: 'inside_the_qft.html' },
   { source: 'qft_adder/index.html', destination: 'qft_adder.html' },
+  { source: 'eigenphases/index.html', destination: 'eigenphases.html' },
+  {
+    source: 'quantum_phase_estimation_circuit/index.html',
+    destination: 'quantum_phase_estimation_circuit.html',
+  },
+  { source: 'phase_kickback/index.html', destination: 'phase_kickback.html' },
+  { source: 'qpe_output/index.html', destination: 'qpe_output.html' },
   { source: 'en/index.html', destination: 'en/index.html' },
   { source: 'en/qpu/index.html', destination: 'en/qpu.html' },
   { source: 'en/what_qpu_do_faster/index.html', destination: 'en/what_qpu_do_faster.html' },
@@ -213,6 +220,13 @@ const syncedPages = [
   { source: 'en/inverse_qft/index.html', destination: 'en/inverse_qft.html' },
   { source: 'en/inside_the_qft/index.html', destination: 'en/inside_the_qft.html' },
   { source: 'en/qft_adder/index.html', destination: 'en/qft_adder.html' },
+  { source: 'en/eigenphases/index.html', destination: 'en/eigenphases.html' },
+  {
+    source: 'en/quantum_phase_estimation_circuit/index.html',
+    destination: 'en/quantum_phase_estimation_circuit.html',
+  },
+  { source: 'en/phase_kickback/index.html', destination: 'en/phase_kickback.html' },
+  { source: 'en/qpe_output/index.html', destination: 'en/qpe_output.html' },
   { source: 'zh-cn/index.html', destination: 'zh-cn/index.html' },
   { source: 'zh-cn/qpu/index.html', destination: 'zh-cn/qpu.html' },
   { source: 'zh-cn/what_qpu_do_faster/index.html', destination: 'zh-cn/what_qpu_do_faster.html' },
@@ -379,6 +393,13 @@ const syncedPages = [
   { source: 'zh-cn/inverse_qft/index.html', destination: 'zh-cn/inverse_qft.html' },
   { source: 'zh-cn/inside_the_qft/index.html', destination: 'zh-cn/inside_the_qft.html' },
   { source: 'zh-cn/qft_adder/index.html', destination: 'zh-cn/qft_adder.html' },
+  { source: 'zh-cn/eigenphases/index.html', destination: 'zh-cn/eigenphases.html' },
+  {
+    source: 'zh-cn/quantum_phase_estimation_circuit/index.html',
+    destination: 'zh-cn/quantum_phase_estimation_circuit.html',
+  },
+  { source: 'zh-cn/phase_kickback/index.html', destination: 'zh-cn/phase_kickback.html' },
+  { source: 'zh-cn/qpe_output/index.html', destination: 'zh-cn/qpe_output.html' },
 ]
 const sharedAssets = ['_astro', 'qni-webgpu', 'qni-favicon.ico', 'mathjax']
 
